@@ -1,0 +1,27 @@
+Example guide, signed by a stand-in lookalike city
+For demonstration only
+
+Create or legalize a suite in your home
+
+You bring
+- Proof that you own the home
+- Floor and site plans, drawn to scale
+
+You get
+- A building permit for the suite
+- A legal suite, once it passes the final inspection
+
+You pay
+- A $450 express fee, before you apply
+
+Where this leads
+- Renting it out long term: you need a business licence
+- Family moving in: no licence needed
+- Short stays: only if the suite itself is where you live
+
+The rules your plans must meet
+- Building By-law 14343, if your complete application came in on or after September 15, 2025
+- Building By-law 12511, if it came in before that
+
+Verifiable history: doc-vh:QmUehBLDcTDEwmVuLih2J26d3VvRLwfAYb8UtfNctDF3Zd
+https://vh.jordanforge.ca/stand-ins/lookalike-city/suite/doc.jsonl

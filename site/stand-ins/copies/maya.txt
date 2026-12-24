@@ -6,5 +6,5 @@ Organic certificate: green coffee, spring harvest
 Holder: an example coffee co-op
 Covers: green coffee, spring harvest 2026
 
-Verifiable history: doc-vh:QmdsT2KeXdY2eWdykBzqwPDXNv3fwzzQfBbCiF6TxtaacY
+Verifiable history: doc-vh:QmPmDTD2hwAFte98TrGJYy9BubaG5meNzA8Tr9xBLUWca6
 https://vh.jordanforge.ca/stand-ins/coffee-certifier/coffee-spring/doc.jsonl

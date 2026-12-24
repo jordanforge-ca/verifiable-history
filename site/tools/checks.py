@@ -1,4 +1,4 @@
-"""Checks for the signed records, shared by the two verify scripts. Shares no code with the site or the generators."""
+"""Checks for the signed records, used by verify-standins.py. Shares no code with the site or the generator."""
 import json, hashlib
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'

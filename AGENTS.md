@@ -10,6 +10,12 @@ This repository holds a website and design system that explain Verifiable Histor
 
 Logo C2 is the current beta candidate. Use the files in `design/system/`, not the ones in `design/studies/`. When the design system changes, copy the changed files into `site/assets/` in the same pull request. Never edit the copies on their own.
 
+## How the website is put together
+
+- `index.html` is the globe and the short stories. The words on the globe are its controls. It is the only place the web of trust is drawn.
+- `sam.html`, `maya.html` and `dana.html` are the full stories. `how.html` has the technology and each specification's status, and `about.html` says what is invented.
+- Detail opens in three layers: plain language, then the technical record, then the JSON as published. `records.js` draws the last two on every page.
+
 ## Writing
 
 - The reader is an experienced professional from another field, often in policy. They know trust online is a problem and may know digital identity for people. They are not developers.
@@ -24,7 +30,7 @@ Logo C2 is the current beta candidate. Use the files in `design/system/`, not th
 - Keep signing keys in memory and discard them. Never write one to a file, a log or a commit.
 - Label anything the specifications don't define as a proposal, such as a link from a document to its publisher.
 - People in examples are invented. The website's stories use the real City of Vancouver and Province of BC, simplified from public sources that the page links to. Say when a source was read.
-- Signed records never look as if a real organization issued them. Use a demo publisher or a stand-in, on `.example` domains. The stand-ins behind the globe are the exception: they live at `vh.jordanforge.ca/stand-ins`, so their DIDs really resolve, and "Stand-in" is part of every name.
+- Signed records never look as if a real organization issued them. Every signer is a stand-in at `vh.jordanforge.ca/stand-ins`, where its DID really resolves, and "Stand-in" is part of its name.
 
 ## Commands
 

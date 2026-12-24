@@ -1,4 +1,4 @@
-/* Checks on the stand-in organizations behind the globe. Each one starts from what a person has in hand, or from an
+/* Checks on the stand-in organizations behind the globe and the stories. Each one starts from what a person has in hand, or from an
    identity, and follows the addresses it finds there. Every record is fetched and verified when it's asked for. */
 const STANDINS = (() => {
 const HOME = 'https://vh.jordanforge.ca/', last = a => a[a.length - 1];
@@ -37,34 +37,46 @@ const vouched = async (id, who, by) => {
   const issuer = await resolve(by); return {issuer, credential: c, ok: who.ok && issuer.ok && inDate(c) && await signedBy(issuer, c, 'assertionMethod')};
 };
 
+// The province's own list of what it governs. It's a plain signed list, so it only counts if the province it names signed it.
+const onList = async (did, by) => {
+  const url = `${HOME}stand-ins/province/municipalities.json`, list = JSON.parse(await get(url)), id = await resolve(by);
+  return {url, ok: list.publisher === by && id.ok && await signedBy(id, list, 'assertionMethod') && list.municipalities.some(m => m.did === did)};
+};
+
 /* Each check calls row(ok, title, detail, more) as it finishes. more: {url} for the record it read, {idea: true} for a proposal,
    {plain: true} when the title already says what went wrong.
    It ends with {kind, title, body, copy}. */
 const FINE = 'Everything checks out';
-const checkText = async (copy, {what, via}, row) => {
-  const found = copy.match(/doc-vh:(\S+)\s+(https:\S+)/), log = await getLog(found[2]), end = last(log), id = 'doc-vh:' + found[1];
+const checkText = async (copy, {what, via, edit = l => l}, row) => {
+  const found = copy.match(/doc-vh:(\S+)\s+(https:\S+)/), log = edit(await getLog(found[2])), end = last(log), id = 'doc-vh:' + found[1];
   const intact = log[0].parameters.scid === found[1] && await VH.checkLog(log);
-  row(intact, `The ${what} has a history, and it's intact`, `${log.length} entries, each signed and tied to the one before`, {url: found[2]});
+  row(intact, intact ? `The ${what} has a history, and it's intact` : `The ${what}'s history was altered`, intact ? `${log.length} entries, each signed and tied to the one before` : 'An entry no longer matches its fingerprint or its signature', {url: found[2], plain: !intact});
   const did = log[0].state.publisher, [, org] = await known(did) || [], name = the(org), pub = await resolve(did);
   const same = log.every(e => e.state.publisher === did);
   row(pub.ok && same, `It names ${name} as its publisher`, "We looked up the publisher's identity, and its own history is intact", {url: pub.url});
   const who = await whois(pub), list = who.credentials.find(c => c.type.includes('PublishedDocumentsCredential'));
   const listed = who.ok && !!list && list.issuer === did && await signedBy(pub, list, 'assertionMethod') && list.credentialSubject.publishes.some(p => p.log === id);
   row(listed, `${cap(name)} lists the ${what}`, listed ? 'Its identifier is on the signed list' : "Its identifier isn't on the signed list", {url: who.url, idea: true});
-  let backed = true;
+  let backed = true, onIt = true;
   if (via) {
     const by = (await orgs())[via], v = await vouched(pub, who, by.did); backed = !!v?.ok;
+    if (via === 'province') {
+      const reg = await onList(did, by.did); onIt = reg.ok;
+      row(onIt, `${cap(the(by))} lists ${name}`, onIt ? 'Its identity is on the signed list of municipalities' : "Its identity isn't on the signed list of municipalities", {url: reg.url, idea: true});
+    }
     row(backed, `${cap(the(by))} recognizes ${name}`, backed ? `For this: ${v.credential.credentialSubject.recognizedFor.toLowerCase()}` : 'No signed statement was found', {url: v?.issuer.url});
   }
   const hash = await VH.mh(copy), at = log.filter(e => e.state.files?.some(f => f.hash === hash)), match = at.length > 0;
   row(match, 'This copy matches the record', match ? 'The fingerprint of the text is in the history' : "The fingerprint of the text isn't anywhere in the history");
   const newest = match && end.state.files.some(f => f.hash === hash), gone = end.state.status === 'withdrawn', live = newest && !gone;
-  if (match) row(live, live ? 'Nothing has replaced it' : gone ? 'It has been withdrawn' : 'A newer version has replaced it', live ? `Still the newest version, from ${day(at[0].versionTime)}` : gone ? `On ${day(end.versionTime)}` : `On ${day(end.versionTime)}: ${end.state.notes.toLowerCase()}`, {plain: !live});
-  const sound = intact && pub.ok && same && backed;
-  if (sound && listed && live) return {kind: 'current', title: FINE, body: `This copy is what ${name} published, and it's the newest version.`};
+  if (match) row(live, live ? 'Nothing newer is in its record' : gone ? 'It has been withdrawn' : 'A newer version has replaced it', live ? `The newest version there is from ${day(at[0].versionTime)}` : gone ? `On ${day(end.versionTime)}` : `On ${day(end.versionTime)}: ${end.state.notes.toLowerCase()}`, {plain: !live});
+  const sound = intact && pub.ok && same && backed && onIt;
+  if (sound && listed && live) return {kind: 'current', title: FINE, body: `This copy is what ${name} published, and nothing newer is in the record.`};
   if (sound && listed && match) return {kind: 'replaced', title: gone ? 'Genuine, and since withdrawn' : 'Genuine, and since replaced', body: 'The copy itself looks perfect. Only its history shows what happened afterwards.'};
   if (sound && listed) return {kind: 'mismatch', title: 'This copy was changed', body: `The history belongs to a real record from ${name}, but the words on this copy aren't the ones it recorded.`};
   if (sound) return {kind: 'mismatch', title: `${cap(name)} doesn't list it`, body: 'It has a flawless history of its own and names the right publisher. The missing link back gives it away.'};
+  if (!intact) return {kind: 'mismatch', title: 'Someone rewrote the past', body: 'One line in the history was changed after it was signed. The entry no longer matches its own fingerprint.'};
+  if (pub.ok && same && listed) return {kind: 'mismatch', title: `Nobody else vouches for ${name}`, body: 'Everything it says about itself agrees, because it wrote all of it. The list it should be on says otherwise.'};
   return {kind: 'mismatch', title: "The records don't agree", body: 'At least one of the checks failed.'};
 };
 const checkCredential = async (c, {what}, row) => {
@@ -98,5 +110,5 @@ const profile = async slug => {
   const list = who.credentials.find(c => c.type.includes('PublishedDocumentsCredential'));
   return {...org, slug, url: id.url, whois: who.url, ok: id.ok && who.ok, entries: id.log.length, since: day(id.log[0].versionTime), by, list: list?.credentialSubject.publishes || []};
 };
-return {checkCopy, checkVouch, profile, orgs, file};
+return {checkCopy, checkVouch, profile, orgs, file, raw: get, log: getLog, day};
 })();

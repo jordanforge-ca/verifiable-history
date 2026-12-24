@@ -6,5 +6,5 @@ Organic certificate: maple products
 Holder: an example sugar bush
 Covers: maple syrup, maple sugar
 
-Verifiable history: doc-vh:QmSv9vdxA4u2V6G7oVsn9Lu8MGx9ppxQrvRGaFdzC1JKij
+Verifiable history: doc-vh:QmeK9Rc5QLGvYVuJTpguVBTN4nXaJuZmSiiLgsBpCSj9Tm
 https://vh.jordanforge.ca/stand-ins/maple-certifier/maple-syrup/doc.jsonl

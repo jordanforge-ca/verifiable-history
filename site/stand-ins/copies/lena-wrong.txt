@@ -6,5 +6,5 @@ Business licence: long-term rental
 Address: basement suite, 180 Example Street
 Licensed for: renting out long term
 
-Verifiable history: doc-vh:QmeV7Cxrb5CU1txR9eiu3fAGrzqd334irnWGdHoMV1bpx7
+Verifiable history: doc-vh:QmVQwum65yKoatcLHawKimJYHq9UQYdX2samcoKvPh239p
 https://vh.jordanforge.ca/stand-ins/city/rental-licence/doc.jsonl

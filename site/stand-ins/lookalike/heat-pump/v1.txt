@@ -6,5 +6,5 @@ Efficiency certificate: heat pump, model HP-99
 Tested: one wall-mounted heat pump, model HP-99
 Result: meets the efficiency standard for homes
 
-Verifiable history: doc-vh:QmQdU1HP3ERYzxnPqamfM3HGeXVp2Jz1XcPChh89NSePEt
+Verifiable history: doc-vh:QmQLbXEYfRsX5Rrca9CeA8ScvhFxnV8muvVLrKsipin8dK
 https://vh.jordanforge.ca/stand-ins/lookalike/heat-pump/doc.jsonl

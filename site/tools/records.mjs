@@ -1,4 +1,4 @@
-// Shared by the two generators: keys, proofs, VH Log histories, did:webvh identities and credentials.
+// Used by make-standins.mjs: keys, proofs, VH Log histories, did:webvh identities and credentials.
 // Keys only ever live in memory. Nothing here writes one out.
 import {createHash, webcrypto as wc} from 'node:crypto';
 import {createDID, updateDID, deriveNextKeyHash, prepareDataForSigning, defaultVerifier as verifier} from 'didwebvh-ts';

@@ -7,5 +7,5 @@ You need
 - A fridge that a recognized lab has tested
 - A record of its temperature, twice a day
 
-Verifiable history: doc-vh:QmUTVvp77TtrTvFW5R4qz76LFspyJhUi4kBet2cmfYya8X
+Verifiable history: doc-vh:Qmf5T9F5CY3QUz4DeKGmjfPvRyyEiqsst3xVDQb3qXwfHK
 https://vh.jordanforge.ca/stand-ins/health-organization/vaccine-storage/doc.jsonl
