@@ -73,7 +73,7 @@ quick('q1', ['"I want to serve wine with dinner at my café."', "BC's guide to a
 let placed = 1;
 const ORDER = [3, 1, 2], drawDana = () => {
   quick('q2', ['"I want to help Dad stay at home. What can we get, and how?"', "The guide to Home Health, which includes home support. Genuine and current.", 'Vancouver Coastal Health runs it, and the Province names that health authority in its regulations.', "Dad has agreed that Dana can arrange home care for him, and the proof says just that. His medical history isn't part of it."], placed);
-  $('j2').hidden = placed < 4;
+  $('j2').hidden = $('afar2').hidden = placed < 4;
   if (placed > 3) {$('guess').innerHTML = ''; return}
   buttons('guess', ORDER.map(i => STEPS[i]), -1, i => {
     const right = ORDER[i] === placed;
@@ -111,26 +111,6 @@ $('rules').innerHTML = [
  ['Publish', 'What you publish carries its history, so any copy can be checked.', 'A guide your AI found is as checkable as one at City Hall.']
 ].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd><dd>${r[2]}</dd></div>`).join('');
 
-/* ---------- the web grows one link at a time ---------- */
-// name: [x, y, label, radius, colour, the stage it appears in]
-const N = {prov: [260, 50, 'Province of BC', 28, 1, 0], city: [120, 140, 'City of Vancouver', 24, 1, 0], suite: [100, 250, 'Suite guide', 18, 0, 0], sam: [60, 350, 'Sam', 22, 2, 0],
-  branch: [260, 170, 'Liquor branch', 24, 1, 1], wine: [250, 280, 'Wine guide', 18, 0, 1], maya: [215, 375, 'Maya', 22, 2, 1],
-  ha: [405, 140, 'Vancouver Coastal Health', 24, 1, 1], care: [390, 250, 'Home Health guide', 18, 0, 1], dana: [360, 350, 'Dana', 22, 2, 1],
-  insp: [48, 178, 'Inspections', 13, 0, 2], rent: [58, 70, 'Business licence', 13, 0, 2], final: [300, 435, 'Final inspection', 13, 0, 2], plan: [475, 300, 'Care plan', 13, 0, 2],
-  elec: [140, 435, 'Contractor', 13, 1, 3], list: [48, 445, 'Rental listing', 13, 0, 3], car: [440, 440, 'Used car', 13, 0, 3], you: [485, 45, 'Yours', 16, 2, 3]};
-const E = [['prov','city'],['city','suite'],['suite','sam'],['prov','branch'],['branch','wine'],['wine','maya'],['prov','ha'],['ha','care'],['care','dana'],
-  ['suite','insp'],['insp','rent'],['wine','final'],['care','plan'],['sam','elec'],['sam','list'],['dana','car'],['prov','you']];
-const COL = ['#137263', '#112f49', '#b86e00'], SAY = ['A person, a guide, its publisher and who vouches for them. Three links.', 'Two more goals. The Province was already there, so it only takes a few more links.', 'Each guide points to the steps that may follow. Which ones depends on the person.', 'Now the ones you thought of. Where would yours connect?'];
-let stage = 0;
-const drawNet = () => {
-  buttons('layers', ["Sam's links", 'All three', 'Next steps', 'And beyond'], stage, i => {stage = i; drawNet()});
-  $('netSays').textContent = SAY[stage];
-  const on = k => N[k][5] <= stage;
-  $('net').innerHTML = E.map(([a, b]) => `<line class="${on(a) && on(b) ? '' : 'off'}"${N[b][5] > 1 ? ' stroke-dasharray="5 5"' : ''} stroke="${COL[N[b][4]]}" x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join('')
-    + Object.entries(N).map(([k, [x, y, t, r, c]]) => `<g class="${on(k) ? '' : 'off'}"><circle cx="${x}" cy="${y}" r="${r}" fill="${COL[c]}" stroke="#e6f4df" stroke-width="5"/><text x="${x}" y="${y + r + 15}" stroke="#e6f4df" stroke-width="5" paint-order="stroke">${t}</text></g>`).join('');
-};
-drawNet();
-
 /* ---------- how it's done ---------- */
 $('specs').innerHTML = [
  ['Keep a history anyone can check', 'VH Log', 'Underneath every record', 0],
@@ -148,6 +128,11 @@ $('laws').innerHTML = [
  ["Maya's café has to put food first", law('241_2016', 'Liquor Control and Licensing Regulation') + ', sections 16 to 18'],
  ['The Province stands behind the health authority', law('293_2001', 'Regional Health Boards Regulation') + ', which names Vancouver Coastal Health'],
  ['Dana can arrange home care for Dad', law('96405_01', 'Representation Agreement Act') + ', section 7, which covers decisions about personal care']
+].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+$('world').innerHTML = [
+ ['33 thin lines between 17 places, and nobody at the top', 'The organic arrangements published by <a href="https://inspection.canada.ca/en/food-labels/organic-products/equivalence-arrangements">Canada</a>, the <a href="https://www.ams.usda.gov/services/organic-certification/international-trade">United States</a>, the <a href="https://agriculture.ec.europa.eu/farming/organic-farming/trade_en">European Union</a> and <a href="https://www.maff.go.jp/e/policies/standard/jas/specific/attach/pdf/Organic_equivalency-20.pdf">Japan</a>. They grew one agreement at a time'],
+ ['One lab near Chicago that both Sam and Amina rely on', 'The World Health Organization <a href="https://www.ul.com/news/ul-llc-receives-who-accreditation-vaccine-storage-testing">accredits a lab there to test vaccine fridges</a>, and a company at the same address is <a href="https://scc-ccn.ca/system/files/2024-05/asb_soa_10072_scope_v39_2024-05-09_en.pdf">accredited in Canada for the efficiency of heat pumps</a>'],
+ ['Certificates that turn out to be wrong', 'The Philippines\' skills authority has <a href="https://mb.com.ph/2023/6/27/tesda-warns-anew-against-selling-national-certificates">warned about fake certificates for sale</a>, and the United States <a href="https://www.ams.usda.gov/services/enforcement/organic/fraudulent-certificates">lists fake organic ones</a>']
 ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 $('sources').innerHTML = [['City of Vancouver open data, business licences', 'https://opendata.vancouver.ca/explore/dataset/business-licences/'], ['BC Laws, for software to read', 'https://www.bclaws.gov.bc.ca/civix/template/complete/api/index.html'], ['BC caregiver respite', 'https://www2.gov.bc.ca/gov/content/health/accessing-health-care/home-community-care/care-options-and-cost/caregiver-respite-relief'], ['VH Log, editors draft', 'https://identity.foundation/vhlog/'], ['whois-vh and doc-vh, examples published with VH Log', 'https://github.com/decentralized-identity/vhlog/tree/main/examples'], ['did:webvh specification', 'https://identity.foundation/didwebvh/']]
  .map(s => `<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
@@ -183,10 +168,10 @@ const checkLog = async (log, did) => {
 };
 
 const route = () => {
-  const h = location.hash.slice(1), how = h === 'how';
+  const h = location.hash.slice(1), how = h === 'how' || !!h && $('howview').contains($(h));
   $('home').hidden = how; $('howview').hidden = !how;
   document.querySelectorAll('.vh-header [data-v]').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === (how ? 'how' : h === 'idea' ? 'idea' : 'home')));
-  if (how || !h) scrollTo({top: 0, behavior: 'instant'}); else $(h)?.scrollIntoView();
+  if (h === 'how' || !h) scrollTo({top: 0, behavior: 'instant'}); else $(h)?.scrollIntoView();
 };
 addEventListener('hashchange', route); route();
 

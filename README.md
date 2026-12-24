@@ -35,6 +35,6 @@ Cloudflare Pages publishes `site/` from `main` to [vh.jordanforge.ca](https://vh
 
 - **Code** is under the [Apache License 2.0](LICENSE). That covers scripts, stylesheets, page markup, configuration and example data.
 - **The logo, design and writing** are under [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). That covers the logos and drawings, everything else in `design/` that isn't code, and the text of the website and documents. Please credit "Verifiable History, John Jordan".
-- **Fonts** keep their own licences, which sit beside the font files.
+- **Fonts and map libraries** keep their own licences, which sit beside the files. The map data is from [Natural Earth](https://www.naturalearthdata.com/), in the public domain.
 
 The specifications have their own terms at the Decentralized Identity Foundation.
