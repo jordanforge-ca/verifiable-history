@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183 155" role="img" aria-labelledby="title description">
+  <title id="title">Ledger · did:vh</title>
+  <desc id="description">The V faces an identification portrait.</desc>
+    <path fill="#53213b" d="M4 12Q4 4 12 4 Q54 4 87 27 V140 Q54 119 12 119 Q4 119 4 111Z"/>
+    <path fill="#ad3925" d="M96 27 Q127 4 171 4 Q179 4 179 12 V111Q179 119 171 119 Q128 119 96 140Z"/>
+    <path fill="#d45b18" d="M4 129 Q53 129 85 151 Q51 142 14 143 Q4 143 4 135Z M179 129V135 Q179 143 169 143 Q132 142 98 151 Q130 129 179 129Z"/>
+    <path fill="#fff7ed" d="M14 30Q23 30 32 32L46 83L60 39L77 46L54 108L36 102Z"/>
+    <circle cx="137" cy="54" r="16" fill="#fff7ed"/>
+    <path fill="#fff7ed" d="M110 107 Q109 76 137 76 Q160 76 165 96 Q135 96 110 107Z"/>
+</svg>

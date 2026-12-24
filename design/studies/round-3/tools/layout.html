@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Verifiable History — Round 3 · Four identity families</title>
+<style>
+*{box-sizing:border-box}
+:root{--base:#f8f7f2;--text:#202321;--muted:#525853;--rule:#bfc2ba}
+body{margin:0;background:var(--base);color:var(--text);font:1.0625rem/1.5 "Helvetica Neue",Arial,sans-serif}
+main{width:min(91%,82rem);margin:auto}
+h1,h2,h3,p,fieldset{margin:0;padding:0}
+h1,h2,h3{font:normal 1em/1.06 "Baskerville","Times New Roman",serif;letter-spacing:-.037em}
+h1,.intro h2{font-size:clamp(3.25rem,7.5vw,7rem)}
+h2{font-size:clamp(1.875rem,3.3vw,3rem)}
+h3{font-size:clamp(2rem,3.4vw,3.5rem)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible+label{outline:3px solid #1056b1;outline-offset:4px}
+section:focus{outline:none}
+.ruler,.tools,.intro,.scale,.recommend{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ruler,.notes h3,.letter,.scale>span,.recommend h3{font:600 .78rem/1.35 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ruler{border-bottom:1px solid var(--text);min-height:4.3rem;color:var(--muted);flex-wrap:wrap}
+.ruler a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+header{padding:2rem 0 1.7rem}
+header p,.intro p{font-size:clamp(1.05rem,1.6vw,1.4rem);letter-spacing:-.012em;max-width:58ch;color:#414942;margin-top:.55rem}
+.tools{margin-bottom:.5rem;flex-wrap:wrap}
+fieldset{border:none;min-width:0;display:flex;gap:.25rem}
+input,legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+label{min-height:44px;display:flex;align-items:center;justify-content:center;padding:.4rem 1.05rem;font-size:1rem;border:1px solid #858982;border-radius:2rem;cursor:pointer}
+input:checked+label{color:white;background:var(--text);border-color:var(--text)}
+.grid,.rough,.three,.grays{display:grid;grid-template-columns:18% repeat(3,minmax(0,1fr));gap:3px}
+.headings,.head{font-size:1rem;color:#394339;text-align:center;padding:.75rem 0}
+.family{margin-bottom:3px}
+.family a{display:flex;flex-direction:column;justify-content:center;gap:.35rem;padding-left:1rem;min-height:44px}
+.family a span{font:400 clamp(1.7rem,3vw,2.85rem)/1.03 Baskerville,Georgia,serif;letter-spacing:-.045em}
+small{font:600 .78rem/1.4 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#36554b}
+.strata{--tint:#dfece9}
+.ledger{--tint:#f8e4d9}
+.ribbon{--tint:#e0efed}
+.syntax{--tint:#eee5f3}
+.family a{background:var(--tint)}
+.art{display:grid;place-items:center;background:white;height:clamp(120px,13vw,190px)}
+svg{display:block;width:100%;height:auto}
+.art svg{width:65%;height:65%;min-height:0;max-height:120px}
+.art{grid-template-rows:minmax(0,1fr)}
+.ribbon .art svg{width:90%}
+.syntax .slot:nth-last-child(3) svg{width:42%}
+.syntax .slot:nth-last-child(2) svg{width:72%}
+.syntax .slot:last-child svg{width:90%}
+.family .grayscale,#compare:has(#gray:checked) .family .colour{display:none}
+#compare:has(#gray:checked) .family .grayscale{display:grid}
+#compare:has(#gray:checked) .family a{background:#e9e9e7}
+.recommend{border-top:1px solid var(--rule);align-items:baseline;padding:1.4rem 0 3rem;margin-top:1.5rem}
+.recommend h3{flex-shrink:0}
+.recommend p{max-width:60ch;font:normal clamp(1.25rem,2vw,1.65rem)/1.33 Baskerville,Georgia,serif}
+.detail,#first{border-top:1px solid var(--rule);padding-bottom:4rem}
+.intro{margin:2.3rem 0;align-items:center}
+.intro p{max-width:54%}
+.three,.grays{grid-template-columns:repeat(3,minmax(0,1fr))}
+.three .art{height:clamp(160px,19vw,300px);margin-bottom:1.25rem}
+.three .art svg{max-height:165px}
+h3{font:600 1.1rem/1.25 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;margin-bottom:.45rem}
+.three p{padding-right:7%}
+.detail p,#first p{color:#454b47}
+.notes,.tests{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:2rem 0 0;border-top:1px solid var(--rule);padding-top:1.5rem}
+.notes h3{margin-bottom:.75rem}
+.tests{grid-template-columns:40% 1fr}
+.grays{margin-top:1.3rem}
+.grays .art{height:120px}
+.grays .art svg{width:80%}
+:is(.syntax,.ribbon) .grays{display:flex;flex-direction:column;gap:3px}
+:is(.syntax,.ribbon) .grays .art{height:64px}
+.sample,.strip{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.sample{font-size:.9rem;margin-top:.55rem}
+.strip{flex:auto;align-items:end;justify-content:space-around;font:.8rem/1.3 Menlo,monospace;text-align:center}
+.strip i{display:block;margin:0 auto .35rem}
+.sample strong{min-width:5.5rem}
+#first h2{margin:2rem 0}
+.rough{grid-template-columns:32% repeat(3,minmax(0,1fr));margin-bottom:3px;align-items:center}
+.rough p{font-size:1rem;line-height:1.35;padding-right:1rem}
+.rough .art{height:145px}
+.rough svg{width:76%}
+@media(hover:hover){a:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}label:hover{border-color:currentColor}}
+@media screen and (max-width:64rem){
+body{font-size:1rem}
+main{width:94%}
+.tests{grid-template-columns:1fr;gap:1.25rem}
+:is(.syntax,.ribbon) .grays{display:grid}
+:is(.syntax,.ribbon) .grays .art{height:95px}
+.strip{max-width:32rem}
+.family a{padding-left:.7rem}
+}
+@media screen and (max-width:43rem){
+main{width:92%}
+header{padding:1.35rem 0}
+.ruler{font-size:.68rem;letter-spacing:.07em;gap:.25rem;min-height:3.3rem}
+.tools,.intro,.recommend{align-items:start;flex-direction:column;gap:.8rem}
+.intro p{max-width:100%}
+.grid,.rough{grid-template-columns:repeat(3,minmax(0,1fr))}
+.family a,.rough>div:first-child{grid-column:1/-1;padding:.6rem .8rem}
+.family a{flex-direction:row;align-items:center;justify-content:start;gap:.7rem}
+.family a span{font-size:1.45rem}
+.headings span,.head span{display:none}
+.headings,.head{font-size:.9rem}
+.art,.rough .art{height:clamp(80px,22vw,124px)}
+.art svg{width:83%}
+.three,.notes{grid-template-columns:1fr;gap:1.5rem}
+.three .art{margin-bottom:.75rem;height:200px}
+.sample{flex-direction:column;align-items:start}
+.strip{width:100%;gap:6px;flex-wrap:wrap}
+.rough p{padding:0}
+.rough{margin-bottom:1.1rem}
+:is(.syntax,.ribbon) .grays .art{height:72px}
+.grays .art{height:78px}
+:is(.syntax,.ribbon) .sample .strip{justify-content:start;gap:1.2rem}
+}
+@media(forced-colors:active){input:checked+label{outline:3px double Highlight}.art{forced-color-adjust:none}}
+button{font:inherit;color:inherit;background:white;border:1px solid var(--rule);border-radius:2rem;padding:.5rem 1rem;min-height:44px;cursor:pointer}
+button:focus-visible,[role=button]:focus-visible{outline:3px solid #1056b1;outline-offset:-3px}
+[role=button]{cursor:zoom-in}
+@media(hover:hover){[role=button]:hover{outline:1px solid #688880;outline-offset:-1px}}
+.tip{color:var(--muted);font-size:1rem;margin:1rem 0 0}
+dialog{color:var(--text);width:min(92vw,960px);max-height:94dvh;border:none;background:#fff;padding:clamp(14px,3vw,35px)}
+dialog::backdrop{background:#101a25b8}
+dialog .tools{gap:10px}
+dialog .art{height:min(48dvh,520px)}
+dialog svg{max-height:none!important;height:75%;width:80%}
+dialog button[aria-pressed=true]{background:var(--text);color:white}
+#before{padding:.8rem 0 1.25rem}
+#first>p{max-width:62ch;color:#414942}
+.pairhead,.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;text-align:center}
+.pairhead{font-size:1.3rem;padding:.6rem 0}
+#before h3{margin:1rem 0 .5rem}
+.paired>div{background:white;padding:1rem .7rem}
+.comparison{display:grid;place-items:center}
+.comparison svg{width:52%;height:clamp(108px,11vw,160px)}
+.paired .strip{max-width:420px;margin:1rem auto 0}
+@media screen and (max-width:43rem){
+.paired .strip{gap:.5rem;flex-wrap:wrap;justify-content:space-evenly}
+.comparison svg{width:95%;height:24vw}
+.paired>div{padding:.4rem}
+.pairhead{font-size:1rem}
+}
+@page{size:900px 1200px;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:18px;line-height:1.38}
+main{width:100%}
+section{break-after:page;padding:20px 42px!important;border:0!important}
+section:last-child{break-after:auto}
+fieldset{display:none}
+h1{font-size:76px}
+h2{font-size:36px}
+header{padding:28px 0 32px}
+header p{font-size:20px}
+.family .art{height:150px}
+.family a span{font-size:31px}
+.family a{padding-left:14px}
+.recommend{margin-top:24px;padding:23px 0}
+.recommend p{font-size:24px}
+.intro h2{font-size:77px}
+.intro p{font-size:20px}
+.three .art{height:208px}
+.tests{grid-template-columns:1fr 1.55fr;gap:3%}
+.grays .art{height:113px}
+.sample{gap:3px}
+.strip{gap:4px}
+:is(.syntax,.ribbon) .sample{flex-direction:column;align-items:start;gap:0}
+:is(.syntax,.ribbon) .strip{width:100%}
+.detail:is(.syntax,.ribbon) .intro{margin:1.55rem 0}
+.detail:is(.syntax,.ribbon) .three .art{height:174px}
+.detail:is(.syntax,.ribbon) .notes,.detail:is(.syntax,.ribbon) .tests{margin-top:1.2rem;padding-top:1.1rem}
+dialog,.tip{display:none!important}
+[role=button]{outline:none!important}
+.paired>div{padding:12px}
+.comparison svg{height:112px}
+#before h3{margin:14px 0 7px}
+#before .strip{margin-top:11px}
+#before{padding:10px 0 22px}
+.detail .intro{margin:1.55rem 0}
+.detail .notes,.detail .tests{margin-top:1.25rem;padding-top:1rem}
+.family .art{height:148px}
+.ruler{min-height:60px}
+.detail .intro h2{font-size:74px}
+#first h2{font-size:56px;margin:24px 0 10px}
+}
+</style></head>
+<body><main>
+<section id="compare" tabindex="-1" aria-labelledby="title">
+<div class="ruler"><span>Round 03 &nbsp; / &nbsp; Private review</span><a href="#first">Compare A ↘</a></div>
+<header><h1 id="title">Verifiable History</h1><p>A has a new upright H. B and C use familiar objects from a written record. D returns unchanged. Both DID methods build on the same log.</p></header>
+<div class="tools"><h2>Four families</h2><fieldset><legend>Compare the families in</legend>
+<input type="radio" name="view" id="colour" checked><label for="colour">Colour</label>
+<input type="radio" name="view" id="gray"><label for="gray">Grayscale</label></fieldset></div>
+<div id="matrix"><!--grid--></div><p hidden class="tip">Select a mark to enlarge it or a family name to see its development.</p>
+<div class="recommend"><h3>Reading test</h3><p>Compare A at 16 and 32 pixels. Can you still pick out both initials? For the method names, compare the bookmark in C with the coloured lettering in D.</p></div>
+</section>
+<!--pages-->
+<section id="first" tabindex="-1" aria-label="Strata then and now"><!--first--></section>
+</main>
+<dialog aria-labelledby="name"><div class="tools"><h2 id="name" aria-live="polite"></h2><button id="close" autofocus>Close</button></div>
+<div id="large" class="art"></div>
+<div class="tools"><button id="previous" aria-label="Previous member">←</button><button id="tone" aria-pressed="false">Grayscale</button><button id="next" aria-label="Next member">→</button></div>
+</dialog>
+<script>
+const dialog=document.querySelector('dialog')
+if(dialog.showModal){
+  let family,index,grey
+  const matrix=[...document.querySelectorAll('#matrix .slot')]
+  const tone=document.querySelector('#tone')
+  function show(offset=0){
+    index=(index+offset+3)%3
+    const item=family[index]
+    document.querySelector('#name').textContent=item.dataset.family+' · '+item.dataset.role
+    tone.setAttribute('aria-pressed',String(grey))
+    document.querySelector('#large').replaceChildren(item.querySelector((grey?'.grayscale':'.colour')+' svg').cloneNode(true))
+  }
+  document.querySelector('.tip').hidden=false
+  document.querySelectorAll('.slot .art').forEach(el=>{
+    const slot=el.parentElement
+    el.setAttribute('role','button')
+    el.tabIndex=0
+    el.setAttribute('aria-label','Enlarge '+slot.dataset.family+' '+slot.dataset.role+'. '+el.querySelector('svg').getAttribute('aria-label'))
+    el.onclick=()=>{
+      family=matrix.filter(x=>x.dataset.family===slot.dataset.family)
+      index=family.findIndex(x=>x.dataset.role===slot.dataset.role)
+      grey=el.classList.contains('grayscale')
+      show()
+      dialog.showModal()
+    }
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
+  })
+  document.querySelector('#close').onclick=()=>dialog.close()
+  document.querySelector('#previous').onclick=()=>show(-1)
+  document.querySelector('#next').onclick=()=>show(1)
+  tone.onclick=()=>{grey=!grey;show()}
+  dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)}
+}
+</script></body></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183 155" role="img" aria-labelledby="title description">
+  <title id="title">Ledger · VH Log</title>
+  <desc id="description">An open book with one initial on each page.</desc>
+    <path fill="#323232" d="M4 12Q4 4 12 4 Q54 4 87 27 V140 Q54 119 12 119 Q4 119 4 111Z"/>
+    <path fill="#616161" d="M96 27 Q127 4 171 4 Q179 4 179 12 V111Q179 119 171 119 Q128 119 96 140Z"/>
+    <path fill="#808080" d="M4 129 Q53 129 85 151 Q51 142 14 143 Q4 143 4 135Z M179 129V135 Q179 143 169 143 Q132 142 98 151 Q130 129 179 129Z"/>
+    <path fill="#f8f8f8" d="M14 30Q23 30 32 32L46 83L60 39L77 46L54 108L36 102Z"/>
+    <path fill="#f8f8f8" d="M108 49L123 42V65L149 58V35L164 33V98L149 100V74L123 81V105L108 111Z"/>
+</svg>

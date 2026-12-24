@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" role="img" aria-labelledby="name description">
+  <title id="name">VH · Mint</title>
+  <desc id="description">A coin with open white VH lettering in its centre.</desc>
+  <g fill="#191919">
+    <path fill-rule="evenodd" d="M72 1A71 71 0 1 1 72 143A71 71 0 1 1 72 1Z M10 41H29L44 85L58 41H85V64H109V41H126V105H109V81H85V105H68V65L53 105H35Z"/>
+  </g>
+</svg>

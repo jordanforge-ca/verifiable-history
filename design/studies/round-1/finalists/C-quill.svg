@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 160" role="img" aria-labelledby="name description">
+  <title id="name">VH · Quill</title>
+  <desc id="description">A lowercase v travels up through an open loop and comes down as an h with a lifted tail.</desc>
+  <g fill="#17191c">
+    <path id="signature" d="M2 68 C-2 52 23 46 28 65 L44 125 C76 102 127 39 127 25 C127 12 111 21 106 43 C100 70 99 94 95 126 C112 94 132 70 155 70 C194 70 167 135 191 135 C199 135 205 128 210 120 C217 109 231 118 222 132 C213 146 202 156 184 156 C143 156 172 90 150 90 C135 90 111 122 101 144 C93 162 70 158 72 141 L81 61 C85 28 104 2 129 2 C165 2 145 45 122 74 C97 106 58 156 40 156 Q25 156 21 140 Z"/>
+  </g>
+</svg>

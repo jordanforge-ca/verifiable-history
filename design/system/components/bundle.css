@@ -1,0 +1,112 @@
+/* Verifiable History components. Load tokens.css first.
+   Put data-theme="dark" on any section to give it the deep look. */
+
+.vh, .vh * { box-sizing: border-box; min-width: 0; }
+.vh { background: var(--ground); color: var(--ink); font: 400 18px/1.6 var(--font-text); }
+:where(.vh) :where(p, h1, h2, h3, ol, ul, figure) { margin: 0; }
+.vh p { max-width: var(--measure); text-wrap: pretty; }
+.vh :is(h1, h2, h3) { text-wrap: balance; }
+.vh a { color: var(--action); text-underline-offset: 3px; }
+.vh a:hover { color: var(--action-hover); }
+.vh :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.vh svg { display: block; }
+
+@media (max-width: 600px) {
+  .display { font-size: 40px; }
+  .heading-1 { font-size: 32px; }
+  .heading-2 { font-size: 25px; }
+  .lead { font-size: 20px; }
+}
+
+.vh .small { color: var(--ink-soft); }
+
+/* Header */
+.vh-header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-5); padding: var(--space-3) max(var(--space-4), 4vw); background: var(--ground); }
+.vh-header > :first-child { margin-right: auto; display: flex; align-items: center; min-height: var(--target); }
+.vh-header > :first-child svg { height: 38px; width: auto; }
+.vh-header nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.vh-header nav a { display: flex; align-items: center; min-height: var(--target); color: var(--ink); text-decoration: none; font: 650 17px/1.3 var(--font-text); border-block: 3px solid transparent; }
+.vh-header nav a:hover { border-bottom-color: var(--line-strong); color: var(--ink); }
+.vh-header nav a[aria-current] { border-bottom-color: var(--action); }
+
+/* Button */
+.vh-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target); padding: 10px 20px; border: 2px solid var(--action); border-radius: var(--radius-control); background: transparent; color: var(--action); font: 650 17px/1.3 var(--font-text); text-decoration: none; cursor: pointer; }
+.vh-button:hover { border-color: var(--action-hover); color: var(--action-hover); }
+.vh a.vh-button-main, .vh-button-main { background: var(--action); color: var(--on-action); }
+.vh a.vh-button-main:hover, .vh-button-main:hover { background: var(--action-hover); color: var(--on-action); }
+.vh-button[aria-pressed="true"] { background: var(--action); color: var(--on-action); }
+.vh .vh-button:focus-visible { border-radius: var(--radius-control); }
+.vh-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.vh-row > a:not(.vh-button) { display: inline-flex; align-items: center; min-height: var(--target); }
+
+/* Tag */
+.vh-tag { display: inline-block; padding: 2px 10px; border-radius: var(--radius-control); background: var(--unknown-tint); color: var(--unknown); font: 600 15px/1.5 var(--font-text); white-space: nowrap; }
+.vh-tag-live { background: var(--current-tint); color: var(--current); }
+.vh-tag-idea { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+
+/* Document: a sheet with a bookmark. Each earlier version is a page behind it.
+   The sheet carries data-theme="light", so it stays white paper on a navy section. */
+.vh-document { position: relative; isolation: isolate; max-width: 480px; }
+.vh-document::before, .vh-document::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-sheet); transform-origin: 0 100%; display: none; }
+.vh-document::before { background: var(--brand-leaf); transform: rotate(3.2deg); }
+.vh-document::after { background: var(--brand-teal); transform: rotate(1.6deg); }
+.vh-document[data-earlier="1"]::after,
+.vh-document[data-earlier="2"]::before, .vh-document[data-earlier="2"]::after { display: block; }
+.vh-sheet { position: relative; display: grid; gap: var(--space-3); padding: var(--space-5); background: var(--surface); color: var(--ink); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sheet), 0 0 0 1px rgba(17, 47, 73, 0.12); }
+.vh-sheet > svg { position: absolute; top: -3px; right: var(--space-5); width: 40px; height: auto; }
+.vh-sheet > .from { padding-right: 60px; font-weight: 650; }
+
+/* History */
+.vh-history { list-style: none; padding: 0; }
+.vh-history li { position: relative; display: grid; gap: 2px; padding: 0 0 var(--space-5) 48px; }
+.vh-history li::before { content: ""; position: absolute; left: 4px; top: 2px; width: 20px; height: 30px; background: var(--line-strong); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.vh-history li:not(:last-child)::after { content: ""; position: absolute; left: 12.5px; top: 36px; bottom: 2px; width: 3px; background: var(--line-strong); }
+.vh-history li[aria-current]::before { background: linear-gradient(153deg, var(--ink) 42%, var(--brand-lime) 42% 56%, var(--brand-green) 56% 74%, var(--ink) 74%); }
+.vh-history li:last-child { padding-bottom: 0; }
+
+/* Check result */
+.vh-result { --tone: var(--unknown); --tint: var(--unknown-tint); display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 4px var(--space-4); padding: var(--space-5); border-radius: var(--radius-panel); background: var(--tint); }
+.vh-result > svg { width: 32px; height: 32px; color: var(--tone); grid-row: span 2; }
+.vh-result > .heading-3 { color: var(--tone); padding-top: 2px; }
+.vh-result > p:not(.heading-3) { grid-column: 2; }
+.vh-result-current { --tone: var(--current); --tint: var(--current-tint); }
+.vh-result-replaced { --tone: var(--replaced); --tint: var(--replaced-tint); }
+.vh-result-mismatch { --tone: var(--mismatch); --tint: var(--mismatch-tint); }
+
+/* Linked pair: two records that point at each other */
+.vh-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 0.8fr) minmax(0, 1fr); align-items: center; }
+.vh-pair > div { padding: var(--space-5); background: var(--surface); border: 2px solid var(--line-strong); border-radius: var(--radius-panel); align-self: stretch; }
+.vh-pair ul { list-style: none; padding: 0 var(--space-3); display: grid; gap: var(--space-4); text-align: center; font-size: 16px; line-height: 1.35; }
+.vh-pair li::after { content: ""; display: block; height: 14px; margin-top: 6px; background: var(--action); clip-path: polygon(0 40%, calc(100% - 14px) 40%, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, calc(100% - 14px) 60%, 0 60%); }
+.vh-pair li + li::after { transform: scaleX(-1); }
+.vh-pair li.missing { color: var(--ink-soft); }
+.vh-pair li.missing::after { background: repeating-linear-gradient(90deg, var(--line-strong) 0 8px, transparent 8px 14px); }
+
+/* Identifier */
+.vh-identifier { font: 400 16px/1.5 var(--font-mono); word-break: break-all; }
+.vh-identifier mark { background: var(--current-tint); color: var(--ink); padding: 2px 4px; border-radius: 4px; }
+.vh-code { overflow-x: auto; margin: 0; padding: var(--space-5); border-radius: var(--radius-panel); background: var(--ground-tint); color: var(--ink); font: 400 16px/1.5 var(--font-mono); }
+
+/* Layers: story, idea, detail */
+.vh-layer { padding: clamp(var(--space-7), 9vw, var(--space-8)) max(var(--space-4), 5vw); background: var(--ground); color: var(--ink); }
+.vh-layer > * { max-width: var(--page); margin-inline: auto; }
+.vh-layer-idea { background: var(--ground-tint); }
+.vh-peel { border-radius: var(--radius-panel); background: var(--ground); color: var(--ink); overflow: hidden; }
+.vh-peel > summary { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: var(--space-3) var(--space-5); font: 650 17px/1.3 var(--font-text); cursor: pointer; list-style: none; }
+.vh-peel > summary::-webkit-details-marker { display: none; }
+.vh-peel > summary::before { content: ""; flex: none; width: 14px; height: 9px; background: var(--action); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.vh-peel[open] > summary::before { transform: scaleY(-1); }
+.vh-peel > summary:focus-visible { outline-offset: -5px; }
+.vh-peel > div { display: grid; gap: var(--space-4); padding: var(--space-3) var(--space-5) var(--space-5); }
+
+/* Rising band: the line between two layers, at the angle of the logo */
+.vh-band { display: block; width: 100%; height: clamp(70px, 13vw, 190px); }
+
+@media (max-width: 700px) {
+  .vh-pair { grid-template-columns: minmax(0, 1fr); }
+  .vh-pair ul { padding: var(--space-4) 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vh-pair li { display: grid; grid-template-rows: 1fr auto; justify-items: center; }
+  .vh-pair li::after { width: 14px; height: 44px; clip-path: polygon(40% 0, 60% 0, 60% calc(100% - 14px), 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px), 40% calc(100% - 14px)); }
+  .vh-pair li.missing::after { background: repeating-linear-gradient(var(--line-strong) 0 8px, transparent 8px 14px); }
+  .vh-pair li + li::after { transform: scaleY(-1); }
+}

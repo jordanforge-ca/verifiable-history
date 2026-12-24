@@ -1,0 +1,122 @@
+{
+  "colour": [
+    {
+      "band": 1,
+      "strong": "#6839A4",
+      "tint": "#EEE7FE",
+      "normal": 6.46,
+      "grayscale": 6.39,
+      "protanopia": 6.32,
+      "deuteranopia": 6.39,
+      "tritanopia": 6.22,
+      "strong_vs_anchor": 2.36,
+      "tint_vs_white": 1.2,
+      "oklab_L_strong": 0.459,
+      "oklab_L_tint": 0.94
+    },
+    {
+      "band": 2,
+      "strong": "#4E4AB5",
+      "tint": "#E7EAFE",
+      "normal": 5.92,
+      "grayscale": 5.97,
+      "protanopia": 5.44,
+      "deuteranopia": 5.99,
+      "tritanopia": 5.7,
+      "strong_vs_anchor": 2.58,
+      "tint_vs_white": 1.19,
+      "oklab_L_strong": 0.475,
+      "oklab_L_tint": 0.941
+    },
+    {
+      "band": 3,
+      "strong": "#215CB6",
+      "tint": "#E0ECFE",
+      "normal": 5.38,
+      "grayscale": 5.36,
+      "protanopia": 4.87,
+      "deuteranopia": 5.72,
+      "tritanopia": 4.76,
+      "strong_vs_anchor": 2.84,
+      "tint_vs_white": 1.19,
+      "oklab_L_strong": 0.489,
+      "oklab_L_tint": 0.939
+    },
+    {
+      "band": 4,
+      "strong": "#006C9D",
+      "tint": "#D8EFFF",
+      "normal": 4.88,
+      "grayscale": 4.86,
+      "protanopia": 4.5,
+      "deuteranopia": 5.17,
+      "tritanopia": 4.46,
+      "strong_vs_anchor": 3.16,
+      "tint_vs_white": 1.19,
+      "oklab_L_strong": 0.505,
+      "oklab_L_tint": 0.94
+    },
+    {
+      "band": 5,
+      "strong": "#09758B",
+      "tint": "#CBF3FF",
+      "normal": 4.53,
+      "grayscale": 4.51,
+      "protanopia": 4.27,
+      "deuteranopia": 4.71,
+      "tritanopia": 4.24,
+      "strong_vs_anchor": 3.41,
+      "tint_vs_white": 1.18,
+      "oklab_L_strong": 0.519,
+      "oklab_L_tint": 0.94
+    }
+  ],
+  "grayscale": [
+    {
+      "band": 1,
+      "strong": "#525252",
+      "tint": "#E8E8E8",
+      "contrast": 6.38,
+      "strong_vs_anchor": 2.32
+    },
+    {
+      "band": 2,
+      "strong": "#585858",
+      "tint": "#E8E8E8",
+      "contrast": 5.81,
+      "strong_vs_anchor": 2.54
+    },
+    {
+      "band": 3,
+      "strong": "#5D5D5D",
+      "tint": "#E8E8E8",
+      "contrast": 5.37,
+      "strong_vs_anchor": 2.75
+    },
+    {
+      "band": 4,
+      "strong": "#636363",
+      "tint": "#E8E8E8",
+      "contrast": 4.9,
+      "strong_vs_anchor": 3.01
+    },
+    {
+      "band": 5,
+      "strong": "#696969",
+      "tint": "#E8E8E8",
+      "contrast": 4.48,
+      "strong_vs_anchor": 3.3
+    }
+  ],
+  "other": {
+    "anchor_vs_white": 18.25,
+    "dark_anchor_vs_dark_bg": 16.55,
+    "anchor_vs_band1_strong_by_sim": {
+      "normal": 2.36,
+      "grayscale": 2.37,
+      "protanopia": 2.38,
+      "deuteranopia": 2.39,
+      "tritanopia": 2.45
+    }
+  }
+}

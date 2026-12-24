@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 227 126" role="img" aria-label="Glacier · VH Log">
+<title>Glacier · VH Log</title>
+<defs>
+<linearGradient id="band0" gradientUnits="userSpaceOnUse" x1="45" y1="0" x2="205" y2="25"><stop offset="0.000" stop-color="#3921a3"/><stop offset="0.500" stop-color="#7551f3"/><stop offset="1.000" stop-color="#3926a9"/></linearGradient>
+<clipPath id="cut0"><path fill="#fff" d="M17 0H28 Q36 0 38.38 7L43.48 22H23Z"/><path fill="#fff" d="M79.52 22L84.62 7Q87 0 96 0H139Q143 0 143 4V22Z M192 22V4Q192 0 196 0H221Q225 0 225 4V22Z"/></clipPath>
+<linearGradient id="band1" gradientUnits="userSpaceOnUse" x1="45" y1="25" x2="205" y2="50"><stop offset="0.000" stop-color="#1f32bc"/><stop offset="0.500" stop-color="#347bf6"/><stop offset="1.000" stop-color="#2148c5"/></linearGradient>
+<clipPath id="cut1"><path fill="#fff" d="M24.75 25 L44.5 25 L51.98 47 L31.57 47Z"/><path fill="#fff" d="M78.5 25 L113.5 25 L106.02 47 L71.02 47Z"/><path fill="#fff" d="M110 25H143V47H110Z M192 25H225V47H192Z"/></clipPath>
+<linearGradient id="band2" gradientUnits="userSpaceOnUse" x1="45" y1="50" x2="205" y2="75"><stop offset="0.000" stop-color="#1035a4"/><stop offset="0.333" stop-color="#008acb"/><stop offset="0.667" stop-color="#2f58cb"/><stop offset="1.000" stop-color="#00799e"/></linearGradient>
+<clipPath id="cut2"><path fill="#fff" d="M32.5 50 L53 50 L60.48 72 L39.32 72Z"/><path fill="#fff" d="M70 50 L105 50 L97.52 72 L62.52 72Z"/><path fill="#fff" d="M110 50H225V72H110Z"/></clipPath>
+<linearGradient id="band3" gradientUnits="userSpaceOnUse" x1="45" y1="75" x2="205" y2="100"><stop offset="0.000" stop-color="#045797"/><stop offset="0.500" stop-color="#00a5af"/><stop offset="1.000" stop-color="#03658c"/></linearGradient>
+<clipPath id="cut3"><path fill="#fff" d="M40.25 75 L96.5 75 L89.02 97 L47.07 97Z"/><path fill="#fff" d="M110 75H143V97H110Z M192 75H225V97H192Z"/></clipPath>
+<linearGradient id="band4" gradientUnits="userSpaceOnUse" x1="45" y1="100" x2="205" y2="125"><stop offset="0.000" stop-color="#006568"/><stop offset="0.500" stop-color="#00997a"/><stop offset="1.000" stop-color="#006768"/></linearGradient>
+<clipPath id="cut4"><path fill="#fff" d="M48 100 L88 100 L80.52 122 L54.82 122Z"/><path fill="#fff" d="M110 100H143V118Q143 122 139 122H114Q110 122 110 118Z M192 100H225V118Q225 122 221 122H196Q192 122 192 118Z"/></clipPath>
+<linearGradient id="band5" x1="0" y1="1" x2="1" y2="0"><stop offset="0.000" stop-color="#10124d"/><stop offset="0.500" stop-color="#293699"/><stop offset="1.000" stop-color="#102657"/></linearGradient>
+<clipPath id="cut5"><path fill="#fff" d="M5 0H21L58.82 122H45Q39 122 37 115L2.9 6Q1 0 5 0Z"/></clipPath>
+</defs>
+<g id="state-1">
+
+    <path fill="url(#band0)" d="M17 0H28 Q36 0 38.38 7L43.48 22H23Z"/>
+    <path fill="url(#band0)" d="M79.52 22L84.62 7Q87 0 96 0H139Q143 0 143 4V22Z M192 22V4Q192 0 196 0H221Q225 0 225 4V22Z"/>
+
+</g>
+<g clip-path="url(#cut0)"><path fill="#ffffff" d="M0 0H227V2H0Z" opacity=".27"/><path fill="#05164c" d="M0 20H227V22H0Z" opacity=".22"/><path fill="#ffffff" d="M0 0 H226 L215 4 L160 10 L62 6 L0 16 Z" opacity=".085"/></g>
+<g id="state-2">
+
+    <path fill="#dcdbff" d="M30 25H102V47H36Z"/>
+    <path fill="#dcdbff" d="M137 25H197V47H137Z"/>
+    <path fill="url(#band1)" d="M24.75 25 L44.5 25 L51.98 47 L31.57 47Z"/>
+    <path fill="url(#band1)" d="M78.5 25 L113.5 25 L106.02 47 L71.02 47Z"/>
+    <path fill="url(#band1)" d="M110 25H143V47H110Z M192 25H225V47H192Z"/>
+
+</g>
+<g clip-path="url(#cut1)"><path fill="#ffffff" d="M0 25H227V27H0Z" opacity=".27"/><path fill="#05164c" d="M0 45H227V47H0Z" opacity=".22"/><path fill="#ffffff" d="M0 25 H226 L215 29 L160 35 L62 31 L0 41 Z" opacity=".085"/></g>
+<g id="state-3">
+
+    <path fill="#addbf2" d="M44 50H80L70 72H52Z"/>
+    <path fill="url(#band2)" d="M32.5 50 L53 50 L60.48 72 L39.32 72Z"/>
+    <path fill="url(#band2)" d="M70 50 L105 50 L97.52 72 L62.52 72Z"/>
+    <path fill="url(#band2)" d="M110 50H225V72H110Z"/>
+
+</g>
+<g clip-path="url(#cut2)"><path fill="#ffffff" d="M0 50H227V52H0Z" opacity=".27"/><path fill="#05164c" d="M0 70H227V72H0Z" opacity=".22"/><path fill="#ffffff" d="M0 50 H226 L215 54 L160 60 L62 56 L0 66 Z" opacity=".085"/></g>
+<g id="state-4">
+
+    <path fill="#b7e9ee" d="M137 75H197V97H137Z"/>
+    <path fill="url(#band3)" d="M40.25 75 L96.5 75 L89.02 97 L47.07 97Z"/>
+    <path fill="url(#band3)" d="M110 75H143V97H110Z M192 75H225V97H192Z"/>
+
+</g>
+<g clip-path="url(#cut3)"><path fill="#ffffff" d="M0 75H227V77H0Z" opacity=".27"/><path fill="#05164c" d="M0 95H227V97H0Z" opacity=".22"/><path fill="#ffffff" d="M0 75 H226 L215 79 L160 85 L62 81 L0 91 Z" opacity=".085"/></g>
+<g id="state-5">
+
+    <path fill="#b2e6cd" d="M137 100H197V122H137Z"/>
+    <path fill="url(#band4)" d="M48 100 L88 100 L80.52 122 L54.82 122Z"/>
+    <path fill="url(#band4)" d="M110 100H143V118Q143 122 139 122H114Q110 122 110 118Z M192 100H225V118Q225 122 221 122H196Q192 122 192 118Z"/>
+
+</g>
+<g clip-path="url(#cut4)"><path fill="#ffffff" d="M0 100H227V102H0Z" opacity=".27"/><path fill="#05164c" d="M0 120H227V122H0Z" opacity=".22"/><path fill="#ffffff" d="M0 100 H226 L215 104 L160 110 L62 106 L0 116 Z" opacity=".085"/></g>
+<g id="origin">
+
+    <path fill="url(#band5)" d="M5 0H21L58.82 122H45Q39 122 37 115L2.9 6Q1 0 5 0Z"/>
+
+</g>
+<g clip-path="url(#cut5)"><path fill="#918bff" d="M5 0 H20 L58 122 L11 22Z" opacity=".35"/><path fill="#bdfbff" d="M18 0H21L59 122H56Z" opacity=".4"/></g>
+
+</svg>

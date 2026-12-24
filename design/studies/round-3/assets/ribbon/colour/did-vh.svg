@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 357 100" role="img" aria-labelledby="title description">
+  <title id="title">Ribbon · did:vh</title>
+  <desc id="description">A woven bookmark beside did:vh.</desc>
+  <g id="marker">
+    <path fill="#064f57" d="M3 15Q3 4 14 4H69Q79 4 79 15V93L41 70L3 93Z"/>
+    <path fill="#002f41" d="M3 15Q3 4 14 4H25V80L3 93Z"/>
+    <path fill="#008476" d="M25 4H69Q79 4 79 15V36L25 63Z"/>
+    <path fill="#85dfcd" d="M25 63L79 36V55L25 80Z"/>
+  </g>
+    <path fill="#85dfcd" d="M25 50L79 23V32L25 59Z"/>
+<g id="lettering" transform="translate(101 12)"><g transform="translate(0 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#162d38" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(55 0)">    <circle cx="5" cy="10" r="6.5" fill="#162d38"/>    <path fill="none" d="M5 24V65" stroke="#162d38" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(74 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#162d38" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(129 0)">    <circle cx="6" cy="32" r="6.5" fill="#007770"/>    <circle cx="6" cy="59" r="6.5" fill="#007770"/></g><g transform="translate(152 0)">    <path fill="#162d38" d="M-1 24H11L22 53L33 24H45L28 65H16Z"/></g><g transform="translate(201 0)">    <path fill="none" d="M5 3V65 M5 44C5 23 38 22 38 42V65" stroke="#162d38" stroke-width="10.5" stroke-linejoin="round"/></g></g>
+</svg>

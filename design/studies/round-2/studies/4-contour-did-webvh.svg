@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 180 181" role="img" aria-labelledby="title description">
+  <title id="title">Contour · did:webvh</title>
+  <desc id="description">First drawing for the family comparison.</desc>
+    <path fill="none" d="M62 123 V88 A28 28 0 0 1 118 88 V118" stroke="#392166" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    <path fill="none" d="M37 123 V88 A53 53 0 0 1 143 88 V105" stroke="#643aac" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    <path fill="none" d="M12 123 V88 A78 78 0 0 1 168 88 V92" stroke="#9260c6" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    <path fill="none" d="M90 117 V151" stroke="#392166" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="90" cy="89" r="12" fill="#392166"/>
+    <path fill="none" d="M35 150 C80 185 150 159 168 99" stroke="#643aac" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

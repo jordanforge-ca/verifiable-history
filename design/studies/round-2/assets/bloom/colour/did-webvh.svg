@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 204 200" role="img" aria-labelledby="title description">
+  <title id="title">Bloom · did:webvh</title>
+  <desc id="description">Six pages complete a circle around the same dark centre.</desc>
+  <g id="page-1" transform="rotate(-60 100 100)">    <path fill="#112b55" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+  <g id="page-2" transform="rotate(0 100 100)">    <path fill="#174799" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+  <g id="page-3" transform="rotate(60 100 100)">    <path fill="#0564b2" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+  <g id="page-4" transform="rotate(120 100 100)">    <path fill="#007e8c" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+  <g id="page-5" transform="rotate(180 100 100)">    <path fill="#08845e" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+  <g id="page-6" transform="rotate(240 100 100)">    <path fill="#5c8229" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+  <g id="identifier">
+    <circle cx="100" cy="100" r="16" fill="#102b4f"/>
+  </g>
+</svg>

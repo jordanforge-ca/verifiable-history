@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -11 236 136" role="img" aria-labelledby="title description">
+  <title id="title">Strata · did:vh</title>
+  <desc id="description">The upper right stroke of the H becomes a single dot over the five layers.</desc>
+  <g id="layer-1">
+    <path fill="#1c3687" d="M18 0H37Q45 0 48 8L53.25 22H26Z"/>
+    <path fill="#1c3687" d="M92.2 22L98 8Q101 0 109 0H142L133.2 22Z"/>
+  </g>
+  <g id="layer-2">
+    <path fill="#c5dcff" d="M30 25 L132 25 L123.2 47 L38 47Z"/>
+    <path fill="#144db2" d="M27.94 26.5 Q27.38 25 28.98 25 L52.77 25 Q54.38 25 54.94 26.5 L62.06 45.5 Q62.62 47 61.02 47 L37.23 47 Q35.62 47 35.06 45.5Z"/>
+    <path fill="#144db2" d="M90.41 26.49 Q91 25 92.6 25 L130.4 25 Q132 25 131.41 26.49 L123.79 45.51 Q123.2 47 121.6 47 L83.8 47 Q82.2 47 82.79 45.51Z"/>
+  </g>
+  <g id="layer-3">
+    <path fill="#0566ac" d="M38 50H215L206.2 72H46Z"/>
+    <path fill="#addbf2" d="M63.75 50H81L73 72Z"/>
+  </g>
+  <g id="layer-4">
+    <path fill="#a8e2e0" d="M85 75 L179 75 L170.2 97 L76.2 97Z"/>
+    <path fill="#007e89" d="M46.65 76.4 Q46.12 75 47.62 75 L110.5 75 Q112 75 111.44 76.39 L103.76 95.61 Q103.2 97 101.7 97 L55.88 97 Q54.38 97 53.85 95.6Z"/>
+    <path fill="#007e89" d="M162.41 76.49 Q163 75 164.6 75 L203.4 75 Q205 75 204.41 76.49 L196.79 95.51 Q196.2 97 194.6 97 L155.8 97 Q154.2 97 154.79 95.51Z"/>
+  </g>
+  <g id="layer-5">
+    <path fill="#b2e6cd" d="M75 100 L169 100 L160.2 122 L66.2 122Z"/>
+    <path fill="#00835c" d="M56.03 101.4 Q55.5 100 57 100 L100.5 100 Q102 100 101.44 101.39 L93.76 120.61 Q93.2 122 91.7 122 L65.25 122 Q63.75 122 63.22 120.6Z"/>
+    <path fill="#00835c" d="M152.41 101.49 Q153 100 154.6 100 L193.4 100 Q195 100 194.41 101.49 L186.79 120.51 Q186.2 122 184.6 122 L145.8 122 Q144.2 122 144.79 120.51Z"/>
+  </g>
+  <g id="origin">
+    <path fill="#09264b" d="M6 0H23L68.75 122H54Q46 122 43 114L2.5 6Q.2 0 6 0Z"/>
+  </g>
+  <g id="identifier">
+    <circle cx="205" cy="21" r="23" fill="#173f98"/>
+  </g>
+</svg>

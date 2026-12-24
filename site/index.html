@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verifiable History</title>
+<meta name="claude:search" content="An educational website about verifiable history. Three stories set in Vancouver and British Columbia show an AI helper working from an organization's published guide: a homeowner renting out a suite, a café owner adding wine and a daughter arranging help for her dad. Visitors look up which version of the rules applied on a given day, choose how each path branches, predict the steps, try the pattern on their own ideas, and check a real signed example in the browser. Navy, green and lime, with a fanned bookmark illustration.">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/components.css"><link rel="stylesheet" href="style.css"></head><body class="vh">
+<header class="vh-header"><a href="#stories" aria-label="Verifiable History home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 785 104" role="img" aria-label="Verifiable History">
+<title>Verifiable History</title>
+<g id="face" transform="translate(10 6)">
+<path fill="#112f49" d="M0 9Q0 0 9 0H44Q52 0 52 9V89L26 71L0 89Z"/>
+<path fill="#009779" d="M0 47L52 20V46L0 74Z"/>
+<path fill="#a7e439" d="M0 47L52 20V31L0 59Z"/>
+</g>
+<g transform="translate(88 12)"><path fill="#131b2c" d="M0 6H13L29.5 51L46 6H59L36 65H23Z"/></g>
+<g transform="translate(142 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M38 56C28 66 5 63 5 44C5 22 40 22 40 45H6"/></g>
+<g transform="translate(194 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65M5 46C5 32 13 26.5 26 28.5"/></g>
+<g transform="translate(223 12)"><circle cx="5" cy="10" r="6.5" fill="#131b2c"/><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65"/></g>
+<g transform="translate(242 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M24.5 8.4C15.5 6.5 11 11 11 20V65M0 29.25H24"/></g>
+<g transform="translate(272 12)"><circle cx="5" cy="10" r="6.5" fill="#131b2c"/><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65"/></g>
+<g transform="translate(291 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M40 44.5A17.5 16.5 0 1 1 5 44.5A17.5 16.5 0 1 1 40 44.5ZM40 24V65"/></g>
+<g transform="translate(346 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M40 44.5A17.5 16.5 0 1 1 5 44.5A17.5 16.5 0 1 1 40 44.5ZM5 3V65"/></g>
+<g transform="translate(400 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 3V65"/></g>
+<g transform="translate(419 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M38 56C28 66 5 63 5 44C5 22 40 22 40 45H6"/></g>
+<g transform="translate(492 12)"><path fill="#131b2c" d="M4 6H16V29H44V6H56V65H44V40H16V65H4Z"/></g>
+<g transform="translate(561 12)"><circle cx="5" cy="10" r="6.5" fill="#131b2c"/><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65"/></g>
+<g transform="translate(580 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M33 34C28.5 26 7.5 25.5 7.5 35.5C7.5 46.5 32.5 41.5 32.5 52.5C32.5 63 8.5 63.5 3 53.5"/></g>
+<g transform="translate(621 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M11 11V49C11 59 17 61.5 26 59M0 29.25H25"/></g>
+<g transform="translate(652 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M40 44.5A17.5 16.5 0 1 1 5 44.5A17.5 16.5 0 1 1 40 44.5Z"/></g>
+<g transform="translate(704 12)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65M5 46C5 32 13 26.5 26 28.5"/></g>
+<g transform="translate(733 12)"><path fill="#131b2c" d="M-1 24H11L22.5 52L33 24H45L26.5 69C21.5 81.5 14 87 2 84V74C9 75.5 13 73 15.5 67L16.5 64.5Z"/></g>
+</svg></a>
+<nav aria-label="Main"><a href="#stories" data-v="home">Stories</a><a href="#idea" data-v="idea">The idea</a><a href="#how" data-v="how">How it's done</a></nav></header>
+
+<main id="home">
+<section class="band hero"><div class="in"><div>
+<h1>Can your AI helper show you where that came from?</h1>
+<p class="lead">You ask an AI helper how to get something done. It sounds just as sure when it's working from an old copy, a lookalike site or a guess. <a href="https://www.cbsnews.com/news/aircanada-chatbot-discount-customer">Air Canada's chatbot</a> once promised a BC customer a refund that the airline's own web page ruled out.</p>
+<p class="lead">Verifiable history lets it start from the real source, and lets you check that it did.</p>
+<p style="margin-top:28px"><a class="vh-button vh-button-main" href="#stories">Start with the suite</a></p></div>
+<svg viewBox="-30 -10 460 480" role="img" aria-label="Earlier versions of a page fan out behind the current one, all bound at the same corner">
+<g transform="rotate(48 70 410)"><path fill="#d3ead0" d="M30 20H230Q262 20 262 52V372L146 300L30 372Z"/><text transform="translate(236 62) rotate(90)" fill="#112f49" font-size="18" font-weight="600">First published</text></g>
+<g transform="rotate(32 70 410)"><path fill="#8dd633" d="M30 20H230Q262 20 262 52V372L146 300L30 372Z"/><text transform="translate(236 62) rotate(90)" fill="#112f49" font-size="18" font-weight="600">Corrected</text></g>
+<g transform="rotate(16 70 410)"><path fill="#008675" d="M30 20H230Q262 20 262 52V372L146 300L30 372Z"/><text transform="translate(236 62) rotate(90)" fill="#fff" font-size="18" font-weight="600">Revised</text></g>
+<path fill="#112f49" d="M30 52Q30 20 62 20H230Q262 20 262 52V372L146 300L30 372Z"/><path fill="#009779" d="M30 226L262 118V212L30 326Z"/><path fill="#a7e439" d="M30 226L262 118V160L30 272Z"/>
+<text x="54" y="66" fill="#fff" font-size="24" font-weight="700">Current</text><text x="54" y="96" fill="#d6e6ea" font-size="16">Linked to every</text><text x="54" y="117" fill="#d6e6ea" font-size="16">version before it</text>
+</svg></div></section>
+
+<section class="band" id="stories"><div class="in">
+<h2>"I want to rent out the suite in my house"</h2>
+<p class="lead">It's July 2025. Sam bought a Vancouver house with a basement suite and assumed it was approved. Then the City's records turned up an unfinished basement and no permit. Here is how Sam's AI helper could find the right way to fix that, using a guide that carries its own history.</p>
+<p class="small" style="margin-top:16px">It happens. One Vancouver couple <a href="https://www.vancouverisawesome.com/local-news/vancouver-couples-illegal-basement-suite-triggers-city-to-shut-down-airbnb-listing-5140057">found out their suite had no permits</a> two years after they bought the house.</p>
+<ol class="steps">
+<li><div><h3>Sam says what the goal is</h3><p>No form to find and no department to guess. The helper works out which organization to start with. For this, it's the City of Vancouver.</p></div>
+<div class="chat"><p class="me">I want to rent out the suite in my house, but it was never approved. Where do I start?</p><p class="it">With the City of Vancouver. A suite isn't legal until it has a permit and passes a final inspection. I'll get the City's guide.</p></div></li>
+<li><div><h3>The helper finds the guide and checks it</h3><p>The helper can tell that this copy is exactly what was published, and that nothing newer has replaced it. It notes the version, because rules change.</p></div>
+<div><div class="vh-document" id="sheet"></div><div id="sheetSays" aria-live="polite"></div></div></li>
+<li><div><h3>It looks at who stands behind it</h3><p>Anyone can put a city's name on a page. So the helper checks the link from both ends: the guide names the City, and the City lists the guide. Then it asks the same about the City: is it on the Province's list of municipalities?</p><p>Compare that with today, or try a lookalike.</p><div class="vh-row" id="pubs"></div><p class="small" style="margin-top:20px">The Province already publishes <a href="https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/local-governments/finance/local-government-statistics/local_government_legal_name_and_incorporation_dates.pdf">a list of its municipalities</a>. The idea here is to add an identity beside each name, so software can check it.</p></div>
+<div id="chain" aria-live="polite"></div></li>
+<li><div><h3>Sam sends back one proof</h3><p>Today, owners sign a letter in front of a witness that says they own the property. Here Sam shares a digital proof instead, after looking over what it says. The application goes in on July 8, along with the identifier of the version Sam relied on.</p></div>
+<div class="proof"><div><b>Shared with the City</b><p>Sam owns this house</p></div><div><b>Stays with Sam</b><p>The mortgage, the price paid, any other property</p></div></div></li>
+</ol>
+<div class="change"><h3>Then the rules change</h3>
+<div class="two"><div><p>On September 15, 2025, Vancouver's new Building By-law takes effect. The guide is updated the same day. Nobody did anything wrong. The rules simply moved on.</p>
+<p>That winter, at an inspection, someone asks which rules apply to Sam. A web page shows only what it says now. A history shows what it said on the day.</p>
+<p class="q">Whose application is it?</p><div class="vh-row" id="when"></div></div>
+<div><ol class="vh-history" id="versions"></ol><div id="whenSays" aria-live="polite"></div></div></div>
+<p class="small">The change of by-law is real. <a href="https://bylaws.vancouver.ca/consolidated/14343.pdf">Building By-law 14343</a> replaced By-law 12511, and keeps the earlier one for permits applied for before September 15, 2025.</p></div>
+<div class="journey" id="j0"></div>
+</div></section>
+
+<section class="band line"><div class="in">
+<h2>"I want to serve wine with dinner"</h2>
+<p class="lead">Maya runs a small café in Vancouver. The goal is different and so is the organization. The steps are the same.</p>
+<ol class="quick" id="q1"></ol>
+<div class="journey" id="j1"></div>
+</div></section>
+
+<section class="band line"><div class="in">
+<h2>"I want to help Dad stay at home"</h2>
+<p class="lead">Dana's dad lives in Vancouver and needs a hand with meals and bathing. Dana asks the same kind of helper. <b>You've seen this twice now. What happens next?</b></p>
+<div class="vh-row" id="guess"></div><p id="hint" role="status"></p>
+<ol class="quick" id="q2"></ol>
+<div class="journey" id="j2" hidden></div>
+</div></section>
+
+<section class="band tint" id="pattern"><div class="in">
+<h2>Take the stories away and this is left</h2>
+<ol class="bare"><li><b>Someone has a goal</b></li><li><b>A guide says how</b> and shows it's current</li><li><b>Its publisher is known</b> and others vouch for it</li><li><b>One proof goes back</b> and the next step opens</li></ol>
+<h2 class="second">Where else would you want this?</h2>
+<p class="lead">Pick one, or start your own. Answer in your head before you look.</p>
+<div class="vh-row" style="margin-top:24px" id="where"></div>
+<div class="blank" id="blank"></div>
+</div></section>
+
+<section class="band tint"><div class="in">
+<h2>Trust flows both ways, from the same root</h2>
+<p class="lead">In every story a guide comes one way and a proof goes back the other. What someone is given at one step becomes the proof for the next. It looks like two problems, but both come down to the same two questions.</p>
+<div class="both"><div class="up"><h3>Information you can rely on</h3><p>Is this guide really from the City? Is it current? Has anyone altered it?</p></div>
+<div class="up"><h3>Proof you can share</h3><p>I own this home. My business is registered. I can arrange home care for my dad. Nothing more than that.</p></div>
+<div class="root"><div style="padding:0"><h3>Who is this?</h3><p>One lasting identity, with a history anyone can check.</p></div><div style="padding:0"><h3>Who vouches for them?</h3><p>Others you may already recognize, and who vouches for those in turn.</p></div></div></div>
+</div></section>
+
+<section class="band tint" id="idea"><div class="in">
+<h2>Five simple rules sit underneath</h2>
+<p class="lead">Rules are revised, staff come and go, and programs get new names. The rules let something change and still be recognizably itself.</p>
+<dl class="rules" id="rules"></dl></div></section>
+
+<section class="band tint"><div class="in web"><div>
+<h2>Simple rules, complex outcomes</h2>
+<p class="lead">Each link is small: a guide and its publisher, a publisher and whoever vouches for it, a guide and the step that follows. Nobody has to design the whole map. It grows as each organization adds its own part.</p>
+<div class="vh-row" id="layers"></div><p id="netSays" role="status" style="margin-top:18px"></p>
+</div>
+<svg id="net" viewBox="0 0 520 500" role="img" aria-label="People, guides and publishers, joined by the links between them"></svg></div></section>
+<div style="background:var(--brand-navy);--band-from:var(--ground-tint)"><svg class="vh-band" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--band-from)" d="M0 0H1200V20L0 110Z"/><path fill="#a7e439" d="M0 110L1200 20V52L0 142Z"/><path fill="#009779" d="M0 142L1200 52V100L0 190Z"/></svg></div>
+<section class="band" data-theme="dark"><div class="in"><h2>People still decide what to trust</h2><p class="lead">The technology supplies evidence. Laws, institutions and good judgment do the rest, and each field can choose where its trust starts.</p><p style="margin-top:28px"><a class="vh-button vh-button-main" href="#how">Check a signed guide</a></p></div></section>
+</main>
+
+<main id="howview" data-theme="dark" hidden>
+<section class="band"><div class="in"><h1>How it's done</h1>
+<p class="lead">A small family of open specifications does the work. Each has one job, and all but the credentials build on the same kind of history.</p></div></section>
+<section class="band"><div class="in"><h2>One job each</h2>
+<table class="stack"><thead><tr><th>The job</th><th>What does it</th><th>In Sam's story</th><th>Status</th></tr></thead><tbody id="specs"></tbody></table></div></section>
+
+<section class="band"><div class="in"><h2>Try it on a real signed guide</h2>
+<p class="lead">The guide is our own simplified version of the City of Vancouver's public page. We signed one copy ourselves, and one as a stand-in for a city, with dates that follow Sam's story, so you can see what changes when a publisher signs its own and a province lists it. The signatures and histories are real, and your browser checks them as you choose each one.</p>
+<div class="vh-row" style="margin-top:24px" id="cases"></div>
+<div class="two"><div><div id="verdict" aria-live="polite"></div><div class="vh-document" id="copy2" style="margin-top:28px"></div></div>
+<ul class="checks" id="checks"></ul></div>
+<div class="vh-pair"><div><h3 id="pubName"></h3><p id="pubSays"></p></div><ul id="links"></ul><div><h3>Create or legalize a suite in your home</h3><p id="rec"></p></div></div>
+<p><span class="vh-tag vh-tag-idea">Proposal</span> This two-way link between a guide and its publisher isn't in the specifications yet. It is one option being taken to the people who write them.</p>
+</div></section>
+
+<section class="band"><div class="in"><h2>Which version applied that day?</h2>
+<p class="lead">The guide's history answers that. Each entry is dated and tied to the one before. Sam's application also carries the version's own identifier, so a later change to the past wouldn't match what Sam kept.</p>
+<div class="vh-row" style="margin-top:24px" id="days"></div>
+<p class="day"><label for="day">Or enter a date</label><input type="date" id="day" min="2025-01-01" max="2026-12-31"></p>
+<div id="daySays" aria-live="polite"></div></div></section>
+
+<section class="band"><div class="in"><h2>Authorities list what they govern</h2>
+<p class="lead">The City lists its guides. The Province could list its municipalities, and some day Canada could list its provinces. A helper that recognizes one of those lists can follow it down to the guide in front of Sam.</p>
+<div class="vh-pair"><div><h3>Stand-in province</h3><p>A signed list of municipalities</p></div><ul><li>lists this city</li><li>carries the province's signed statement</li></ul><div><h3>Stand-in city</h3><p>A did:webvh identity, with a whois-vh record</p></div></div>
+<p><span class="vh-tag vh-tag-idea">Idea</span> The Province already publishes <a href="https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/local-governments/finance/local-government-statistics/local_government_legal_name_and_incorporation_dates.pdf">its list of local governments</a> as a PDF. The new part would be an identity beside each name. How a list like this is published and searched is still open, so our example is only names, identities and a signature. One option for asking a registry whom it recognizes is the <a href="https://trustoverip.github.io/tswg-trust-registry-protocol/approved/">Trust Registry Query Protocol</a> from Trust Over IP.</p>
+<h3 style="margin-top:40px">There is no single top</h3>
+<p class="lead">Each field can have its own root of trust. For municipalities it might be the Province, a federal list or a federation that lists its members. Whoever relies on a list decides whether to recognize it. The certificates behind secure websites work differently: trust runs down a hierarchy from authorities chosen in advance for everyone.</p>
+<p class="small" style="margin-top:20px">A did:webvh identity also names a web address, such as vancouver.ca. That is one more useful sign, but it leans on the domain name system, so the trust doesn't start there.</p></div></section>
+
+<section class="band"><div class="in"><h2>From one guide to a journey</h2>
+<p class="lead">Each guide says what you need, what you get and where that leads. When one guide gives what another needs, a path opens up. Nobody draws the whole route, and it bends to fit the person travelling it.</p>
+<p class="lead">In this example those lines are simply written in the guide. The specifications don't set a shared way to write them, so that is a good question for the organizations that try this first.</p></div></section>
+
+<section class="band"><div class="in"><h2>Read the records</h2>
+<p class="lead">Each record is a plain text file with one entry per line. The identifier is set by the first entry and never changes. Every later entry is tied to the one before it. The registry is the exception: a simple signed list, until its format is settled.</p>
+<div class="vh-row" style="margin-top:24px" id="files"></div><div class="vh-row" style="margin-top:10px" id="entries"></div>
+<p style="margin-top:16px" class="small" id="fid"></p><pre class="vh-code" id="raw" tabindex="0" role="region" aria-label="Record text"></pre>
+<div class="vh-row" style="margin-top:12px;align-items:center"><button class="vh-button" id="copy">Copy the whole file</button><span id="copied" role="status"></span></div></div></section>
+
+<section class="band"><div class="in"><h2>Where the rules come from</h2>
+<p class="lead">Every step in the stories starts from something public. BC publishes its laws as XML that software can read, and the City publishes its business licences as open data. A helper can already use all of this. What a copy can't do yet is show, by itself, who published it and whether it's current.</p>
+<table class="stack"><thead><tr><th>In the stories</th><th>What it rests on</th></tr></thead><tbody id="laws"></tbody></table>
+<h3 style="margin-top:40px">Other sources</h3><ul class="plain" id="sources"></ul>
+<p class="small" style="margin-top:28px">Contains information derived from material the Province of British Columbia made available at <a href="https://www.bclaws.gov.bc.ca/">bclaws.gov.bc.ca</a>, used under the <a href="https://free.bcpublications.ca/standards/Licence.html">King's Printer Licence, British Columbia</a>. It was not produced in affiliation with, or with the endorsement of, the Province of British Columbia. THESE MATERIALS ARE NOT AN OFFICIAL VERSION.</p></div></section>
+
+<section class="band"><div class="in"><h2>What it can't do</h2><ul class="plain"><li>It shows who said something and when. It can't show that they were right.</li><li>It gives an agent solid sources. The agent can still misread them.</li><li>A history can't reveal by itself that a newer copy exists elsewhere. That is why independent parties can keep copies and compare.</li></ul>
+</div></section>
+</main>
+<footer class="band" style="padding-block:28px"><div class="in"><p class="small">This is an example, not a working service. The people are invented. The steps are simplified from public City of Vancouver and Province of BC information as of December 2026, and neither one publishes or endorses this site. For the real thing, go to <a href="https://vancouver.ca/">vancouver.ca</a> and <a href="https://www2.gov.bc.ca/">gov.bc.ca</a>.</p></div></footer>
+<script src="site.js"></script></body></html>

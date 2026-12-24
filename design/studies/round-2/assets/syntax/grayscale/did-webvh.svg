@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 4 491 84" role="img" aria-labelledby="title description">
+  <title id="title">Syntax · did:webvh</title>
+  <desc id="description">The letters web sit between the colon and the same layered vh.</desc>
+    <g transform="translate(0 0)">    <path fill="none" d="M43 59 A19.5 19.5 0 1 1 4 59 A19.5 19.5 0 1 1 43 59 Z M43 13V78" stroke="#272727" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g transform="translate(61 0)">    <path fill="none" d="M7 40V78" stroke="#272727" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>    <circle cx="7" cy="18" r="7.6" fill="#272727"/></g>
+    <g transform="translate(89 0)">    <path fill="none" d="M43 59 A19.5 19.5 0 1 1 4 59 A19.5 19.5 0 1 1 43 59 Z M43 13V78" stroke="#272727" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g transform="translate(150 0)">    <circle cx="9" cy="43" r="8" fill="#5a5a5a"/>    <circle cx="9" cy="75" r="8" fill="#5a5a5a"/></g>
+    <g transform="translate(184 0)">    <path fill="none" d="M4 40L16 78L31 41L46 78L58 40" stroke="#272727" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g transform="translate(257 0)">    <path fill="none" d="M40 73 C23 86 4 76 4 59 C4 34 41 31 42 58 H7" stroke="#272727" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g transform="translate(315 0)">    <path fill="none" d="M43 59 A19.5 19.5 0 1 1 4 59 A19.5 19.5 0 1 1 43 59 Z M4 13V78" stroke="#272727" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g id="core" transform="translate(374 0)">
+    <path fill="#4b4b4b" d="M27 47L30 38 Q32 33 37 33 H48 L43 47Z M53 28V15 Q53 7 61 7 Q69 7 69 15 V28Z"/>
+    <path fill="#5b5b5b" d="M21 65L26 51 H42L37 65Z M53 32H69V38 C79 29 101 30 104 47H53Z"/>
+    <path fill="#606060" d="M20 82L20 69H36L32 79Q30 84 25 84Z M53 51H70V65H53Z M88 51H105V65H88Z"/>
+    <path fill="#676767" d="M53 69H70V77Q70 84 62 84H61Q53 84 53 77Z M88 69H105V77Q105 84 97 84H96Q88 84 88 77Z"/>
+    <path fill="#2e2e2e" d="M-3 41 Q-6 33 2 33 H8 Q12 33 14 39 L29 83 Q27 84 24 84 H18 Q13 84 11 78Z"/>
+  </g>
+</svg>

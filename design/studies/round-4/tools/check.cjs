@@ -1,0 +1,56 @@
+const {chromium}=require('playwright'), axe=require('axe-core')
+const {pathToFileURL}=require('url'),assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch()
+ try{
+ const p=await b.newPage()
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ await p.goto(pathToFileURL('index.html').href)
+ console.log('Chromium',b.version(),'axe',axe.version)
+ for(const [width,height] of [[320,680],[390,844],[744,1133],[768,1024],[820,1180],[1024,768],[1180,820],[1366,1024]]){
+ await p.setViewportSize({width,height})
+ const check=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('label,a,[role=button]')].filter(e=>e.getBoundingClientRect().height>0 && e.getBoundingClientRect().height<44).length,...[...document.images].filter(im=>!im.naturalWidth).map(im=>im.alt)])
+ console.log(width,check); assert.deepEqual(check,[0,0])
+ if(process.env.PROOFDIR && [390,768,1180].includes(width))await p.screenshot({path:process.env.PROOFDIR+'/'+width+'.png'})
+ }
+ await p.setViewportSize({width:1120,height:1150})
+ await p.addScriptTag({content:axe.source})
+ for(let i=0;i<4;i++)await p.keyboard.press('Tab')
+ assert(await p.locator('#colour').evaluate(el=>el===document.activeElement))
+ for(const id of ['colour','gray','ink','reverse']){
+ if(id!=='colour')await p.keyboard.press('ArrowRight')
+ assert(await p.locator('#'+id).isChecked())
+ assert.equal(await p.locator('#matrix .art:visible').count(),18)
+ const flags=await p.evaluate(async()=>(await axe.run()).violations.map(v=>[v.id,v.nodes.slice(0,2).map(n=>n.target)]))
+ console.log(id,JSON.stringify(flags));assert.deepEqual(flags,[])
+ await p.locator('#matrix').screenshot({path:'proofs/'+id+'.png'})
+ }
+ await p.keyboard.press('Tab')
+ await p.keyboard.press('Enter')
+ await p.waitForURL('**/index.html#A',{timeout:3000})
+ for(const id of ['A','C','D','use','sizes','print']){
+ await p.locator('a[href="#'+id+'"]').first().click()
+ await p.waitForURL('**/index.html#'+id,{timeout:3000})
+ await p.locator('#'+id+' nav a').click()
+ await p.waitForURL('**/index.html#overview',{timeout:3000})
+ }
+ await p.locator('label[for=colour]').click()
+ await p.locator('#matrix .art.colour').first().click()
+ await p.keyboard.press('ArrowRight')
+ await p.locator('#next').click()
+ assert.equal(await p.locator('#title').innerText(),'Glacier · did:webvh')
+ await p.locator('#style').click()
+ assert.equal(await p.locator('#style').innerText(),'Show one ink')
+ const modalFlags=await p.evaluate(async()=>(await axe.run()).violations.map(v=>v.id))
+ console.log('zoom',modalFlags);assert.deepEqual(modalFlags,[])
+ await p.keyboard.press('Escape')
+ assert(!await p.locator('dialog').isVisible())
+ await p.mouse.move(0,0)
+ await p.evaluate(()=>{document.activeElement.blur();window.scrollTo(0,0)})
+ await p.pdf({path:'VH-round-4.pdf',preferCSSPageSize:true,printBackground:true,tagged:true,outline:true})
+ await p.locator('#applications').screenshot({path:'proofs/applications.png'})
+ await p.locator('#reductions').screenshot({path:'proofs/reductions.png'})
+ assert.deepEqual(errors,[])
+ }finally{await b.close()}
+})()

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 204 144" role="img" aria-labelledby="title description">
+  <title id="title">Bloom · VH Log</title>
+  <desc id="description">Three successive blue pages fan out from one open centre.</desc>
+  <g id="page-1" transform="rotate(-60 100 100)">    <path fill="#112b55" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+  <g id="page-2" transform="rotate(0 100 100)">    <path fill="#174799" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+  <g id="page-3" transform="rotate(60 100 100)">    <path fill="#0564b2" d="M85 81 Q43 51 63 10 C84 3 107 1 130 9 Q98 21 85 81Z"/></g>
+</svg>

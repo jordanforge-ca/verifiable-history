@@ -1,0 +1,104 @@
+{
+  "rows": {
+    "band0": [
+      "A",
+      "S0",
+      "T0",
+      "S0",
+      "T0",
+      "S0"
+    ],
+    "band1": [
+      "A",
+      "S1",
+      "T1",
+      "S1",
+      "T1",
+      "S1"
+    ],
+    "band2": [
+      "A",
+      "S2",
+      "T2",
+      "S2"
+    ],
+    "band3": [
+      "A",
+      "S3",
+      "T3",
+      "S3"
+    ],
+    "band4": [
+      "A",
+      "S4",
+      "T4",
+      "S4"
+    ]
+  },
+  "band0_sequence": [
+    "A",
+    "S",
+    "T",
+    "S",
+    "T",
+    "S"
+  ],
+  "slopes_measured": {
+    "left_edges": [
+      0.3229,
+      0.3177,
+      0.3177
+    ],
+    "forward_edges": [
+      0.2812,
+      0.2812,
+      0.276,
+      0.2812
+    ],
+    "m": 0.3194,
+    "k": 0.2799
+  },
+  "horizontal_widths_measured": {
+    "left": 87.913,
+    "anchor": 43.817,
+    "mid": 87.216,
+    "right": 87.109,
+    "vgap": 57.582,
+    "hgap": 87.218
+  },
+  "perpendicular_widths_measured": {
+    "left": 83.744,
+    "middle": 83.987,
+    "right": 83.884,
+    "anchor": 41.739
+  },
+  "anchor_ratio_measured": 0.4984,
+  "rows_used": 304,
+  "anchor_rows_checked": 848,
+  "anchor_rows_missing": 0,
+  "anchor_horizontal_min_max": [
+    44.0,
+    44.25
+  ],
+  "separator_rows": 52,
+  "separator_rows_background_after_anchor": 52,
+  "white_runs_inside_bands": 0,
+  "anchor_pixels_sampled": 73035,
+  "anchor_pixels_exact_colour": 73035,
+  "family_identical_monogram": {
+    "did-vh.svg": true,
+    "did-webvh.svg": true
+  },
+  "monogram_transform": {
+    "did-vh.svg": false,
+    "did-webvh.svg": false
+  },
+  "labels": {
+    "did-vh.svg": [
+      "did:vh"
+    ],
+    "did-webvh.svg": [
+      "did:webvh"
+    ]
+  }
+}

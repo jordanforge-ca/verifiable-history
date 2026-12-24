@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 357 100" role="img" aria-label="did:vh">
+<title>did:vh</title>
+<g id="bookmark">
+<g id="leaf0" transform="translate(6 6) rotate(16 6 86)">
+<path fill="#131b2c" d="M39 5H44Q52 5 52 13V53L39 5Z"/>
+</g>
+<g id="face" transform="translate(6 6)">
+<path fill="#131b2c" d="M0 9Q0 0 9 0H44Q52 0 52 9V89L26 71L0 89Z M0 47L52 20V30L0 57Z" fill-rule="evenodd"/>
+</g>
+</g>
+<g id="lettering" transform="translate(101 12)"><g transform="translate(0 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(55 0)">    <circle cx="5" cy="10" r="6.5" fill="#131b2c"/>    <path fill="none" d="M5 24V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(74 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(129 0)">    <circle cx="6" cy="32" r="6.5" fill="#131b2c"/>    <circle cx="6" cy="59" r="6.5" fill="#131b2c"/></g><g transform="translate(152 0)">    <path fill="#131b2c" d="M-1 24H11L22 53L33 24H45L28 65H16Z"/></g><g transform="translate(201 0)">    <path fill="none" d="M5 3V65 M5 44C5 23 38 22 38 42V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g></g>
+</svg>

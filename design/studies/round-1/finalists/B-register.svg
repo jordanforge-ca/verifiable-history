@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 136" role="img" aria-labelledby="name description">
+  <title id="name">VH · Register</title>
+  <desc id="description">A fine line branches from the foot of a serif V and rises to become the crossbar of an H.</desc>
+  <g fill="#17191c">
+    <path id="ligature" fill-rule="evenodd" d="M1 3 H65 V11 C48 12 45 16 51 31 L77 97 L101 30 C106 16 102 12 87 11 V3 H154 V11 C141 12 137 16 137 29 V60 C153 57 169 55 184 46 V29 C184 16 180 12 166 11 V3 H229 V11 C215 12 211 16 211 29 V106 C211 119 215 123 229 124 V132 H166 V124 C180 123 184 119 184 106 V61 C169 69 153 70 137 73 V106 C137 119 141 123 154 124 V132 H92 V124 C106 123 110 119 110 106 V83 C95 91 82 107 73 134 H61 L19 26 C15 16 12 12 1 11 Z M110 36 L93 81 Q100 73 110 69 Z"/>
+  </g>
+</svg>

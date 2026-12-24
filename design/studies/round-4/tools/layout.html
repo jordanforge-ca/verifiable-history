@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Verifiable History · Round 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:#1a2024;font:1.0625rem/1.42 "Helvetica Neue",Arial,sans-serif}
+main{width:min(92%,1250px);margin:auto}
+section{padding:0 0 3rem;border-bottom:1px solid #878d90}
+nav,.controls,aside{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
+nav{min-height:4rem;border-bottom:1px solid #26302f}
+nav,small{font:600 .785rem/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+nav a,aside a{display:inline-flex;align-items:center;min-height:44px}
+a{color:inherit;text-underline-offset:.23em}
+a:focus-visible,button:focus-visible,input:focus-visible+label,[role=button]:focus-visible{outline:3px solid #1533c1;outline-offset:-3px}
+section:focus{outline:none}
+h1,h2,h3,p,fieldset{margin:0;padding:0}
+h1,h2,.tag span,.row a span{font:normal clamp(2.85rem,6.5vw,5.4rem)/1.05 Baskerville,"Times New Roman",serif;letter-spacing:-.043em}
+h1,h2{margin:1.6rem 0 .7rem}
+h2{font-size:clamp(2.35rem,5vw,4rem)}
+p{color:#424b4e}
+.intro{max-width:68ch;font-size:1.14rem}
+.controls{margin:1rem 0 .6rem}
+fieldset{border:0;display:flex;gap:.25rem;flex-wrap:wrap;min-width:0}
+input,legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+label,button{border-radius:3rem;min-height:44px;padding:.45rem 1rem;display:inline-flex;align-items:center;min-width:44px;justify-content:center;font:inherit;font-size:1rem;color:inherit;background:transparent;border:1px solid #89918f;cursor:pointer}
+input:checked+label{background:#1b2327;color:white;border-color:#1b2327}
+input:checked:focus-visible+label{outline-color:#7dccfd}
+.row{display:grid;grid-template-columns:17% repeat(3,minmax(0,1fr));gap:3px;margin-bottom:3px}
+.columns{text-align:center;font-size:1rem;color:#414749;padding:.55rem 0}
+.tag,.row a{display:flex;flex-direction:column;justify-content:center;background:var(--tint);padding:.6rem 1rem;gap:.25rem;text-decoration:none}
+.tag span,.row a span{font-size:clamp(1.6rem,2.7vw,2.5rem)}
+small{color:#374746}
+.sample,.art{display:grid;place-items:center;min-width:0}
+.art{width:100%;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);height:clamp(94px,10vw,146px);background:white}
+.art img{height:67%;width:76%}
+img{display:block;object-fit:contain}
+.series-C .art img{width:89%;height:70%}
+.series-D .art img{width:83%;height:63%}
+.series-D .sample:last-child img{width:91%}
+.group{margin-top:1.1rem}
+.group .art{height:clamp(122px,14vw,186px)}
+#matrix .art{display:none}
+#overview:has(#colour:checked) #matrix .colour,#overview:has(#gray:checked) #matrix .gray,#overview:has(#ink:checked) #matrix .ink,#overview:has(#reverse:checked) #matrix .ink{display:grid}
+#overview:has(#reverse:checked) #matrix .ink,.night{background:#141d2e}
+#overview:has(#reverse:checked) #matrix img,.night img{filter:brightness(0) invert(1)}
+#overview:has(:is(#gray,#ink,#reverse):checked) .row a{background:#e7e7e3}
+.tip{font-size:.96rem;margin-top:.85rem}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:1.7rem 0}
+h3{font-size:1.2rem;letter-spacing:-.025em;margin-bottom:.45rem}
+aside{border-top:1px solid #afb5ae;align-items:baseline;flex-wrap:nowrap;gap:4%;margin-top:1.35rem;padding-top:1rem}
+aside small{flex-shrink:0}
+aside a{font-weight:600}
+aside p{max-width:65ch}
+#reductions{margin:1.5rem 0}
+.test{display:grid;grid-template-columns:1fr 1fr;background:white;gap:4%;padding:1.1rem;margin-bottom:3px}
+.strip{display:flex;align-items:end;justify-content:space-around;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.strip span{display:grid;justify-items:center;gap:.6rem}
+.strip b{font:normal .85rem Menlo,monospace}
+#inks{margin-top:1.5rem}
+[role=button]{cursor:zoom-in}
+dialog{padding:1.7rem;border:0;width:min(94vw,900px);color:#1a2024;background:white}
+dialog::backdrop{background:#091925aa}
+dialog h2{font-size:clamp(1.75rem,4vw,2.75rem);margin:0}
+dialog .art{height:clamp(120px,46dvh,480px)}
+dialog .art img{width:83%;height:73%}
+@media(hover:hover){.row a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}[role=button]:hover{outline:1px solid #87918f;outline-offset:-1px}}
+@media screen and (max-width:1150px){.test{grid-template-columns:1fr;gap:1.5rem}.strip{max-width:38rem}}
+@media screen and (max-width:910px){body{font-size:1rem}main{width:95%}.row a,.tag{padding:.5rem}.row a span,.tag span{font-size:1.48rem}label{font-size:.96rem;padding:.4rem .8rem}.controls{margin:.75rem 0}.intro{font-size:1rem}.art{height:100px}}
+@media screen and (max-width:660px){
+ main{width:92%}nav{font-size:.7rem;gap:.3rem}#overview nav span{width:100%;padding-top:.9rem}h1{font-size:clamp(2.15rem,10vw,3.2rem)}
+ .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .row a,.tag{grid-column:1/-1;flex-direction:row;justify-content:start;align-items:center;gap:.6rem;min-height:44px}
+ .row a span,.tag span{font-size:1.38rem}.columns>span{display:none}.columns{font-size:.88rem}
+ .art,.group .art{height:clamp(75px,19vw,114px)}.notes{grid-template-columns:1fr;gap:1.3rem}
+ label,button{padding:.4rem .6rem;font-size:.91rem}aside{display:block}dialog{padding:.8rem}
+ .strip{gap:.55rem}.test{padding:.8rem}
+}
+@media(forced-colors:active){input:checked+label{outline:3px double Highlight}.art{forced-color-adjust:none}}
+#applications{margin-top:1.3rem}
+.example{margin-top:1rem}
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.demos h3{font-size:1.04rem;margin:.3rem 0 .7rem}
+.browser,.doc,.jacket{min-height:180px;border-radius:7px;overflow:hidden}
+.browser{background:#e3e6eb;padding:.75rem .75rem 0}
+.tab,.spec,.doc>div:first-child{display:flex;align-items:center;gap:1rem}
+.tab{font-size:.86rem;padding:.55rem .7rem;background:white;border-radius:8px 8px 0 0;max-width:72%}
+.tab span,.doc span{margin-left:auto}
+.spec{background:white;padding:1.6rem 1.2rem;font-weight:600;font-size:1.18rem;min-height:131px}
+.jacket{background:white;border-left:9px solid #293444;padding:1.4rem 1.9rem;box-shadow:inset 0 0 0 1px #e3e2d9}
+.jacket div{font:normal 2rem/1 Baskerville,Georgia,serif;letter-spacing:-.03em;margin:1.9rem 0 .5rem}
+.doc{background:#172333;color:white}
+.doc>div:first-child{background:white;color:#263339;padding:1.1rem 1.4rem}
+.code{font:1rem Menlo,monospace;padding:1.2rem 1.4rem .5rem}
+.rule{height:5px;border-radius:4px;background:#72839a;margin:.45rem 1.4rem;width:72%}
+.short{width:48%}
+@media screen and (max-width:700px){.demos{grid-template-columns:1fr}.spec{padding:1rem;gap:.6rem}}
+@page{size:900px 1200px;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{width:100%}body{font-size:18px;line-height:1.4}
+ section{border:0;padding:20px 42px;break-after:page}section:last-child{break-after:auto}
+ dialog,.tip,.controls{display:none!important}
+ nav{min-height:54px}h1{font-size:69px}h2{font-size:51px}
+ .intro{font-size:19px;margin-bottom:20px}
+ .row a span,.tag span{font-size:28px}
+ .art{height:125px}.group .art{height:142px}
+ .notes{margin:25px 0 18px}
+ .test{padding:9px 12px;gap:20px}#reductions{margin:12px 0}.strip{margin-top:7px}.strip span{gap:5px}
+ .strip{gap:5px}.strip img{max-width:100%}
+ .test:nth-child(n+3) .strip{flex-wrap:nowrap;justify-content:space-between}
+ .test:nth-child(n+3) .strip span{min-width:0}
+ #overview:has(#reverse:checked) #matrix img{filter:none}
+ #matrix .art{display:none!important}#matrix .art.colour{display:grid!important}
+ [role=button]{outline:0!important}
+}
+</style>
+</head><body><main>
+<section id="overview" tabindex="-1" aria-label="Overview">
+<nav aria-label="Review sections"><span>Round 04 &nbsp; / &nbsp; Private review</span><a href="#use">In use ↘</a><a href="#sizes">Small sizes ↘</a><a href="#print">One ink ↘</a></nav>
+<h1>Verifiable History</h1>
+<p class="intro">Six variations on Strata, Ribbon and Syntax. Read each row from the shared log to the two DID methods built on it.</p>
+<div class="controls"><small>Colour and depth</small>
+<fieldset><legend>Choose a treatment</legend>
+<input type="radio" name="mode" id="colour" checked><label for="colour">Colour</label>
+<input type="radio" name="mode" id="gray"><label for="gray">Gray</label>
+<input type="radio" name="mode" id="ink"><label for="ink">One ink</label>
+<input type="radio" name="mode" id="reverse"><label for="reverse">Reverse</label>
+</fieldset></div>
+<div id="matrix"><!--matrix--></div>
+<p class="tip">Select a name to compare it with Round 3. Select a drawing to enlarge it.</p>
+<aside><small>Studio choice</small><p><b>C1 Ember</b> gives the log a recognisable bookmark and keeps every name explicit. <b>A2 Signal</b> is my choice when the initials have to stand alone.</p></aside>
+</section>
+<!--pages-->
+</main>
+<dialog aria-labelledby="title">
+<div class="controls"><h2 id="title" aria-live="polite"></h2><button id="close" autofocus>Close</button></div>
+<div id="zoom" class="art"></div>
+<div class="controls"><button id="prev" aria-label="Previous member">←</button><button id="style"></button><button id="next" aria-label="Next member">→</button></div>
+</dialog>
+<script>
+const dlg=document.querySelector('dialog')
+if(dlg.showModal){
+ let key,index,mode
+ const all=[...document.querySelectorAll('.sample')]
+ const select=(k,i)=>all.find(x=>x.dataset.key===k&&+x.dataset.n===i)
+ const modes=['colour','gray','ink','reverse']
+ function show(change=0){
+  index=(index+change+3)%3
+  const s=select(key,index)
+  document.querySelector('#title').textContent=s.dataset.name+' · '+s.dataset.role
+  const el=s.querySelector('.'+(mode==='reverse'?'ink':mode)+' img')
+  const zone=document.querySelector('#zoom')
+  zone.classList.toggle('night',mode==='reverse')
+  zone.replaceChildren(el.cloneNode(true))
+  const style=document.querySelector('#style')
+  style.hidden=key.length===1
+  style.textContent='Show '+['gray','one ink','reverse','colour'][modes.indexOf(mode)]
+ }
+ document.querySelectorAll('.sample .art').forEach(el=>{
+  const data=el.parentElement.dataset
+  el.setAttribute('role','button')
+  el.setAttribute('aria-label','Enlarge '+data.name+' '+el.querySelector('img').alt)
+  el.tabIndex=0
+  el.onclick=()=>{
+   key=data.key;index=+data.n
+   mode=el.closest('#matrix')?document.querySelector('input:checked').id:el.classList.contains('ink')?'ink':'colour'
+   show();dlg.showModal()
+  }
+  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
+ })
+ document.querySelector('#close').onclick=()=>dlg.close()
+ document.querySelector('#prev').onclick=()=>show(-1)
+ document.querySelector('#next').onclick=()=>show(1)
+ document.querySelector('#style').onclick=()=>{mode=modes[(modes.indexOf(mode)+1)%4];show()}
+ dlg.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)}
+}
+</script></body></html>

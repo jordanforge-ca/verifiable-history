@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-.2 -1.5 24.6 16.8" role="img" aria-labelledby="title description">
+  <title id="title">Strata small · did:vh</title>
+  <desc id="description">VH with a single dot.</desc>
+  <g id="top">
+    <path fill="#464646" d="M2 0H5L7 5H4Z M10 0H15L13 5H8Z"/>
+  </g>
+  <g id="middle">
+    <path fill="#676767" d="M4 6H22L20.4 10H5Z"/>
+  </g>
+  <g id="foot">
+    <path fill="#696969" d="M5 11H11L9.4 15H5Z M14.6 11H20L18.4 15H13Z"/>
+  </g>
+  <g id="origin">
+    <path fill="#202020" d="M0 0H3L8 15H5Z"/>
+  </g>
+    <circle cx="20.7" cy="2" r="2.8" fill="#464646"/>
+</svg>

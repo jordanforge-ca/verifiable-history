@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 499 176" role="img" aria-label="Verifiable History">
+<title>Verifiable History</title>
+<g id="face" transform="translate(8 10) scale(1.56)">
+<path fill="#131b2c" d="M0 9Q0 0 9 0H44Q52 0 52 9V89L26 71L0 89Z M0 47L52 20V30L0 57Z" fill-rule="evenodd"/>
+</g>
+<g transform="translate(110 4)"><path fill="#131b2c" d="M0 6H13L29.5 51L46 6H59L36 65H23Z"/></g>
+<g transform="translate(164 4)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M38 56C28 66 5 63 5 44C5 22 40 22 40 45H6"/></g>
+<g transform="translate(216 4)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65M5 46C5 32 13 26.5 26 28.5"/></g>
+<g transform="translate(245 4)"><circle cx="5" cy="10" r="6.5" fill="#131b2c"/><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65"/></g>
+<g transform="translate(264 4)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M24.5 8.4C15.5 6.5 11 11 11 20V65M0 29.25H24"/></g>
+<g transform="translate(294 4)"><circle cx="5" cy="10" r="6.5" fill="#131b2c"/><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65"/></g>
+<g transform="translate(313 4)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M40 44.5A17.5 16.5 0 1 1 5 44.5A17.5 16.5 0 1 1 40 44.5ZM40 24V65"/></g>
+<g transform="translate(368 4)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M40 44.5A17.5 16.5 0 1 1 5 44.5A17.5 16.5 0 1 1 40 44.5ZM5 3V65"/></g>
+<g transform="translate(422 4)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 3V65"/></g>
+<g transform="translate(441 4)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M38 56C28 66 5 63 5 44C5 22 40 22 40 45H6"/></g>
+<g transform="translate(108 84)"><path fill="#131b2c" d="M4 6H16V29H44V6H56V65H44V40H16V65H4Z"/></g>
+<g transform="translate(177 84)"><circle cx="5" cy="10" r="6.5" fill="#131b2c"/><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65"/></g>
+<g transform="translate(196 84)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M33 34C28.5 26 7.5 25.5 7.5 35.5C7.5 46.5 32.5 41.5 32.5 52.5C32.5 63 8.5 63.5 3 53.5"/></g>
+<g transform="translate(237 84)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M11 11V49C11 59 17 61.5 26 59M0 29.25H25"/></g>
+<g transform="translate(268 84)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M40 44.5A17.5 16.5 0 1 1 5 44.5A17.5 16.5 0 1 1 40 44.5Z"/></g>
+<g transform="translate(320 84)"><path fill="none" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round" d="M5 24V65M5 46C5 32 13 26.5 26 28.5"/></g>
+<g transform="translate(349 84)"><path fill="#131b2c" d="M-1 24H11L22.5 52L33 24H45L26.5 69C21.5 81.5 14 87 2 84V74C9 75.5 13 73 15.5 67L16.5 64.5Z"/></g>
+</svg>

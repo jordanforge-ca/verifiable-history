@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 144" role="img" aria-labelledby="name description">
+  <title id="name">VH · Quill</title>
+  <desc id="description">A lowercase v sweeps through a loop and comes down as an h.</desc>
+  <g fill="#191919">
+    <path fill="none" stroke="#191919" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" d="M12 57 L32 122 Q38 142 54 119 C83 79 119 13 100 11 C75 7 80 87 79 130 C88 92 108 57 132 57 C165 57 127 133 162 131 Q173 131 181 117"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-103 -2 312 112" role="img" aria-labelledby="title description">
+  <title id="title">Syntax · did:webvh</title>
+  <desc id="description">First drawing for the family comparison.</desc>
+    <path fill="#0b3643" d="M1.7 5.75 Q0 0 6 0 L28 0 Q34 0 35.7 5.75 L64.3 102.25 Q66 108 60 108 L38 108 Q32 108 30.3 102.25Z"/>
+    <path fill="#0b3643" d="M92.13 3.53 Q94 0 98 0 L124 0 Q128 0 126.13 3.53 L112.91 28.47 Q111.04 32 107.04 32 L81.04 32 Q77.04 32 78.91 28.47Z"/>
+    <path fill="#0b3643" d="M170.13 3.53 Q172 0 176 0 L202 0 Q206 0 204.13 3.53 L190.91 28.47 Q189.04 32 185.04 32 L159.04 32 Q155.04 32 156.91 28.47Z"/>
+    <path fill="#08786f" d="M71.99 41.53 Q73.86 38 77.86 38 L181.86 38 Q185.86 38 183.99 41.53 L170.77 66.47 Q168.9 70 164.9 70 L60.9 70 Q56.9 70 58.77 66.47Z"/>
+    <path fill="#227fb3" d="M51.85 79.53 Q53.72 76 57.72 76 L83.72 76 Q87.72 76 85.85 79.53 L72.63 104.47 Q70.76 108 66.76 108 L40.76 108 Q36.76 108 38.63 104.47Z"/>
+    <path fill="#227fb3" d="M129.85 79.53 Q131.72 76 135.72 76 L161.72 76 Q165.72 76 163.85 79.53 L150.63 104.47 Q148.76 108 144.76 108 L118.76 108 Q114.76 108 116.63 104.47Z"/>
+    <circle cx="-17" cy="35" r="12" fill="#08786f"/>
+    <circle cx="-17" cy="79" r="12" fill="#08786f"/>
+    <path fill="none" d="M-92 98l25 -84" stroke="#08786f" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+    <path fill="none" d="M-68 98l25 -84" stroke="#08786f" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

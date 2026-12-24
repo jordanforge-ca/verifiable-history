@@ -1,0 +1,18 @@
+<!-- @dsCard height=288 -->
+<style>
+body{margin:0;background:var(--ground)}
+.cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--ground)}
+.cover svg{position:absolute;inset:0}
+.navy{fill:var(--brand-navy)}.green{fill:var(--brand-green)}.lime{fill:var(--brand-lime)}.teal{fill:var(--brand-teal)}.tint{fill:var(--ground-tint)}
+.words{position:absolute;left:40px;bottom:32px;width:420px}
+.words b{display:block;font:600 76px/.98 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
+.words span{display:block;margin-top:16px;font:400 14px/1.4 var(--font-text);color:var(--ink-soft)}
+</style>
+<!-- Blocks: brand-navy slab, brand-green and brand-lime bands, brand-teal page, ground-tint relief.
+     Arrangement: one oversized bookmark cropped by the top and right edges, a page fanned behind it.
+     Pattern: rising bands at the logo's 27:52 angle, because each change follows from the last.
+     Scales: 40px inset (space-6), 16px gap (space-4), square crops. -->
+<div class="cover">
+<svg viewBox="0 0 960 288" aria-hidden="true"><path class="tint" d="M500 0H960V288H500Z"/><path class="teal" d="M700 0H960V288H760Z"/><path class="navy" d="M560 0H860V288H560Z"/><path class="green" d="M560 226L860 70V178L650 288H560Z"/><path class="lime" d="M560 226L860 70V118L560 274Z"/></svg>
+<div class="words"><b>Verifiable History</b><span>Is it still the thing you trusted?</span></div>
+</div>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -9 241 131" role="img" aria-label="Signal · VH Log">
+<title>Signal · VH Log</title>
+<g id="paper">
+<path fill="#dcdcdc" d="M31 40H91L78 74H42Z"/>
+<path fill="#e5e5e5" d="M133 80H215V120H133Z"/>
+</g>
+<g id="top">
+<path fill="#373737" d="M18 0H31Q38 0 40 7L48 34H26Z M79 34L87 7Q89 0 96 0H146V34H113L111 26L108 34Z M204 0H239V34H204Z"/>
+</g>
+<g id="bar">
+<path fill="#626262" d="M29 40H50L63.5 74L77 40H107L95 74H42Z M113 40H239V74H113Z"/>
+</g>
+<g id="foot">
+<path fill="#787878" d="M43 80H93L82 114Q80 120 72 120H53Z M113 80H146V120H113Z M204 80H239V120H204Z"/>
+</g>
+<g id="spine">
+<path fill="#232323" d="M1 0H23L61 120H46Q39 120 37 112Z"/>
+</g>
+
+</svg>

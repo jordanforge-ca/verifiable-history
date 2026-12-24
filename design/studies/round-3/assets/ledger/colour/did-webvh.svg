@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183 155" role="img" aria-labelledby="title description">
+  <title id="title">Ledger · did:webvh</title>
+  <desc id="description">The V faces a globe.</desc>
+    <path fill="#53213b" d="M4 12Q4 4 12 4 Q54 4 87 27 V140 Q54 119 12 119 Q4 119 4 111Z"/>
+    <path fill="#ad3925" d="M96 27 Q127 4 171 4 Q179 4 179 12 V111Q179 119 171 119 Q128 119 96 140Z"/>
+    <path fill="#d45b18" d="M4 129 Q53 129 85 151 Q51 142 14 143 Q4 143 4 135Z M179 129V135 Q179 143 169 143 Q132 142 98 151 Q130 129 179 129Z"/>
+    <path fill="#fff7ed" d="M14 30Q23 30 32 32L46 83L60 39L77 46L54 108L36 102Z"/>
+<g transform="translate(137 69) scale(1.2308) rotate(-19)">    <path fill="#fff7ed" d="M-26 -2.5 A26.12 26.12 0 0 1 -6.6 -25.27 Q-14 -15 -14 -2.5Z M-9 -2.5 Q-9 -16 0 -26 Q9 -16 9 -2.5Z M14 -2.5 Q14 -15 6.6 -25.27 A26.12 26.12 0 0 1 26 -2.5Z"/><g transform="scale(1 -1)">    <path fill="#fff7ed" d="M-26 -2.5 A26.12 26.12 0 0 1 -6.6 -25.27 Q-14 -15 -14 -2.5Z M-9 -2.5 Q-9 -16 0 -26 Q9 -16 9 -2.5Z M14 -2.5 Q14 -15 6.6 -25.27 A26.12 26.12 0 0 1 26 -2.5Z"/></g></g>
+</svg>

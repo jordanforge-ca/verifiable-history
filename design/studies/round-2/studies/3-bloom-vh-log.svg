@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -3 184 186" role="img" aria-labelledby="title description">
+  <title id="title">Bloom · VH Log</title>
+  <desc id="description">First drawing for the family comparison.</desc>
+  <g transform="rotate(-90 90 90)">    <path fill="#003c41" d="M90 84 Q30 36 83 4 Q133 27 90 84Z"/></g>
+  <g transform="rotate(-30 90 90)">    <path fill="#007267" d="M90 84 Q30 36 83 4 Q133 27 90 84Z"/></g>
+  <g transform="rotate(30 90 90)">    <path fill="#319265" d="M90 84 Q30 36 83 4 Q133 27 90 84Z"/></g>
+</svg>

@@ -1,0 +1,271 @@
+{
+ "construction": {
+  "W": 100.0,
+  "H": 300.0,
+  "thetaL": 10.0,
+  "thetaR": 20.489359372945703,
+  "sL": 101.5426611885745,
+  "sR": 106.75352571912798,
+  "g1": 138.60000000000002,
+  "g2": 106.75352571912798,
+  "apex_y": 252.0,
+  "bands": 6,
+  "band_h": 45.0,
+  "sep": 6.0,
+  "crossbar": [
+   99.0,
+   201.0
+  ],
+  "width": 560.4032383459585,
+  "x": {
+   "vl": 0.0,
+   "an": 50.77133059428725,
+   "vli": 101.5426611885745,
+   "sh": 240.14266118857452,
+   "shr": 346.8961869077025,
+   "hr": 453.6497126268305,
+   "hrr": 560.4032383459585
+  }
+ },
+ "checks": {
+  "band_extents": [
+   [
+    0.0,
+    45.0
+   ],
+   [
+    51.0,
+    96.0
+   ],
+   [
+    102.0,
+    147.0
+   ],
+   [
+    153.0,
+    198.0
+   ],
+   [
+    204.0,
+    249.0
+   ],
+   [
+    255.0,
+    300.0
+   ]
+  ],
+  "separators": [
+   6.0,
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "top_band_cross_section": {
+   "y": 35.0,
+   "sequence": "anchor 1 | letterform 3 | infill 2",
+   "intervals": [
+    [
+     "anchor",
+     6.17,
+     56.94
+    ],
+    [
+     "letterform",
+     56.94,
+     107.71
+    ],
+    [
+     "infill",
+     107.71,
+     227.06
+    ],
+    [
+     "letterform",
+     227.06,
+     333.82
+    ],
+    [
+     "infill",
+     333.82,
+     440.57
+    ],
+    [
+     "letterform",
+     440.57,
+     547.32
+    ]
+   ]
+  },
+  "stroke_widths": {
+   "V left stroke (anchor + inner half)": {
+    "perpendicular_width": 100.0,
+    "edge_angles_deg": [
+     10.0,
+     10.0
+    ]
+   },
+   "shared V/H stroke": {
+    "perpendicular_width": 100.0,
+    "edge_angles_deg": [
+     -20.489,
+     -20.489
+    ]
+   },
+   "H right stroke": {
+    "perpendicular_width": 100.0,
+    "edge_angles_deg": [
+     -20.489,
+     -20.489
+    ]
+   },
+   "SCID anchor (outer half)": {
+    "perpendicular_width": 50.0,
+    "edge_angles_deg": [
+     10.0,
+     10.0
+    ]
+   },
+   "striped inner half": {
+    "perpendicular_width": 50.0,
+    "edge_angles_deg": [
+     10.0,
+     10.0
+    ]
+   }
+  },
+  "anchor_ratio": 0.5,
+  "anchor": {
+   "contours": 1,
+   "y_extent": [
+    0.0,
+    300.0
+   ],
+   "intervals_per_scanline": [
+    1
+   ],
+   "horizontal_width_min_max_excl_corner_fillets": [
+    50.771,
+    50.771
+   ]
+  },
+  "bands": [
+   {
+    "band": 1,
+    "pattern": "SCID | stronger | lighter | stronger | lighter | stronger",
+    "max_internal_gap": 0.0002,
+    "left": 3.97,
+    "right": 552.0
+   },
+   {
+    "band": 2,
+    "pattern": "SCID | stronger | lighter | stronger | lighter | stronger",
+    "max_internal_gap": 0.0005,
+    "left": 12.96,
+    "right": 532.94
+   },
+   {
+    "band": 3,
+    "pattern": "SCID | stronger | lighter | stronger",
+    "max_internal_gap": 0.0003,
+    "left": 21.95,
+    "right": 513.88
+   },
+   {
+    "band": 4,
+    "pattern": "SCID | stronger | lighter | stronger",
+    "max_internal_gap": 0.0002,
+    "left": 30.95,
+    "right": 494.82
+   },
+   {
+    "band": 5,
+    "pattern": "SCID | stronger | lighter | stronger | lighter | stronger",
+    "max_internal_gap": 0.0005,
+    "left": 39.94,
+    "right": 475.77
+   },
+   {
+    "band": 6,
+    "pattern": "SCID | stronger | lighter | stronger",
+    "max_internal_gap": 0.0003,
+    "left": 48.93,
+    "right": 456.71
+   }
+  ],
+  "areas": {
+   "band_fill_overlapping_anchor": 0.0
+  },
+  "sha256_monogram_group": "0ad3d32894b20791185007dc99c969533177704036f6c44a6b19afadd4fc8386"
+ },
+ "monogram_geometry_sha256": {
+  "vh.svg": "a16c43636060636302616e224741e4be837857e5bbb212701ebba48d0879fb67",
+  "did-vh.svg": "a16c43636060636302616e224741e4be837857e5bbb212701ebba48d0879fb67",
+  "did-webvh.svg": "a16c43636060636302616e224741e4be837857e5bbb212701ebba48d0879fb67",
+  "vh-grayscale.svg": "a16c43636060636302616e224741e4be837857e5bbb212701ebba48d0879fb67",
+  "svg/vh-on-dark.svg": "a16c43636060636302616e224741e4be837857e5bbb212701ebba48d0879fb67",
+  "svg/did-vh-on-dark.svg": "a16c43636060636302616e224741e4be837857e5bbb212701ebba48d0879fb67",
+  "svg/did-webvh-on-dark.svg": "a16c43636060636302616e224741e4be837857e5bbb212701ebba48d0879fb67"
+ },
+ "all_full_size_marks_share_geometry": true,
+ "per_file_stroke_widths": {
+  "vh.svg": {
+   "V left stroke (anchor + inner half)": 100.0,
+   "shared V/H stroke": 100.0,
+   "H right stroke": 100.0,
+   "SCID anchor (outer half)": 50.0,
+   "striped inner half": 50.0
+  },
+  "did-vh.svg": {
+   "V left stroke (anchor + inner half)": 100.0,
+   "shared V/H stroke": 100.0,
+   "H right stroke": 100.0,
+   "SCID anchor (outer half)": 50.0,
+   "striped inner half": 50.0
+  },
+  "did-webvh.svg": {
+   "V left stroke (anchor + inner half)": 100.0,
+   "shared V/H stroke": 100.0,
+   "H right stroke": 100.0,
+   "SCID anchor (outer half)": 50.0,
+   "striped inner half": 50.0
+  },
+  "vh-grayscale.svg": {
+   "V left stroke (anchor + inner half)": 100.0,
+   "shared V/H stroke": 100.0,
+   "H right stroke": 100.0,
+   "SCID anchor (outer half)": 50.0,
+   "striped inner half": 50.0
+  },
+  "svg/vh-on-dark.svg": {
+   "V left stroke (anchor + inner half)": 100.0,
+   "shared V/H stroke": 100.0,
+   "H right stroke": 100.0,
+   "SCID anchor (outer half)": 50.0,
+   "striped inner half": 50.0
+  },
+  "svg/did-vh-on-dark.svg": {
+   "V left stroke (anchor + inner half)": 100.0,
+   "shared V/H stroke": 100.0,
+   "H right stroke": 100.0,
+   "SCID anchor (outer half)": 50.0,
+   "striped inner half": 50.0
+  },
+  "svg/did-webvh-on-dark.svg": {
+   "V left stroke (anchor + inner half)": 100.0,
+   "shared V/H stroke": 100.0,
+   "H right stroke": 100.0,
+   "SCID anchor (outer half)": 50.0,
+   "striped inner half": 50.0
+  }
+ },
+ "per_file_anchor_ratio": {
+  "vh.svg": 0.5,
+  "did-vh.svg": 0.5,
+  "did-webvh.svg": 0.5,
+  "vh-grayscale.svg": 0.5,
+  "svg/vh-on-dark.svg": 0.5,
+  "svg/did-vh-on-dark.svg": 0.5,
+  "svg/did-webvh-on-dark.svg": 0.5
+ }
+}

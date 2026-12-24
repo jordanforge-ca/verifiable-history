@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 4 305 84" role="img" aria-label="Sunset · did:vh">
+<title>Sunset · did:vh</title>
+
+    <g transform="translate(0 0)">    <path fill="none" d="M43 59 A19.5 19.5 0 1 1 4 59 A19.5 19.5 0 1 1 43 59 Z M43 13V78" stroke="#131b2c" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g transform="translate(61 0)">    <path fill="none" d="M7 40V78" stroke="#131b2c" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>    <circle cx="7" cy="18" r="7.6" fill="#131b2c"/></g>
+    <g transform="translate(89 0)">    <path fill="none" d="M43 59 A19.5 19.5 0 1 1 4 59 A19.5 19.5 0 1 1 43 59 Z M43 13V78" stroke="#131b2c" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g transform="translate(150 0)">    <circle cx="9" cy="43" r="8" fill="#131b2c"/>    <circle cx="9" cy="75" r="8" fill="#131b2c"/></g>
+<g id="core" transform="translate(184 0)">
+<path fill="#131b2c" d="M-3 41Q-6 33 3 33H9Q15 33 18 42L32 81Q31 84 26 84H20Q14 84 11 77Z M23 43L33 19Q36 12 46 12H61Q67 12 67 19V42C79 29 109 31 109 57V76Q109 84 101 84H89V59C89 47 67 50 67 64V84H46V36L33 72Z"/>
+</g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 124" role="img" aria-labelledby="name description">
+  <title id="name">VH · Exchange</title>
+  <desc id="description">A wedge of daylight separates a solid V from the matching cut in an H.</desc>
+  <g fill="#191919">
+    <path d="M1 2H37L58 58L78 2H115L68 122H44Z"/>
+    <path d="M79 122L109 45H145V2H181V122H145V78H115V122Z"/>
+  </g>
+</svg>

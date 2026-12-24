@@ -1,0 +1,8 @@
+<!-- @dsCard group="Evidence" height=520 -->
+<div class="results">
+  <div class="vh-result vh-result-current">{{icon-current}}<h3 class="heading-3">Genuine and current</h3><p>This copy matches version 3, the newest in the record.</p></div>
+  <div class="vh-result vh-result-replaced">{{icon-replaced}}<h3 class="heading-3">Genuine, but replaced</h3><p>This copy matches version 2. A newer version was published on 7 November.</p></div>
+  <div class="vh-result vh-result-mismatch">{{icon-mismatch}}<h3 class="heading-3">Doesn't match</h3><p>This copy isn't any version in the record. Someone may have changed it.</p></div>
+  <div class="vh-result">{{icon-unknown}}<h3 class="heading-3">No history found</h3><p>There is nothing to check this copy against. That doesn't make it false.</p></div>
+</div>
+<style>.results{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}</style>

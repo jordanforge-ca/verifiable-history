@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 130" role="img" aria-labelledby="name description">
+  <title id="name">VH · Folio</title>
+  <desc id="description">Two leaves open from the foot of a V beside an H with a rising bar.</desc>
+  <g fill="#191919">
+    <path d="M2 7Q42 10 59 61V128Q22 117 14 74Z"/>
+    <path d="M67 128V69Q67 22 116 2V50Q116 104 67 128Z"/>
+    <path d="M124 21Q134 11 151 7V51Q166 45 171 33V9L196 2V112L171 126V65Q163 75 151 78V112L124 126Z"/>
+  </g>
+</svg>

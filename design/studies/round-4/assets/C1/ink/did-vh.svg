@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 357 100" role="img" aria-label="Ember · did:vh">
+<title>Ember · did:vh</title>
+<g id="bookmark">
+<path fill="#131b2c" d="M2 14Q2 3 16 3H68Q81 3 81 16V52L2 95ZM2 68L54 40V46L2 74ZM2 55L54 27V33L2 61Z" fill-rule="evenodd"/>
+<path fill="#131b2c" d="M54 74L81 60V95Z"/>
+</g>
+<g id="lettering" transform="translate(101 12)"><g transform="translate(0 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(55 0)">    <circle cx="5" cy="10" r="6.5" fill="#131b2c"/>    <path fill="none" d="M5 24V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(74 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(129 0)">    <circle cx="6" cy="32" r="6.5" fill="#131b2c"/>    <circle cx="6" cy="59" r="6.5" fill="#131b2c"/></g><g transform="translate(152 0)">    <path fill="#131b2c" d="M-1 24H11L22 53L33 24H45L28 65H16Z"/></g><g transform="translate(201 0)">    <path fill="none" d="M5 3V65 M5 44C5 23 38 22 38 42V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g></g>
+</svg>

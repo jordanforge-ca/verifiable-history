@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-labelledby="name description">
+  <title id="name">VH · Folio</title>
+  <desc id="description">The V opens like a book. Its right page becomes the first upright of an H with a rising crossbar.</desc>
+  <g fill="#17191c">
+    <path id="leaf" d="M2 3 C24 3 39 13 45 34 L61 88 L47 130 C39 125 34 116 30 103 Z"/>
+    <path id="fold" d="M55 134 L87 33 C93 13 106 3 128 3 V54 C146 50 156 43 164 26 C170 13 181 5 198 3 V99 C198 120 185 132 163 134 V65 C155 74 143 81 128 84 V99 C128 120 115 132 93 134 V71 L86 95 C80 115 72 128 55 134 Z"/>
+  </g>
+</svg>

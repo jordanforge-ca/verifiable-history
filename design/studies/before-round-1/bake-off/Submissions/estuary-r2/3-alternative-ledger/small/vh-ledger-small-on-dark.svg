@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.54 -30 457.46 360" width="457.46" height="360" role="img" aria-labelledby="title desc">
+<title id="title">VH — Ledger, small-size master (on-dark)</title>
+<desc id="desc">Upright VH ligature: a solid origin diagonal joins the H at its foot; the H crossbar is three stacked bars (successive states). Simplified for 16–32 px.</desc>
+<rect id="background" x="4.54" y="-30" width="457.46" height="360" fill="#0B1726"/>
+<g id="vh-mark">
+<path id="v-origin" fill="#EDF7FC" d="M176 111.85L176 268.56Q176 266.69 175.07 265.07L36.71 23.96Q33.41 18.22 35.14 11.82Q36.87 5.42 42.62 2.12Q46.32 0 50.58 0L87.48 0Q96.74 0 101.36 8.04L162.93 115.33Q164.37 117.85 167.17 118.6Q169.97 119.36 172.48 117.92Q176 115.9 176 111.85Z"/>
+<path id="h-stems" fill="#67A3E0" d="M176 284L176 268.56L176 16Q176 9.37 180.69 4.69Q185.37 0 192 0L224 0Q230.63 0 235.31 4.69Q240 9.37 240 16L240 117.76L240.5 117.76L240.5 170.24L240 170.24L240 284Q240 290.63 235.31 295.31Q230.63 300 224 300L192 300Q185.37 300 180.69 295.31Q176 290.63 176 284ZM367.5 117.76L368 117.76L368 16Q368 9.37 372.69 4.69Q377.37 0 384 0L416 0Q422.63 0 427.31 4.69Q432 9.37 432 16L432 284Q432 290.63 427.31 295.31Q422.63 300 416 300L384 300Q377.37 300 372.69 295.31Q368 290.63 368 284L368 170.24L367.5 170.24L367.5 117.76Z"/>
+<path id="state-1" fill="#67A3E0" d="M367.5 170.24L240.5 170.24L240.5 117.76L367.5 117.76L367.5 170.24Z"/>
+</g>
+</svg>

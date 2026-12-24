@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 124" role="img" aria-labelledby="name description">
+  <title id="name">VH · Gorge</title>
+  <desc id="description">A triangle hangs over a V cut into the centre of two pillars.</desc>
+  <g fill="#191919">
+    <path d="M2 2H31L62 58L93 2H122V122H93V58L62 111L31 58V122H2Z"/>
+    <path d="M43 2H81L62 36Z"/>
+  </g>
+</svg>

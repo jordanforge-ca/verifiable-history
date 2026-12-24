@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" role="img" aria-labelledby="title description">
+  <title id="title">Ribbon · VH Log</title>
+  <desc id="description">A woven bookmark beside VH Log.</desc>
+  <g id="marker">
+    <path fill="#064f57" d="M3 15Q3 4 14 4H69Q79 4 79 15V93L41 70L3 93Z"/>
+    <path fill="#002f41" d="M3 15Q3 4 14 4H25V80L3 93Z"/>
+    <path fill="#008476" d="M25 4H69Q79 4 79 15V36L25 63Z"/>
+    <path fill="#85dfcd" d="M25 63L79 36V55L25 80Z"/>
+  </g>
+<g id="lettering" transform="translate(101 12)"><g transform="translate(0 0)">    <path fill="#162d38" d="M0 6H13L29.5 51L46 6H59L36 65H23Z"/></g><g transform="translate(62 0)">    <path fill="#162d38" d="M4 6H16V29H44V6H56V65H44V40H16V65H4Z"/></g><g transform="translate(122 0)"></g><g transform="translate(143 0)">    <path fill="#162d38" d="M5 6H17V54H46V65H5Z"/></g><g transform="translate(194 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z" stroke="#162d38" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(245 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 24V64 C41 86 19 88 6 78" stroke="#162d38" stroke-width="10.5" stroke-linejoin="round"/></g></g>
+</svg>

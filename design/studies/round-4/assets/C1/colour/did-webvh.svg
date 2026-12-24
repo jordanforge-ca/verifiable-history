@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527 100" role="img" aria-label="Ember · did:webvh">
+<title>Ember · did:webvh</title>
+<defs>
+<linearGradient id="front" x2="1" y2="1"><stop offset="0.000" stop-color="#c22740"/><stop offset="0.500" stop-color="#ff6733"/><stop offset="1.000" stop-color="#e44115"/></linearGradient>
+<linearGradient id="back" x2="0" y2="1"><stop offset="0.000" stop-color="#421051"/><stop offset="1.000" stop-color="#91103f"/></linearGradient>
+<linearGradient id="fold" x2="1" y2="1"><stop offset="0.000" stop-color="#ffbe47"/><stop offset="1.000" stop-color="#f36014"/></linearGradient>
+</defs>
+<g id="bookmark">
+<path fill="url(#back)" d="M9 14Q9 3 22 3H68Q81 3 81 16V96L49 71L9 91Z"/>
+<path fill="url(#front)" d="M2 15Q2 3 16 3H68Q54 3 54 18V68L2 96Z"/>
+<path fill="url(#fold)" d="M2 96L2 68L81 26V53Z"/>
+<path fill="#460e36" d="M48.5 70.7L81 53V96Z" opacity=".6"/>
+<path fill="#ffda7a" d="M2 58L54 30V38L2 66Z"/>
+<path fill="#ffda7a" d="M2 45L54 17V25L2 53Z"/>
+</g>
+<g id="lettering" transform="translate(101 12)"><g transform="translate(0 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(55 0)">    <circle cx="5" cy="10" r="6.5" fill="#131b2c"/>    <path fill="none" d="M5 24V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(74 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(129 0)">    <circle cx="6" cy="32" r="6.5" fill="#bd3827"/>    <circle cx="6" cy="59" r="6.5" fill="#bd3827"/></g><g transform="translate(152 0)">    <path fill="#131b2c" d="M-1 24H11L18 50L26 24H37L45 50L52 24H64L51 65H40L31.5 39L23 65H12Z"/></g><g transform="translate(218 0)">    <path fill="none" d="M38 56 C28 66 5 63 5 44 C5 22 40 22 40 45 H6" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(270 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M5 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(322 0)">    <path fill="#131b2c" d="M-1 24H11L22 53L33 24H45L28 65H16Z"/></g><g transform="translate(371 0)">    <path fill="none" d="M5 3V65 M5 44C5 23 38 22 38 42V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g></g>
+</svg>

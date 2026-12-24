@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 48 180 104" role="img" aria-labelledby="title description">
+  <title id="title">Horizon · VH Log</title>
+  <desc id="description">Three curved bands follow the contour of one shoreline.</desc>
+  <g id="tide">
+    <path fill="#a02b32" d="M3 88 C36 38 101 42 175 73 C137 69 130 97 80 81 C51 71 31 71 3 88Z"/>
+    <path fill="#c44421" d="M3 98 C63 58 88 130 177 81 C172 90 167 100 158 108 C102 133 54 89 13 118 Q7 110 3 98Z"/>
+    <path fill="#cb550a" d="M20 126 C58 99 96 139 148 118 C119 154 54 159 20 126Z"/>
+  </g>
+</svg>

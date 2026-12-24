@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 227 126" role="img" aria-label="Glacier · did:vh">
+<title>Glacier · did:vh</title>
+<g id="state-1">
+
+    <path fill="#131b2c" d="M17 0H28 Q36 0 38.38 7L43.48 22H23Z"/>
+    <path fill="#131b2c" d="M79.52 22L84.62 7Q87 0 96 0H139Q143 0 143 4V22Z M192 22V4Q192 0 196 0H221Q225 0 225 4V22Z"/>
+
+</g>
+<g id="state-2">
+
+
+    <path fill="#131b2c" d="M24.75 25 L44.5 25 L51.98 47 L31.57 47Z"/>
+    <path fill="#131b2c" d="M78.5 25 L113.5 25 L106.02 47 L71.02 47Z"/>
+    <path fill="#131b2c" d="M110 25H143V47H110Z M192 25H225V47H192Z"/>
+
+</g>
+<g id="state-3">
+
+
+    <path fill="#131b2c" d="M32.5 50 L53 50 L60.48 72 L39.32 72Z"/>
+    <path fill="#131b2c" d="M70 50 L105 50 L97.52 72 L62.52 72Z"/>
+    <path fill="#131b2c" d="M110 50H225V72H110Z"/>
+
+</g>
+<g id="state-4">
+
+
+    <path fill="#131b2c" d="M40.25 75 L96.5 75 L89.02 97 L47.07 97Z"/>
+    <path fill="#131b2c" d="M110 75H143V97H110Z M192 75H225V97H192Z"/>
+
+</g>
+<g id="state-5">
+
+
+    <path fill="#131b2c" d="M48 100 L88 100 L80.52 122 L54.82 122Z"/>
+    <path fill="#131b2c" d="M110 100H143V118Q143 122 139 122H114Q110 122 110 118Z M192 100H225V118Q225 122 221 122H196Q192 122 192 118Z"/>
+
+</g>
+<g id="origin">
+
+    <path fill="#131b2c" d="M5 0H21L58.82 122H45Q39 122 37 115L2.9 6Q1 0 5 0Z"/>
+
+</g>
+<g id="method" transform="translate(167.5 22) scale(1) translate(-167.5 -22)">
+
+    <circle cx="167.5" cy="23" r="17" fill="#131b2c"/>
+
+</g>
+</svg>

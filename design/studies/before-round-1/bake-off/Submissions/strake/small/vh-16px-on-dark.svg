@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-labelledby="title">
+<title id="title">VH (16 px small-format master: 3 bands, no separators)</title>
+<g id="small-format" transform="translate(0 4) scale(0.028551)">
+
+<g id="vh-monogram">
+<g id="historical-bands">
+<g id="band-1"><path id="band-1-infill" fill="#2F3058" d="M240.143 0L202.775 100L119.175 100L101.543 0ZM453.65 0L416.282 100L309.529 100L346.896 0Z"/><path id="band-1-letterform" fill="#8D92F9" d="M309.529 100L202.775 100L240.143 0L346.896 0L309.529 100ZM530.116 0C544.779 0 554.934 14.636 549.802 28.371L523.036 100L416.282 100L453.65 0L530.116 0ZM119.175 100L68.404 100L50.771 0L101.543 0L119.175 100Z"/></g>
+<g id="band-2"><path id="band-2-infill" fill="#53242E" d="M136.808 200L119.175 100L202.775 100L165.408 200L136.808 200Z"/><path id="band-2-letterform" fill="#EA728D" d="M272.162 200L165.408 200L202.775 100L523.036 100L485.669 200L272.162 200ZM136.808 200L86.037 200L68.404 100L119.175 100L136.808 200Z"/></g>
+<g id="band-3"><path id="band-3-infill" fill="#4F2B0A" d="M272.162 200L378.915 200L341.548 300L234.794 300ZM165.408 200L145.977 252L136.808 200L165.408 200Z"/><path id="band-3-letterform" fill="#E2832D" d="M272.162 200L234.794 300L103.669 300L86.037 200L136.808 200L145.977 252L165.408 200ZM341.548 300L378.915 200L485.669 200L453.405 286.341C450.336 294.555 442.489 300 433.72 300L341.548 300Z"/></g>
+</g>
+<path id="scid-anchor" fill="#F7F1E7" d="M25.045 0L50.771 0L103.669 300L70.532 300C60.335 300 51.609 292.68 49.837 282.638L49.836 282.634L4.349 24.664C2.08 11.797 11.979 0 25.045 0Z"/>
+</g>
+</g>
+</svg>

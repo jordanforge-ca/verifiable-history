@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 132" role="img" aria-labelledby="name description">
+  <title id="name">VH · Weft</title>
+  <desc id="description">A V passes in front of a vertical stem with breaks marking the weave.</desc>
+  <g fill="#191919">
+    <path d="M1 2H30L60 94L77 52H106L75 130H46Z"/>
+    <path d="M85 2H112V46H85Z M85 122L112 56V130H85Z"/>
+    <path d="M118 51H146V2H173V130H146V79H118Z"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527 100" role="img" aria-label="Leaf · did:webvh">
+<title>Leaf · did:webvh</title>
+<g id="bookmark">
+<g id="leaf0" transform="translate(1 6) rotate(31 6 86)">
+<path fill="#8dd633" d="M7 5H44Q52 5 52 13V65L30 57L9 55Z"/>
+</g>
+<g id="leaf1" transform="translate(1 6) rotate(16 6 86)">
+<path fill="#008675" d="M7 5H44Q52 5 52 13V65L30 57L9 55Z"/>
+</g>
+<g id="face" transform="translate(1 6)">
+<path fill="#112f49" d="M0 9Q0 0 9 0H44Q52 0 52 9V89L26 71L0 89Z"/>
+<path fill="#009779" d="M0 47L52 20V46L0 74Z"/>
+<path fill="#a7e439" d="M0 47L52 20V31L0 59Z"/>
+</g>
+</g>
+<g id="lettering" transform="translate(101 12)"><g transform="translate(0 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(55 0)">    <circle cx="5" cy="10" r="6.5" fill="#131b2c"/>    <path fill="none" d="M5 24V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(74 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(129 0)">    <circle cx="6" cy="32" r="6.5" fill="#137263"/>    <circle cx="6" cy="59" r="6.5" fill="#137263"/></g><g transform="translate(152 0)">    <path fill="#131b2c" d="M-1 24H11L18 50L26 24H37L45 50L52 24H64L51 65H40L31.5 39L23 65H12Z"/></g><g transform="translate(218 0)">    <path fill="none" d="M38 56 C28 66 5 63 5 44 C5 22 40 22 40 45 H6" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(270 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M5 3V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(322 0)">    <path fill="#131b2c" d="M-1 24H11L22 53L33 24H45L28 65H16Z"/></g><g transform="translate(371 0)">    <path fill="none" d="M5 3V65 M5 44C5 23 38 22 38 42V65" stroke="#131b2c" stroke-width="10.5" stroke-linejoin="round"/></g></g>
+</svg>

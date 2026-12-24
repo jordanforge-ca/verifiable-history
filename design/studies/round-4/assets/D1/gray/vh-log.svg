@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 4 121 84" role="img" aria-label="Current · VH Log">
+<title>Current · VH Log</title>
+
+<g id="core" transform="translate(0 0)">
+<path fill="#262626" d="M-3 39 Q-6 32 3 32H11Q16 32 18 39L31 78Q30 84 24 84H19Q13 84 11 78Z"/>
+<path fill="#4e4e4e" d="M22 53L29 36Q30 32 36 32H48L32 78Q30 84 24 84Z"/>
+<path fill="#4e4e4e" d="M53 27V16Q53 7 62 7H71V27Z"/>
+<path fill="#6a6a6a" d="M53 32H71V39Q78 32 88 32Q104 32 109 49H53Z"/>
+<path fill="#707070" d="M53 54H73Q71 57 71 63V84H62Q53 84 53 75Z M88 54H109Q110 56 110 61V75Q110 84 101 84H91V64Q91 57 88 54Z"/>
+</g>
+</svg>

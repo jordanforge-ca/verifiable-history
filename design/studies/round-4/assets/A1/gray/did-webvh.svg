@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 227 126" role="img" aria-label="Glacier · did:webvh">
+<title>Glacier · did:webvh</title>
+<defs>
+<linearGradient id="band0" gradientUnits="userSpaceOnUse" x1="45" y1="0" x2="205" y2="25"><stop offset="0.000" stop-color="#3d3d3d"/><stop offset="0.500" stop-color="#707070"/><stop offset="1.000" stop-color="#404040"/></linearGradient>
+<clipPath id="cut0"><path fill="#fff" d="M17 0H28 Q36 0 38.38 7L43.48 22H23Z"/><path fill="#fff" d="M79.52 22L84.62 7Q87 0 96 0H139Q143 0 143 4V22Z M192 22V4Q192 0 196 0H221Q225 0 225 4V22Z"/></clipPath>
+<linearGradient id="band1" gradientUnits="userSpaceOnUse" x1="45" y1="25" x2="205" y2="50"><stop offset="0.000" stop-color="#464646"/><stop offset="0.500" stop-color="#808080"/><stop offset="1.000" stop-color="#555555"/></linearGradient>
+<clipPath id="cut1"><path fill="#fff" d="M24.75 25 L44.5 25 L51.98 47 L31.57 47Z"/><path fill="#fff" d="M78.5 25 L113.5 25 L106.02 47 L71.02 47Z"/><path fill="#fff" d="M110 25H143V47H110Z M192 25H225V47H192Z"/></clipPath>
+<linearGradient id="band2" gradientUnits="userSpaceOnUse" x1="45" y1="50" x2="205" y2="75"><stop offset="0.000" stop-color="#414141"/><stop offset="0.333" stop-color="#828282"/><stop offset="0.667" stop-color="#616161"/><stop offset="1.000" stop-color="#707070"/></linearGradient>
+<clipPath id="cut2"><path fill="#fff" d="M32.5 50 L53 50 L60.48 72 L39.32 72Z"/><path fill="#fff" d="M70 50 L105 50 L97.52 72 L62.52 72Z"/><path fill="#fff" d="M110 50H225V72H110Z"/></clipPath>
+<linearGradient id="band3" gradientUnits="userSpaceOnUse" x1="45" y1="75" x2="205" y2="100"><stop offset="0.000" stop-color="#555555"/><stop offset="0.500" stop-color="#959595"/><stop offset="1.000" stop-color="#5e5e5e"/></linearGradient>
+<clipPath id="cut3"><path fill="#fff" d="M40.25 75 L96.5 75 L89.02 97 L47.07 97Z"/><path fill="#fff" d="M110 75H143V97H110Z M192 75H225V97H192Z"/></clipPath>
+<linearGradient id="band4" gradientUnits="userSpaceOnUse" x1="45" y1="100" x2="205" y2="125"><stop offset="0.000" stop-color="#5a5a5a"/><stop offset="0.500" stop-color="#878787"/><stop offset="1.000" stop-color="#5c5c5c"/></linearGradient>
+<clipPath id="cut4"><path fill="#fff" d="M48 100 L88 100 L80.52 122 L54.82 122Z"/><path fill="#fff" d="M110 100H143V118Q143 122 139 122H114Q110 122 110 118Z M192 100H225V118Q225 122 221 122H196Q192 122 192 118Z"/></clipPath>
+<linearGradient id="band5" x1="0" y1="1" x2="1" y2="0"><stop offset="0.000" stop-color="#1b1b1b"/><stop offset="0.500" stop-color="#424242"/><stop offset="1.000" stop-color="#292929"/></linearGradient>
+<clipPath id="cut5"><path fill="#fff" d="M5 0H21L58.82 122H45Q39 122 37 115L2.9 6Q1 0 5 0Z"/></clipPath>
+<linearGradient id="orb" x2="1" y2="1"><stop offset="0.000" stop-color="#636363"/><stop offset="0.500" stop-color="#454545"/><stop offset="1.000" stop-color="#272727"/></linearGradient>
+</defs>
+<g id="state-1">
+
+    <path fill="url(#band0)" d="M17 0H28 Q36 0 38.38 7L43.48 22H23Z"/>
+    <path fill="url(#band0)" d="M79.52 22L84.62 7Q87 0 96 0H139Q143 0 143 4V22Z M192 22V4Q192 0 196 0H221Q225 0 225 4V22Z"/>
+
+</g>
+<g clip-path="url(#cut0)"><path fill="#ffffff" d="M0 0H227V2H0Z" opacity=".27"/><path fill="#1b1b1b" d="M0 20H227V22H0Z" opacity=".22"/><path fill="#ffffff" d="M0 0 H226 L215 4 L160 10 L62 6 L0 16 Z" opacity=".085"/></g>
+<g id="state-2">
+
+    <path fill="#dedede" d="M30 25H102V47H36Z"/>
+    <path fill="url(#band1)" d="M24.75 25 L44.5 25 L51.98 47 L31.57 47Z"/>
+    <path fill="url(#band1)" d="M78.5 25 L113.5 25 L106.02 47 L71.02 47Z"/>
+    <path fill="url(#band1)" d="M110 25H143V47H110Z M192 25H225V47H192Z"/>
+
+</g>
+<g clip-path="url(#cut1)"><path fill="#ffffff" d="M0 25H227V27H0Z" opacity=".27"/><path fill="#1b1b1b" d="M0 45H227V47H0Z" opacity=".22"/><path fill="#ffffff" d="M0 25 H226 L215 29 L160 35 L62 31 L0 41 Z" opacity=".085"/></g>
+<g id="state-3">
+
+    <path fill="#d4d4d4" d="M44 50H80L70 72H52Z"/>
+    <path fill="url(#band2)" d="M32.5 50 L53 50 L60.48 72 L39.32 72Z"/>
+    <path fill="url(#band2)" d="M70 50 L105 50 L97.52 72 L62.52 72Z"/>
+    <path fill="url(#band2)" d="M110 50H225V72H110Z"/>
+
+</g>
+<g clip-path="url(#cut2)"><path fill="#ffffff" d="M0 50H227V52H0Z" opacity=".27"/><path fill="#1b1b1b" d="M0 70H227V72H0Z" opacity=".22"/><path fill="#ffffff" d="M0 50 H226 L215 54 L160 60 L62 56 L0 66 Z" opacity=".085"/></g>
+<g id="state-4">
+
+    <path fill="#e0e0e0" d="M137 75H197V97H137Z"/>
+    <path fill="url(#band3)" d="M40.25 75 L96.5 75 L89.02 97 L47.07 97Z"/>
+    <path fill="url(#band3)" d="M110 75H143V97H110Z M192 75H225V97H192Z"/>
+
+</g>
+<g clip-path="url(#cut3)"><path fill="#ffffff" d="M0 75H227V77H0Z" opacity=".27"/><path fill="#1b1b1b" d="M0 95H227V97H0Z" opacity=".22"/><path fill="#ffffff" d="M0 75 H226 L215 79 L160 85 L62 81 L0 91 Z" opacity=".085"/></g>
+<g id="state-5">
+
+    <path fill="#dadada" d="M137 100H197V122H137Z"/>
+    <path fill="url(#band4)" d="M48 100 L88 100 L80.52 122 L54.82 122Z"/>
+    <path fill="url(#band4)" d="M110 100H143V118Q143 122 139 122H114Q110 122 110 118Z M192 100H225V118Q225 122 221 122H196Q192 122 192 118Z"/>
+
+</g>
+<g clip-path="url(#cut4)"><path fill="#ffffff" d="M0 100H227V102H0Z" opacity=".27"/><path fill="#1b1b1b" d="M0 120H227V122H0Z" opacity=".22"/><path fill="#ffffff" d="M0 100 H226 L215 104 L160 110 L62 106 L0 116 Z" opacity=".085"/></g>
+<g id="origin">
+
+    <path fill="url(#band5)" d="M5 0H21L58.82 122H45Q39 122 37 115L2.9 6Q1 0 5 0Z"/>
+
+</g>
+<g clip-path="url(#cut5)"><path fill="#999999" d="M5 0 H20 L58 122 L11 22Z" opacity=".35"/><path fill="#f0f0f0" d="M18 0H21L59 122H56Z" opacity=".4"/></g>
+<g id="method" transform="translate(167.5 22) scale(1) translate(-167.5 -22)">
+
+<g transform="translate(167.5 22) scale(0.7692) rotate(-19)">    <path fill="url(#orb)" d="M-26 -2.5 A26.12 26.12 0 0 1 -6.6 -25.27 Q-14 -15 -14 -2.5Z M-9 -2.5 Q-9 -16 0 -26 Q9 -16 9 -2.5Z M14 -2.5 Q14 -15 6.6 -25.27 A26.12 26.12 0 0 1 26 -2.5Z"/><g transform="scale(1 -1)">    <path fill="url(#orb)" d="M-26 -2.5 A26.12 26.12 0 0 1 -6.6 -25.27 Q-14 -15 -14 -2.5Z M-9 -2.5 Q-9 -16 0 -26 Q9 -16 9 -2.5Z M14 -2.5 Q14 -15 6.6 -25.27 A26.12 26.12 0 0 1 26 -2.5Z"/></g></g>
+
+</g>
+</svg>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Verifiable History design system</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/Logos/favicon.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip}
+section,.top{padding:clamp(56px,8vw,104px) max(16px,5vw)}
+.in{max-width:var(--page);margin-inline:auto}
+.in>*+*{margin-top:24px}
+.in>h2+*{margin-top:16px}
+.in>h3{margin-top:56px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:start}
+.stack>*+*{margin-top:16px}
+.top{position:relative;overflow:hidden;background:var(--ground);color:var(--ink);min-height:min(620px,86vh);display:grid;align-items:center}
+.top .in{width:100%;position:relative}
+.top .words{max-width:600px}
+.top>svg{position:absolute;right:max(5vw,calc(50vw - 600px));top:-30px;height:112%;width:auto}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:3px}
+.logos div{display:grid;place-items:center;padding:36px 24px;min-height:150px;background:var(--ground)}
+.logos svg{height:56px;width:auto;max-width:100%}
+.logos .big{grid-column:1/-1;padding-block:64px}.logos .big svg{height:auto;width:min(560px,100%)}
+.logos .tall svg{height:88px}
+.colours{display:grid;grid-template-columns:5fr 3fr 2fr;min-height:240px}
+.colours div{padding:20px;display:flex;flex-direction:column;justify-content:flex-end}
+.colours b,.chips b{font:600 21px/1.3 var(--font-display)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 16px}
+.chips i{display:block;height:64px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(17,47,73,.16);margin-bottom:8px}
+.chips b{display:block;font-size:17px}.chips code,.colours code{font:16px/1.4 var(--font-mono)}
+.type>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.type>div>:last-child{overflow-wrap:anywhere}
+.show{padding-top:24px;border-top:1px solid var(--line)}
+.show>*+*{margin-top:16px}
+.show .vh-header{outline:1px solid var(--line)}
+@media(max-width:760px){.top>svg{right:-40px;opacity:1;height:210px;top:-12px}.top{align-items:end;padding-top:220px}.colours{grid-template-columns:1fr}.type>div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.top nav a{display:flex;align-items:center;min-height:var(--target);margin-right:var(--space-3)}
+</style>
+</head>
+<body class="vh">
+
+<main>
+<div class="top" data-theme="dark">
+  {{mark-on-dark}}
+  <div class="in"><div class="words stack">
+    <h1 class="display">Verifiable History design system</h1>
+    <p class="lead">Beta candidate. This is the look for the website and the specifications, built from logo C2, and it may still change. The bookmark marks your place in a record. The bands rise because each change follows from the last.</p>
+    <nav class="vh-row" aria-label="On this page"><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#layers">Layers</a><a href="#components">Components</a></nav>
+  </div></div>
+</div>
+
+<section><div class="in">
+  <h2 class="heading-1" id="logo">Logo</h2>
+  <p>The Verifiable History wordmark is new. It uses the C2 letters and adds the ones that were missing, drawn to match. Use it for the website and the project as a whole.</p>
+  <div class="logos" style="background:var(--line);border:3px solid var(--line)">
+    <div class="big">{{verifiable-history}}</div>
+    <div>{{vh-log}}</div><div>{{did-vh}}</div><div>{{did-webvh}}</div>
+  </div>
+  <p>The three specification names keep their round 4 drawings. The pages behind the bookmark tell them apart: none for VH Log, one for did:vh and two for did:webvh.</p>
+  <div class="logos">
+    <div class="tall" data-theme="dark" style="background:var(--brand-navy)">{{verifiable-history-stacked-on-dark}}</div>
+    <div class="tall" style="background:#137263">{{verifiable-history-stacked-white}}</div>
+    <div class="tall" style="background:var(--ground-tint)">{{verifiable-history-stacked-ink}}</div>
+  </div>
+  <div class="two">
+    <div class="stack"><h3 class="heading-3">Choosing a version</h3><p>Use the colour logo on white or pale green, and the on-dark logo on navy. On any other colour or a photo, use the single-colour white or ink logo.</p></div>
+    <div class="stack"><h3 class="heading-3">Space and size</h3><p>Leave half the bookmark's width clear on every side. Keep the wordmark at least 120px wide. Below that, use the bookmark alone, and below 24px use the favicon, which has a single band.</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--ground-tint)"><div class="in">
+  <h2 class="heading-1" id="colour">Colour</h2>
+  <p>All three colours come straight from the logo. Navy leads, green supports and lime marks the newest thing.</p>
+  <div class="colours">
+    <div style="background:#112f49;color:#fff"><b>Navy</b><code>#112f49</code></div>
+    <div style="background:#009779;color:#131b2c"><b>Green</b><code>#009779</code></div>
+    <div style="background:#a7e439;color:#131b2c"><b>Lime</b><code>#a7e439</code></div>
+  </div>
+  <p>Logo green and lime are too light to read as text on white. Links and buttons use a deeper green, <code class="vh-identifier" style="word-break:normal">#137263</code>, which is the colour of the colon in did:vh.</p>
+  <h3 class="heading-2">Colours that carry a result</h3>
+  <p>Each result also has its own icon and wording, so nobody has to rely on colour.</p>
+  <div class="chips">
+    <div><i style="background:var(--current)"></i><b>Current</b><code>#137263</code></div>
+    <div><i style="background:var(--replaced)"></i><b>Replaced</b><code>#854900</code></div>
+    <div><i style="background:var(--mismatch)"></i><b>Doesn't match</b><code>#b3261e</code></div>
+    <div><i style="background:var(--unknown)"></i><b>Not known</b><code>#47566a</code></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2 class="heading-1" id="type">Type</h2>
+  <p>Outfit has the same round, even letters as the wordmark, so it sets the headings. Atkinson Hyperlegible sets everything else. It was designed for the Braille Institute so that similar characters stay distinct, which matters when people compare identifiers.</p>
+  <div class="type">
+    <div><span class="small">Display, 60px</span><span class="display">Is it still the thing you trusted?</span></div>
+    <div><span class="small">Heading 1, 40px</span><span class="heading-1">It's genuine. Is it still current?</span></div>
+    <div><span class="small">Heading 2, 28px</span><span class="heading-2">Who stands behind this notice?</span></div>
+    <div><span class="small">Heading 3, 21px</span><span class="heading-3">Replaced on 5 November</span></div>
+    <div><span class="small">Lead, 22px</span><span class="lead">Everything online changes, and a real change can look just like a fake one.</span></div>
+    <div><span class="small">Body, 18px</span><span>A history shows what came before a document, and what came after.</span></div>
+    <div><span class="small">Identifier, 16px</span><span class="identifier">0O 1lI QmUrjPEWqVpFMb9vME3knQTxBRHnawFfhiTsJ57w5JFYhN</span></div>
+  </div>
+</div></section>
+
+<section style="background:var(--ground-tint);padding-bottom:40px"><div class="in">
+  <h2 class="heading-1" id="layers">Layers</h2>
+  <p class="lead">The ground tells people how deep they are. Stories are on white, the shared idea is on pale green and the technical detail is on navy.</p>
+  <p>The rising band marks the step down into detail. Use it once on a page. A “See how it's done” panel opens a small piece of the navy layer inside a story.</p>
+</div></section>
+<div style="background:var(--brand-navy);--band-from:var(--ground-tint)">[[Band]]</div>
+<section data-theme="dark" style="background:var(--ground);color:var(--ink);padding-top:48px"><div class="in">
+  <h2 class="heading-1">The same parts, one layer down</h2>
+  <p>Adding <code class="vh-identifier">data-theme="dark"</code> to a section switches every colour in it. Lime becomes the colour for links and buttons.</p>
+  <div class="vh-row">
+    <button class="vh-button vh-button-main">Check another copy</button>
+    <button class="vh-button">Undo the change</button>
+    <button class="vh-button" aria-pressed="true">Version 3</button>
+    <a href="#">Read about did:webvh</a>
+  </div>
+  <div class="two">
+    <div>[[History]]</div>
+    <div class="stack"><h3 class="heading-3">An identifier that never changes</h3>[[Identifier]]
+      <div class="vh-result vh-result-current">{{icon-current}}<h3 class="heading-3">Genuine and current</h3><p>This copy matches version 3, the newest in the record.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2 class="heading-1" id="components">Components</h2>
+  <p>The examples use the fictional Alder Bay water notice.</p>
+  <div class="show"><h3 class="heading-2">Header</h3>[[Header]]</div>
+  <div class="two">
+    <div class="show"><h3 class="heading-2">Document</h3><p>A bookmark on a sheet means it has a history. Each earlier version is a page behind it, up to two.</p>[[Document]]</div>
+    <div class="show"><h3 class="heading-2">History</h3><p>Oldest first, so it reads as a story. Only the current version carries the bands.</p>[[History]]</div>
+  </div>
+  <div class="show"><h3 class="heading-2">Check result</h3><p>Say what was found, then what it means. Never say a document is true, only that it matches its record.</p>[[Result]]</div>
+  <div class="show"><h3 class="heading-2">Two-way link</h3><p>Both arrows have to be there. If one side is missing, its arrow is dashed.</p>[[Pair]]</div>
+  <div class="two">
+    <div class="show"><h3 class="heading-2">Buttons</h3>[[Button]]</div>
+    <div class="show"><h3 class="heading-2">Tags</h3><p>One tag where a specification is first named is enough.</p>[[Tag]]</div>
+  </div>
+  <div class="show"><h3 class="heading-2">See how it's done</h3>[[Peel]]</div>
+</div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527 100" role="img" aria-labelledby="title description">
+  <title id="title">Ribbon · did:webvh</title>
+  <desc id="description">A woven bookmark beside did:webvh.</desc>
+  <g id="marker">
+    <path fill="#474747" d="M3 15Q3 4 14 4H69Q79 4 79 15V93L41 70L3 93Z"/>
+    <path fill="#2b2b2b" d="M3 15Q3 4 14 4H25V80L3 93Z"/>
+    <path fill="#757575" d="M25 4H69Q79 4 79 15V36L25 63Z"/>
+    <path fill="#cfcfcf" d="M25 63L79 36V55L25 80Z"/>
+  </g>
+    <path fill="#cfcfcf" d="M25 50L79 23V32L25 59Z"/>
+    <path fill="#cfcfcf" d="M25 37L76 11Q79 14 79 19L25 46Z"/>
+<g id="lettering" transform="translate(101 12)"><g transform="translate(0 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#2a2a2a" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(55 0)">    <circle cx="5" cy="10" r="6.5" fill="#2a2a2a"/>    <path fill="none" d="M5 24V65" stroke="#2a2a2a" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(74 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M40 3V65" stroke="#2a2a2a" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(129 0)">    <circle cx="6" cy="32" r="6.5" fill="#6a6a6a"/>    <circle cx="6" cy="59" r="6.5" fill="#6a6a6a"/></g><g transform="translate(152 0)">    <path fill="#2a2a2a" d="M-1 24H11L18 50L26 24H37L45 50L52 24H64L51 65H40L31.5 39L23 65H12Z"/></g><g transform="translate(218 0)">    <path fill="none" d="M38 56 C28 66 5 63 5 44 C5 22 40 22 40 45 H6" stroke="#2a2a2a" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(270 0)">    <path fill="none" d="M40 44.5 A17.5 16.5 0 1 1 5 44.5 A17.5 16.5 0 1 1 40 44.5Z M5 3V65" stroke="#2a2a2a" stroke-width="10.5" stroke-linejoin="round"/></g><g transform="translate(322 0)">    <path fill="#2a2a2a" d="M-1 24H11L22 53L33 24H45L28 65H16Z"/></g><g transform="translate(371 0)">    <path fill="none" d="M5 3V65 M5 44C5 23 38 22 38 42V65" stroke="#2a2a2a" stroke-width="10.5" stroke-linejoin="round"/></g></g>
+</svg>

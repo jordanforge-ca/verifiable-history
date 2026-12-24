@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 124" role="img" aria-labelledby="name description">
+  <title id="name">VH · Register</title>
+  <desc id="description">A serif V sends a sweeping hairline through the crossbar of a capital H.</desc>
+  <g fill="#191919">
+    <path d="M1 2H60V7Q41 7 47 22L75 93L102 23Q109 7 90 7V2H149V7Q134 7 134 20V103Q134 116 149 116V121H92V116Q110 116 110 103V24L71 123H62L20 22Q14 7 1 7Z"/>
+    <path d="M159 2H216V7Q199 7 199 20V103Q199 116 216 116V121H159V116Q175 116 175 103V20Q175 7 159 7Z"/>
+    <path d="M68 101C93 41 149 67 182 41V51C144 79 103 50 71 119Z"/>
+  </g>
+</svg>
