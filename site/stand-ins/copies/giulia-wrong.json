@@ -1,0 +1,59 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    {
+      "PublishedDocumentsCredential": "https://vocab.example/PublishedDocumentsCredential",
+      "RecognitionCredential": "https://vocab.example/RecognitionCredential",
+      "TrainingCredential": "https://vocab.example/TrainingCredential",
+      "legalName": "https://vocab.example/legalName",
+      "recognizedFor": "https://vocab.example/recognizedFor",
+      "log": "https://vocab.example/log",
+      "src": "https://vocab.example/src",
+      "title": "https://vocab.example/title",
+      "heldBy": "https://vocab.example/heldBy",
+      "training": "https://vocab.example/training",
+      "publishes": {
+        "@id": "https://vocab.example/publishes",
+        "@container": "@set"
+      }
+    }
+  ],
+  "type": [
+    "VerifiableCredential",
+    "TrainingCredential"
+  ],
+  "issuer": "did:webvh:QmXjBf3yDEf9ugdmGkexbafbeR6ThHBfVRWayieN34K9YF:vh.jordanforge.ca:stand-ins:skills-authority",
+  "validFrom": "2024-05-20T02:00:00Z",
+  "validUntil": "2029-05-20T02:00:00Z",
+  "credentialSubject": {
+    "heldBy": "An example caregiver",
+    "training": "Caregiving"
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmXjBf3yDEf9ugdmGkexbafbeR6ThHBfVRWayieN34K9YF:vh.jordanforge.ca:stand-ins:skills-authority#key-1",
+    "created": "2024-05-20T02:00:00Z",
+    "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      {
+        "PublishedDocumentsCredential": "https://vocab.example/PublishedDocumentsCredential",
+        "RecognitionCredential": "https://vocab.example/RecognitionCredential",
+        "TrainingCredential": "https://vocab.example/TrainingCredential",
+        "legalName": "https://vocab.example/legalName",
+        "recognizedFor": "https://vocab.example/recognizedFor",
+        "log": "https://vocab.example/log",
+        "src": "https://vocab.example/src",
+        "title": "https://vocab.example/title",
+        "heldBy": "https://vocab.example/heldBy",
+        "training": "https://vocab.example/training",
+        "publishes": {
+          "@id": "https://vocab.example/publishes",
+          "@container": "@set"
+        }
+      }
+    ],
+    "proofValue": "zt9XChvdqQtN7a6Vz8AmAjBfMxVDYugTabPpzEiAKwC3WBQoDetGJeMYY69zsATXP6UoBrsAiJn55qbS3YRVgh4c"
+  }
+}

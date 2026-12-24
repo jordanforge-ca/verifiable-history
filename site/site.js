@@ -137,35 +137,7 @@ $('world').innerHTML = [
 $('sources').innerHTML = [['City of Vancouver open data, business licences', 'https://opendata.vancouver.ca/explore/dataset/business-licences/'], ['BC Laws, for software to read', 'https://www.bclaws.gov.bc.ca/civix/template/complete/api/index.html'], ['BC caregiver respite', 'https://www2.gov.bc.ca/gov/content/health/accessing-health-care/home-community-care/care-options-and-cost/caregiver-respite-relief'], ['VH Log, editors draft', 'https://identity.foundation/vhlog/'], ['whois-vh and doc-vh, examples published with VH Log', 'https://github.com/decentralized-identity/vhlog/tree/main/examples'], ['did:webvh specification', 'https://identity.foundation/didwebvh/']]
  .map(s => `<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
 
-/* Checking, following VH Log Editors Draft 0.1 and did:webvh 1.0 for the features this example uses.
-   This is a teaching aid, not a complete verifier: no witnesses, watchers or deactivation. */
-const A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz', bytes = s => new TextEncoder().encode(s);
-const sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
-const b58 = b => {let n = 0n, s = ''; for (const x of b) n = n * 256n + BigInt(x); while (n) {s = A[Number(n % 58n)] + s; n /= 58n} return '1'.repeat([...b].findIndex(x => x)) + s};
-const un58 = s => {let n = 0n; const o = []; for (const c of s) n = n * 58n + BigInt(A.indexOf(c)); while (n) {o.unshift(Number(n & 255n)); n >>= 8n} return new Uint8Array([...Array(s.search(/[^1]/)).fill(0), ...o])};
-const jcs = v => Array.isArray(v) ? '[' + v.map(jcs) + ']' : v && typeof v == 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + jcs(v[k])) + '}' : JSON.stringify(v);
-const mh = async s => b58([18, 32, ...await sha(bytes(s))]);
-const clone = o => JSON.parse(JSON.stringify(o)), bare = o => {const c = clone(o); delete c.proof; return c};
-let noSig = false; // set when this browser can't check Ed25519 signatures
-const signed = async (doc, proof, key) => {
-  const cfg = {...proof}; delete cfg.proofValue;
-  let k; try {k = await crypto.subtle.importKey('raw', un58(key.slice(1)).slice(2), 'Ed25519', false, ['verify'])} catch {noSig = true; return true}
-  return crypto.subtle.verify('Ed25519', k, un58(proof.proofValue.slice(1)), new Uint8Array([...await sha(bytes(jcs(cfg))), ...await sha(bytes(jcs(bare(doc))))]));
-};
-const checkLog = async (log, did) => {
-  let prev, auth, time = '';
-  for (const [i, e] of log.entries()) {
-    const body = bare(e), P = e.parameters, keys = e.proof.map(p => p.verificationMethod.split('#')[1]);
-    if (!i) {prev = P.scid; const x = JSON.parse(JSON.stringify(body).replaceAll(prev, '{SCID}')); x.versionId = did ? '{SCID}' : keys[0]; if (await mh(jcs(x)) !== prev) return false}
-    const [n, h] = e.versionId.split('-');
-    if (+n !== i + 1 || e.versionTime <= time || await mh(jcs({...body, versionId: prev})) !== h) return false;
-    if (did && !keys.every(k => P.updateKeys.includes(k))) return false;
-    if (auth) for (const k of did ? P.updateKeys : keys) if (!auth.includes(await mh(k))) return false;
-    for (const [j, p] of e.proof.entries()) if (!await signed(e, p, keys[j])) return false;
-    prev = e.versionId; time = e.versionTime; auth = P.nextKeyHashes;
-  }
-  return true;
-};
+const {mh, signed, checkLog, clone, sigless} = VH;
 
 const route = () => {
   const h = location.hash.slice(1), how = h === 'how' || !!h && $('howview').contains($(h));
@@ -209,7 +181,7 @@ const start = D => {
     if (me !== run) return;
     const ok = (...skip) => rows.every((r, i) => r[2] || skip.includes(i)), known = log.some(e => e.state.files?.[0].hash === hash);
     const found = ok() ? 'current' : !by && ok(1, 2) ? 'unknown' : ok(6) && known ? 'replaced' : 'mismatch', right = found === kind;
-    const sigNote = noSig ? " This browser can't check the signatures, so only the fingerprints and links were checked." : '';
+    const sigNote = sigless() ? " This browser can't check the signatures, so only the fingerprints and links were checked." : '';
     $('verdict').innerHTML = RESULT(found, right ? title : 'Something unexpected happened', (right ? say : 'The result of the checks is shown in the list.') + sigNote);
     $('pubName').textContent = demo ? 'Demo publisher' : pub === D.fakeCity ? 'Lookalike city' : 'Stand-in city';
     $('pubSays').textContent = 'A did:webvh identity, with a whois-vh record ' + (vouched ? 'that a stand-in province vouches for' : 'that only it has signed');

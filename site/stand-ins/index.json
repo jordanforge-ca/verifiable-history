@@ -1,0 +1,71 @@
+{
+ "note": "Stand-ins for demonstration. None of them is, or speaks for, a real organization.",
+ "organizations": {
+  "city": {
+   "name": "Stand-in city",
+   "place": "Vancouver",
+   "part": "Licenses rentals, as the City of Vancouver does",
+   "did": "did:webvh:QmdXKqpmqgxHuWTtahDLqCr3iAzAxd5spqaJPaRXRz7csb:vh.jordanforge.ca:stand-ins:city"
+  },
+  "province": {
+   "name": "Stand-in province",
+   "place": "Victoria",
+   "part": "Recognizes cities, as the Province of British Columbia does",
+   "did": "did:webvh:QmcoXLsKAFYcTZuFL1eTfnsW7jJW9JePjFC8RRE2WVNRbc:vh.jordanforge.ca:stand-ins:province"
+  },
+  "testing-lab": {
+   "name": "Stand-in testing lab",
+   "place": "near Chicago",
+   "part": "Tests heat pumps and vaccine fridges",
+   "did": "did:webvh:QmcjvbhToEboN8kz2FtdMv7ziNGAVPTeKmF8TsY5NFmok7:vh.jordanforge.ca:stand-ins:testing-lab"
+  },
+  "standards-council": {
+   "name": "Stand-in standards council",
+   "place": "Ottawa",
+   "part": "Accredits labs, as the Standards Council of Canada does",
+   "did": "did:webvh:QmZoUuZ6UKTQCHvNgDMfYGYwU2uhzWCfAPTcfXBUuFFFcM:vh.jordanforge.ca:stand-ins:standards-council"
+  },
+  "plant-health": {
+   "name": "Stand-in plant health service",
+   "place": "Costa Rica",
+   "part": "Lists organic certifiers, as Costa Rica's plant health service does",
+   "did": "did:webvh:QmWbWiEDbae8QNXg6HCBc8HtRYZX8hiwyk3UySa3aeXgj4:vh.jordanforge.ca:stand-ins:plant-health"
+  },
+  "coffee-certifier": {
+   "name": "Stand-in coffee certifier",
+   "place": "Costa Rica",
+   "part": "Certifies organic farms and co-ops",
+   "did": "did:webvh:QmPFMtDDPGTWnFWK7nrGEfqEVhFYZ7Bz62VRyU9a4HkWpT:vh.jordanforge.ca:stand-ins:coffee-certifier"
+  },
+  "food-agency": {
+   "name": "Stand-in food inspection agency",
+   "place": "Ottawa",
+   "part": "Oversees organic food, as the Canadian Food Inspection Agency does",
+   "did": "did:webvh:QmbkeStUdqBHFN9zUZP1KaEU6LiMojSNDaySS5CVLAtBQ4:vh.jordanforge.ca:stand-ins:food-agency"
+  },
+  "maple-certifier": {
+   "name": "Stand-in maple certifier",
+   "place": "Quebec",
+   "part": "Certifies organic producers",
+   "did": "did:webvh:Qmbj2KGJzDwChbKYb1jhPxGgLWFAZ7M32BfBQyfnmv6u55:vh.jordanforge.ca:stand-ins:maple-certifier"
+  },
+  "agriculture-ministry": {
+   "name": "Stand-in agriculture ministry",
+   "place": "Tokyo",
+   "part": "Decides whose organic rules Japan accepts, as Japan's agriculture ministry does",
+   "did": "did:webvh:QmUUfUgjiFkfKRCxXjU932aNNfJRhS6zRM5n5miZ6hhGtC:vh.jordanforge.ca:stand-ins:agriculture-ministry"
+  },
+  "skills-authority": {
+   "name": "Stand-in skills authority",
+   "place": "Manila",
+   "part": "Certifies training, as the Philippines' skills authority does",
+   "did": "did:webvh:QmXjBf3yDEf9ugdmGkexbafbeR6ThHBfVRWayieN34K9YF:vh.jordanforge.ca:stand-ins:skills-authority"
+  },
+  "health-organization": {
+   "name": "Stand-in health organization",
+   "place": "Geneva",
+   "part": "Accredits labs that test vaccine fridges, as the World Health Organization does",
+   "did": "did:webvh:QmQLa8WGW3JDgVmsYCgzivzY188x9p7RzHz5qZHRtey25H:vh.jordanforge.ca:stand-ins:health-organization"
+  }
+ }
+}

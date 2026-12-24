@@ -1,0 +1,10 @@
+Example certificate, signed by a stand-in maple certifier
+For demonstration only
+
+Organic certificate: maple products, valley farm
+
+Holder: an example valley farm
+Covers: maple syrup, maple sugar
+
+Verifiable history: doc-vh:QmT7NsPphH6qRGNcSmCWMJbTuZ8uK9Kk8ExpeLt6NG9AJj
+https://vh.jordanforge.ca/stand-ins/maple-certifier/maple-valley/doc.jsonl

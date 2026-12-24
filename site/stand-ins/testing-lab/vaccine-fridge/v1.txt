@@ -1,0 +1,10 @@
+Example certificate, signed by a stand-in testing lab
+For demonstration only
+
+Test certificate: vaccine fridge, model VF-60
+
+Tested: one vaccine fridge, model VF-60, 60 litres
+Result: keeps vaccines between 2 and 8 degrees
+
+Verifiable history: doc-vh:QmQm4shAbTAoLzhgj8p2p5BsciRJjBCJjaAWYD62wqhQNX
+https://vh.jordanforge.ca/stand-ins/testing-lab/vaccine-fridge/doc.jsonl

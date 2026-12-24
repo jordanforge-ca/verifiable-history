@@ -85,7 +85,7 @@
 <ol class="quick" id="q2"></ol>
 <div class="journey" id="j2" hidden></div>
 <div class="afar" id="afar2" hidden><div><h3>The caregiver trained in Manila</h3><p>Dana meets someone who seems right for Dad and has a certificate from the Philippines. The helper goes to the authority that issued it and finds that it's genuine and still valid. Whether this is the right person is for Dana and Dad to decide.</p><p><a href="#globe" data-who="Dana">See Dana's certificate on the globe</a></p></div>
-<div class="chain"><div class="node"><b>Skills authority</b><span>Manila</span></div><p class="tie">issued it, and has it on record</p><div class="node"><b>Caregiver certificate</b><span>The copy Dana was shown</span></div></div></div>
+<div class="chain"><div class="node"><b>Skills authority</b><span>Manila</span></div><p class="tie">signed it</p><div class="node"><b>Caregiver certificate</b><span>The copy Dana was shown</span></div></div></div>
 </div></section>
 
 <section class="band tint" id="pattern"><div class="in">
@@ -121,6 +121,11 @@
 </div>
 <div id="frame"><svg id="map" role="img" aria-labelledby="mapname"><title id="mapname">World map. Thin lines join places that accept each other's checks. Thick lines show the documents the chosen person relies on</title></svg>
 <div class="vh-row" id="turn"></div></div></div>
+<h3 class="looking">Look under the covers</h3>
+<p>Choose a line or a dot, here or on the globe. Your browser looks up the records behind it and checks them as you watch.</p>
+<div class="vh-row" id="look"></div>
+<p class="country"><label for="country">Or choose a place on the thin lines</label><select id="country"></select></p>
+<div id="under" data-theme="dark" tabindex="-1" hidden></div>
 <p class="small" style="margin-top:28px">The thin lines are real. Each one joins two places where at least one accepts the other's organic certification, and nobody sits at the top. <a href="#lines">See where the lines come from</a></p>
 </div></section>
 <div style="background:var(--brand-navy);--band-from:var(--ground-tint)"><svg class="vh-band" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--band-from)" d="M0 0H1200V20L0 110Z"/><path fill="#a7e439" d="M0 110L1200 20V52L0 142Z"/><path fill="#009779" d="M0 142L1200 52V100L0 190Z"/></svg></div>
@@ -159,7 +164,11 @@
 <section class="band" id="lines"><div class="in"><h2>The lines on the globe</h2>
 <p class="lead">Organizations already rely on each other's checks across borders. Verifiable history would let software follow those links too.</p>
 <table class="stack"><thead><tr><th>On the globe</th><th>What it rests on</th></tr></thead><tbody id="world"></tbody></table>
-<p class="small" style="margin-top:20px">The people and their documents are invented. The organizations are real or typical, but they don't sign their documents this way yet. Map: Natural Earth.</p></div></section>
+<p class="small" style="margin-top:20px">The people and their documents are invented. The organizations are real or typical, but they don't sign their documents this way yet. Map: Natural Earth.</p>
+<h3 style="margin-top:40px">What answers when you look under the covers</h3>
+<p class="lead">Eleven stand-in organizations live on this website. Each has its own did:webvh identity at a real web address, a history and a signed record of who recognizes it. When you check a certificate, your browser starts from the copy and follows what it says to the publisher, then to whoever recognizes the publisher.</p>
+<p class="lead">"Something's wrong" is a real result too. One certificate was withdrawn, one was replaced and one ran out. Two copies were altered, one was signed with somebody else's key, and one names a lab that never issued it.</p>
+<p style="margin-top:20px"><span class="vh-tag vh-tag-idea">Proposal</span> The specifications say how to publish an identity, its history and the statements about it. They don't yet say how a publisher lists its documents, or what a statement of recognition should contain, so those parts are ours.</p></div></section>
 
 <section class="band"><div class="in"><h2>From one guide to a journey</h2>
 <p class="lead">Each guide says what you need, what you get and where that leads. When one guide gives what another needs, a path opens up. Nobody draws the whole route, and it bends to fit the person travelling it.</p>
@@ -181,5 +190,5 @@
 </div></section>
 </main>
 <footer class="band" style="padding-block:28px"><div class="in"><p class="small">This is an example, not a working service. The people are invented. The steps are simplified from public City of Vancouver and Province of BC information as of December 2026, and neither one publishes or endorses this site. Nor do the organizations on the globe. For the real thing, go to <a href="https://vancouver.ca/">vancouver.ca</a> and <a href="https://www2.gov.bc.ca/">gov.bc.ca</a>.</p></div></footer>
-<script src="site.js"></script>
-<script src="assets/lib/d3-array.min.js"></script><script src="assets/lib/d3-geo.min.js"></script><script src="assets/lib/topojson-client.min.js"></script><script src="globe.js"></script></body></html>
+<script src="verify.js"></script><script src="site.js"></script>
+<script src="assets/lib/d3-array.min.js"></script><script src="assets/lib/d3-geo.min.js"></script><script src="assets/lib/topojson-client.min.js"></script><script src="standins.js"></script><script src="globe.js"></script></body></html>

@@ -1,0 +1,11 @@
+Example guide, signed by a stand-in health organization
+For demonstration only
+
+Store vaccines safely
+
+You need
+- A fridge that a recognized lab has tested
+- A record of its temperature, twice a day
+
+Verifiable history: doc-vh:QmUTVvp77TtrTvFW5R4qz76LFspyJhUi4kBet2cmfYya8X
+https://vh.jordanforge.ca/stand-ins/health-organization/vaccine-storage/doc.jsonl

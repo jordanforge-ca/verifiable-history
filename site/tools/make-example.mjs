@@ -1,49 +1,8 @@
 // Makes the signed example behind the website: did:webvh, whois-vh and doc-vh logs.
 // The keys are created here, used once and thrown away.
-import {createHash, webcrypto as wc} from 'node:crypto';
 import fs from 'node:fs';
-import {createDID, updateDID, resolveDIDFromLog, deriveNextKeyHash, prepareDataForSigning, defaultVerifier as verifier} from 'didwebvh-ts';
-
-const A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-const b58 = b => {let n = BigInt('0x' + Buffer.from(b).toString('hex')), s = ''; while (n) {s = A[Number(n % 58n)] + s; n /= 58n} return '1'.repeat([...b].findIndex(x => x)) + s};
-const sha = b => createHash('sha256').update(b).digest();
-const mh = s => b58(Buffer.concat([Buffer.from([18, 32]), sha(s)]));
-const jcs = v => Array.isArray(v) ? '[' + v.map(jcs) + ']' : v && typeof v == 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + jcs(v[k])) + '}' : JSON.stringify(v);
-const newKey = async () => {const k = await wc.subtle.generateKey('Ed25519', true, ['sign', 'verify']); return {k, m: 'z' + b58(Buffer.concat([Buffer.from([0xed, 1]), Buffer.from(await wc.subtle.exportKey('raw', k.publicKey))]))}};
-const raw = async (key, bytes) => 'z' + b58(Buffer.from(await wc.subtle.sign('Ed25519', key.k.privateKey, bytes)));
-
-// Data Integrity proof, eddsa-jcs-2022. A document with an @context carries it into the proof.
-const sign = async (doc, key, method, created, proofPurpose) => {
-  const proof = {type: 'DataIntegrityProof', cryptosuite: 'eddsa-jcs-2022', verificationMethod: method, created, proofPurpose};
-  if (doc['@context']) proof['@context'] = doc['@context'];
-  return {...proof, proofValue: await raw(key, Buffer.concat([sha(jcs(proof)), sha(jcs(doc))]))};
-};
-const signer = key => ({getVerificationMethodId: () => `did:key:${key.m}#${key.m}`,
-  sign: async ({document, proof}) => ({proofValue: await raw(key, await prepareDataForSigning(document, proof))})});
-
-// A VH Log. entries: [{time, state(scid)}]
-const vhLog = async entries => {
-  const keys = await Promise.all([...entries, 0].map(newKey)), log = []; let scid;
-  for (const [i, {time, state}] of entries.entries()) {
-    const nextKeyHashes = [mh(keys[i + 1].m)];
-    let e = {versionId: i ? log[i - 1].versionId : keys[0].m, versionTime: time,
-      parameters: i ? {nextKeyHashes} : {specVersion: 'vh-log:1.0', scid: '{SCID}', nextKeyHashes}, state: state(scid)};
-    if (!i) {scid = mh(jcs(e)); e = JSON.parse(JSON.stringify(e).replaceAll('{SCID}', scid)); e.versionId = scid}
-    e.versionId = `${i + 1}-${mh(jcs(e))}`;
-    e.proof = [await sign(e, keys[i], `did:key:${keys[i].m}#${keys[i].m}`, time, 'assertionMethod')];
-    log.push(e);
-  }
-  return {scid, log};
-};
-
-const org = async (address, created) => {
-  const update = [await newKey(), await newKey(), await newKey()], own = await newKey();
-  const didDocument = {'@context': ['https://www.w3.org/ns/did/v1', 'https://w3id.org/security/multikey/v1'], id: '{DID}',
-    verificationMethod: [{id: '{DID}#key-1', type: 'Multikey', controller: '{DID}', publicKeyMultibase: own.m}],
-    authentication: ['{DID}#key-1'], assertionMethod: ['{DID}#key-1']};
-  const r = await createDID({address, signer: signer(update[0]), updateKeys: [update[0].m], nextKeyHashes: [await deriveNextKeyHash(update[1].m)], didDocument, created, verifier});
-  return {...r, update, own};
-};
+import {resolveDIDFromLog} from 'didwebvh-ts';
+import {mh, sign, vhLog, org, credential, introduce} from './records.mjs';
 
 // Everything is signed by made-up identities. The guide's rules come from public City of Vancouver pages, in our own
 // words, and nothing here is issued by the City or the Province. "city" and "province" are stand-ins that show what
@@ -114,31 +73,21 @@ const list = {title: 'Municipalities', note: 'Signed by a stand-in for a provinc
   municipalities: [{legalName: 'Stand-in city', did: city.did}, {legalName: 'Stand-in town', did: town.did}]};
 const registry = {...list, proof: await sign(list, province.own, `${province.did}#key-1`, list.updated, 'assertionMethod')};
 
-const VC = 'https://www.w3.org/ns/credentials/v2';
 const terms = {PublishedDocumentsCredential: 'https://vocab.example/PublishedDocumentsCredential', MunicipalityCredential: 'https://vocab.example/MunicipalityCredential',
   legalName: 'https://vocab.example/legalName', publishes: {'@id': 'https://vocab.example/publishes', '@container': '@set'}, log: 'https://vocab.example/log', src: 'https://vocab.example/src', title: 'https://vocab.example/title'};
-const credential = async (by, about, type, claim, T) => {
-  const c = {'@context': [VC, terms], type: ['VerifiableCredential', type], issuer: by.did, validFrom: T, credentialSubject: {id: about.did, ...claim}};
-  return {...c, proof: await sign(c, by.own, `${by.did}#key-1`, T, 'assertionMethod')};
-};
 // A publisher's whois-vh log, holding its own list and any credentials about it, and its DID updated to point there.
-const introduce = async (who, address, T, updated, guides, vouched = []) => {
-  const list = await credential(who, who, 'PublishedDocumentsCredential', {publishes: guides.map(g => ({log: `doc-vh:${g.scid}`, title: g.title, src: g.src}))}, T);
-  const vp = {'@context': [VC], type: ['VerifiablePresentation'], holder: who.did, verifiableCredential: [list, ...vouched]};
-  vp.proof = await sign(vp, who.own, `${who.did}#key-1`, T, 'authentication');
-  const whois = await vhLog([{time: T, state: () => vp}]);
-  const didDocument = {...who.doc, service: [{id: `${who.did}#whois-vh`, type: 'WhoisVH', serviceEndpoint: {log: `whois-vh:${whois.scid}`, src: `https://${address}/whois`}}]};
-  const {log} = await updateDID({log: who.log, signer: signer(who.update[1]), updateKeys: [who.update[1].m], nextKeyHashes: [await deriveNextKeyHash(who.update[2].m)], didDocument, verifier, updated});
-  return {did: who.did, log, whois: whois.log};
+const publisher = async (who, address, T, updated, guides, vouched = []) => {
+  const list = await credential(who, who, 'PublishedDocumentsCredential', {publishes: guides.map(g => ({log: `doc-vh:${g.scid}`, title: g.title, src: g.src}))}, T, terms);
+  return introduce(who, `https://${address}/whois`, [{time: T, credentials: [list, ...vouched]}], updated);
 };
 
 const texts = g => g.texts;
 const out = {
-  demo: {...await introduce(demo, 'demo.example', '2026-12-24T17:00:00Z', '2026-12-24T17:10:00Z', [ours]), guide: ours.log, texts: texts(ours)},
-  city: {...await introduce(city, 'city.example', '2025-03-03T18:00:00Z', '2025-03-03T18:10:00Z', [main, ...others], [await credential(province, city, 'MunicipalityCredential', {legalName: 'Stand-in city'}, '2025-02-11T17:00:00Z')]), guide: main.log, texts: texts(main)},
+  demo: {...await publisher(demo, 'demo.example', '2026-12-24T17:00:00Z', '2026-12-24T17:10:00Z', [ours]), guide: ours.log, texts: texts(ours)},
+  city: {...await publisher(city, 'city.example', '2025-03-03T18:00:00Z', '2025-03-03T18:10:00Z', [main, ...others], [await credential(province, city, 'MunicipalityCredential', {legalName: 'Stand-in city'}, '2025-02-11T17:00:00Z', terms)]), guide: main.log, texts: texts(main)},
   province: {did: province.did, log: province.log, registry},
   town: {did: town.did, log: town.log},
-  fakeCity: {...await introduce(fakeCity, 'city-services.example', '2025-10-01T03:20:00Z', '2025-10-01T03:30:00Z', [fakeCityGuide], [await credential(fakeCity, fakeCity, 'MunicipalityCredential', {legalName: 'Stand-in city'}, '2025-10-01T03:15:00Z')]), guide: fakeCityGuide.log, texts: texts(fakeCityGuide)},
+  fakeCity: {...await publisher(fakeCity, 'city-services.example', '2025-10-01T03:20:00Z', '2025-10-01T03:30:00Z', [fakeCityGuide], [await credential(fakeCity, fakeCity, 'MunicipalityCredential', {legalName: 'Stand-in city'}, '2025-10-01T03:15:00Z', terms)]), guide: fakeCityGuide.log, texts: texts(fakeCityGuide)},
   others: others.map(g => ({guide: g.log, texts: texts(g)})), fake: {guide: fake.log, texts: texts(fake)}};
 for (const k of ['demo', 'city', 'province', 'town', 'fakeCity']) {
   const r = await resolveDIDFromLog(out[k].log);

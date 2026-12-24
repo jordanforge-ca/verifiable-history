@@ -1,0 +1,10 @@
+Example certificate, signed by a stand-in coffee certifier
+For demonstration only
+
+Organic certificate: green coffee, hillside farms
+
+Holder: an example coffee co-op
+Covers: green coffee, hillside farms, 2026
+
+Verifiable history: doc-vh:QmTGXAmBLxfSfacEsSvX8yiQFzGkPXRsEddjVVjKajjmQr
+https://vh.jordanforge.ca/stand-ins/coffee-certifier/coffee-hillside/doc.jsonl

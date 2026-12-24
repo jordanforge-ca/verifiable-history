@@ -21,9 +21,10 @@ Logo C2 is the current beta candidate. Use the files in `design/system/`, not th
 
 - Examples of logs, identifiers or credentials must conform to the specification they illustrate. Generate them with real keys and hashes, then verify them. Never write or edit one by hand.
 - Check the current text before stating what a specification says: [VH Log](https://github.com/decentralized-identity/vhlog) (a draft, with did:vh, whois-vh and doc-vh as example extensions) and [did:webvh](https://identity.foundation/didwebvh/).
+- Keep signing keys in memory and discard them. Never write one to a file, a log or a commit.
 - Label anything the specifications don't define as a proposal, such as a link from a document to its publisher.
 - People in examples are invented. The website's stories use the real City of Vancouver and Province of BC, simplified from public sources that the page links to. Say when a source was read.
-- Signed records never look as if a real organization issued them. Use a demo publisher or a stand-in, on `.example` domains.
+- Signed records never look as if a real organization issued them. Use a demo publisher or a stand-in, on `.example` domains. The stand-ins behind the globe are the exception: they live at `vh.jordanforge.ca/stand-ins`, so their DIDs really resolve, and "Stand-in" is part of every name.
 
 ## Commands
 
