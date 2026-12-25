@@ -65,14 +65,14 @@ const ORG = {
 const START = [[-33, -63], 72];
 const NAVY = '#112f49', AMBER = '#b86e00', GREEN = '#137263', RED = '#b3261e', LIME = '#a7e439';
 
-let who = null, wrong = false, open = null, tech = false, agreements = false, land, turn = START[0], lens = START[1], size = [0, 0], frame = 0;
+let who = null, wrong = false, open = null, tech = false, agreements = false, land, turn = START[0], lens = START[1], turned = false, size = [0, 0], frame = 0;
 const middle = p => {
   const rad = Math.PI / 180, v = [0, 0, 0];
   for (const k of [p.home, ...Object.keys(p.dots)]) {const [x, y] = PLACE[k].map(d => d * rad); v[0] += Math.cos(y) * Math.cos(x); v[1] += Math.cos(y) * Math.sin(x); v[2] += Math.sin(y)}
   return [-Math.atan2(v[1], v[0]) / rad, -Math.atan2(v[2], Math.hypot(v[0], v[1])) / rad];
 };
 const projection = () => {const [w, h] = size, R = Math.min(w, h) / 2 - 8; return d3.geoOrthographic().rotate(turn).translate([w / 2, h / 2]).scale(R / Math.sin(lens * Math.PI / 180)).clipAngle(Math.min(lens, 89.9))};
-const seen = k => d3.geoDistance(PLACE[k], [-turn[0], -turn[1]]) < lens * Math.PI / 180 - .02;
+const near = at => d3.geoDistance(at, [-turn[0], -turn[1]]) < lens * Math.PI / 180 - .02, seen = k => near(PLACE[k]);
 const dot = (x, y, r, fill, more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${more}/>`;
 let ties = '';
 const draw = () => {
@@ -91,8 +91,12 @@ const draw = () => {
   for (const k of P ? Object.keys(P.dots) : ['chi', 'ott', 'gva', 'que']) if (seen(k)) s += (P && open?.dot === k ? dot(...at(k), 17, LIME) : '') + dot(...at(k), P ? 9 : 5, NAVY, 'stroke="#fff" stroke-width="2.5"');
   for (const k of P ? [P.home] : ['van', 'zur', 'rom', 'nbo', 'tyo']) if (seen(k)) s += dot(...at(k), 8, AMBER, 'stroke="#fff" stroke-width="2.5"');
   s += ties;
-  if (!P) s += '<g id="hits">' + WEB.map(e => `<path fill="none" stroke="transparent" stroke-width="12" data-act="agreements" d="${line(...e)}"/>`).join('') + '</g>';
-  if (P) s += '<g id="hits">' + P.lines.map(([, a, b], i) => `<path fill="none" stroke="transparent" stroke-width="26" data-line="${i}" d="${line(a, b)}"/>`).join('') + Object.keys(P.dots).filter(seen).map(k => dot(...at(k), 22, 'transparent', `data-dot="${k}"`)).join('') + '</g>';
+  if (!P) s += '<g id="hits">' + WEB.map(e => `<path fill="none" stroke="transparent" stroke-width="12" data-act="agreements" d="${line(...e)}"/>`).join('')
+    // where several people share a dot, the first one gets it
+    + Object.entries(PEOPLE).flatMap(([n, q]) => q.lines.map(([, a, b], i) => `<path class="thick" fill="none" stroke="transparent" stroke-width="16" data-who="${n}" data-line="${i}" d="${line(a, b)}"/>`)).join('')
+    + Object.entries(PEOPLE).flatMap(([n, q]) => Object.keys(q.dots).filter(seen).map(k => dot(...at(k), 14, 'transparent', `data-who="${n}" data-dot="${k}"`))).reverse().join('')
+    + Object.entries(PEOPLE).filter(([, q]) => seen(q.home)).map(([n, q]) => dot(...at(q.home), 16, 'transparent', `data-who="${n}"`)).reverse().join('') + '</g>';
+  if (P) s += '<g id="hits">' + P.lines.map(([, a, b], i) => `<path class="thick" fill="none" stroke="transparent" stroke-width="26" data-line="${i}" d="${line(a, b)}"/>`).join('') + Object.keys(P.dots).filter(seen).map(k => dot(...at(k), 22, 'transparent', `data-dot="${k}"`)).join('') + '</g>';
   $('map').setAttribute('viewBox', `0 0 ${w} ${h}`); $('map').innerHTML = $('mapname').outerHTML + s;
 };
 
@@ -100,19 +104,24 @@ const draw = () => {
 const label = () => {
   ties = ''; if (!land || !size[0]) return;
   const P = PEOPLE[who], p = projection(), items = [], [w, h] = size;
+  // a point on a line that is on the near side of the globe
+  const spot = (a, b, along) => {const f = d3.geoInterpolate(PLACE[a], PLACE[b]), t = along.find(t => near(f(t))); return t === undefined ? null : p(f(t))};
   const add = (html, xy, dx, dy, tie = NAVY) => items.push({html, ax: xy[0], ay: xy[1], x: xy[0] + dx, y: xy[1] + dy, tie});
   if (!P) {
     const way = {Sam: [-10, -62], Maya: [-58, -8], Dana: [-30, 48], Lena: [-46, -30], Giulia: [44, 34], Amina: [10, 32], Yuki: [14, 34]};
-    add(`<button type="button" data-act="agreements" aria-pressed="${agreements}">The thin lines</button>`, p(d3.geoInterpolate(PLACE.bru, PLACE.scl)(.3)), -70, 20);
-    for (const [n, q] of Object.entries(PEOPLE)) add(`<button type="button" class="who" data-who="${n}">${n}</button>`, p(PLACE[q.home]), ...way[n], AMBER);
+    // once the globe has been turned, name the thin line with the most room around it
+    const homes = ['van', 'zur', 'rom', 'nbo', 'tyo'].filter(seen).map(k => p(PLACE[k])), room = xy => Math.min(...homes.map(q => Math.hypot(q[0] - xy[0], q[1] - xy[1])));
+    const thinAt = turned ? d3.greatest(WEB.map(e => spot(...e, [.5, .3, .7])).filter(Boolean), room) : spot('bru', 'scl', [.3]);
+    if (thinAt) add(`<button type="button" data-act="agreements" aria-pressed="${agreements}">The thin lines</button>`, thinAt, ...(turned ? [0, 24] : [-70, 20]));
+    for (const [n, q] of Object.entries(PEOPLE)) if (seen(q.home)) add(`<button type="button" class="who" data-who="${n}">${n}</button>`, p(PLACE[q.home]), ...way[n], AMBER);
   } else {
-    P.lines.forEach(([t, a, b], i) => add(`<button type="button" class="paper" data-line="${i}" aria-pressed="${open?.line === i}">${t}</button>`, p(d3.geoInterpolate(PLACE[a], PLACE[b])(.5)), 0, i === 1 ? -46 : i ? -34 : 34, GREEN));
-    for (const [k, [t]] of Object.entries(P.dots)) {const q = p(PLACE[k]), low = q[1] > h * .5 || k === 'chi'; add(`<button type="button" data-dot="${k}" aria-pressed="${open?.dot === k}">${t}</button>`, q, q[0] > w * .6 ? 40 : 0, low ? 44 : -44)}
-    add(`<span>${who}</span>`, p(PLACE[P.home]), 0, -30, AMBER);
+    P.lines.forEach(([t, a, b], i) => {const mid = spot(a, b, [.5, .4, .6, .3, .7, .2, .8]); if (mid) add(`<button type="button" class="paper" data-line="${i}" aria-pressed="${open?.line === i}">${t}</button>`, mid, 0, i === 1 ? -46 : i ? -34 : 34, GREEN)});
+    for (const [k, [t]] of Object.entries(P.dots)) if (seen(k)) {const q = p(PLACE[k]), low = q[1] > h * .5 || k === 'chi'; add(`<button type="button" data-dot="${k}" aria-pressed="${open?.dot === k}">${t}</button>`, q, q[0] > w * .6 ? 40 : 0, low ? 44 : -44)}
+    if (seen(P.home)) add(`<span>${who}</span>`, p(PLACE[P.home]), 0, -30, AMBER);
   }
   const box = $('tags'); box.innerHTML = items.map(i => i.html).join('');
   items.forEach((i, n) => {i.el = box.children[n]; i.w = i.el.offsetWidth + 8; i.h = i.el.offsetHeight + 8});
-  const marks = P ? [P.home, ...Object.keys(P.dots)].map(k => p(PLACE[k])) : ['van', 'zur', 'rom', 'nbo', 'tyo'].map(k => p(PLACE[k]));
+  const marks = P ? [P.home, ...Object.keys(P.dots)].filter(seen).map(k => p(PLACE[k])) : ['van', 'zur', 'rom', 'nbo', 'tyo'].filter(seen).map(k => p(PLACE[k]));
   for (let t = 0; t < 240; t++) {
     for (const a of items) for (const b of items) if (a !== b) {
       const ox = (a.w + b.w) / 2 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
@@ -125,15 +134,35 @@ const label = () => {
   for (const i of items) {i.el.style.left = `${i.x - i.el.offsetWidth / 2}px`; i.el.style.top = `${i.y - i.el.offsetHeight / 2}px`; ties += `<path d="M${i.ax} ${i.ay}L${i.x} ${i.y}" stroke="${i.tie}" stroke-width="2"/>`}
   box.classList.remove('moving'); draw();
 };
-const go = () => {
-  cancelAnimationFrame(frame); ties = ''; $('tags').classList.add('moving');
-  const P = PEOPLE[who], [to, z] = P ? [middle(P), P.lens || 82] : START, from = turn, z0 = lens, across = ((to[0] - from[0]) % 360 + 540) % 360 - 180, t0 = performance.now();
+const ease = (to, z, off) => {
+  cancelAnimationFrame(frame); ties = ''; $('tags').classList.add('moving'); turned = off; $('turn').lastElementChild.hidden = !off;
+  const from = turn, z0 = lens, across = ((to[0] - from[0]) % 360 + 540) % 360 - 180, t0 = performance.now();
   const step = t => {
     const k = calm.matches ? 1 : Math.max(0, Math.min(1, (t - t0) / 900)), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
     turn = [from[0] + across * e, from[1] + (to[1] - from[1]) * e]; lens = z0 + (z - z0) * e;
     if (k < 1) {draw(); frame = requestAnimationFrame(step)} else label();
   };
   step(t0);
+};
+const go = () => {const P = PEOPLE[who]; ease(...(P ? [middle(P), P.lens || 82] : START), false)};
+
+/* Drag the globe, or use the buttons under it. On a touch screen, up and down still scrolls the page. */
+let dragged = false;
+$('world').onpointerdown = e => {
+  dragged = false; if (e.button || e.target.closest('#tags button')) return;
+  const x = e.clientX, y = e.clientY, from = turn, rate = 57.3 * Math.sin(lens * Math.PI / 180) / (Math.min(...size) / 2 - 8), quit = new AbortController(), on = {signal: quit.signal};
+  const stop = () => {quit.abort(); $('world').classList.remove('dragging'); if (dragged) {cancelAnimationFrame(frame); label()}};
+  addEventListener('pointermove', m => {
+    const dx = m.clientX - x, dy = e.pointerType === 'touch' ? 0 : m.clientY - y;
+    if (!dragged) {if (Math.hypot(dx, dy) < 6) return; dragged = turned = true; $('turn').lastElementChild.hidden = false; $('tags').classList.add('moving'); $('world').classList.add('dragging'); ties = ''}
+    cancelAnimationFrame(frame); turn = [from[0] + dx * rate, Math.max(-80, Math.min(80, from[1] - dy * rate))]; frame = requestAnimationFrame(draw);
+  }, on);
+  addEventListener('pointerup', stop, on); addEventListener('pointercancel', stop, on);
+};
+$('map').onmousedown = e => e.preventDefault();
+$('turn').onclick = e => {
+  const by = e.target.closest('button')?.dataset.turn; if (by === undefined) return;
+  if (+by) ease([turn[0] - by * Math.min(50, lens), turn[1]], lens, true); else {$('turn').firstElementChild.focus(); go()}
 };
 
 /* ---------- beside the globe ---------- */
@@ -175,12 +204,12 @@ const show = (focus = true) => {
   if (open) check(); else {RECORDS.stop($('tech')); $('tech').hidden = true}
   if (focus) {$('side').querySelector('h1, h2').focus({preventScroll: true}); const top = $('hero').getBoundingClientRect().top; if (innerWidth <= 860 || top < 0) scrollTo({top: scrollY + top - document.querySelector('.vh-header').offsetHeight, behavior: 'instant'})}
 };
-const person = n => {history.replaceState(null, '', n ? '#' + n.toLowerCase() : location.pathname + location.search); agreements = false; who = n; wrong = false; open = null; tech = false; $('tech').dataset.json = ''; show(); go()};
+const person = (n, to = null) => {history.replaceState(null, '', n ? '#' + n.toLowerCase() : location.pathname + location.search); agreements = false; who = n; wrong = false; open = to; tech = false; $('tech').dataset.json = ''; show(); go()};
 const look = to => {open = to; tech = false; $('tech').dataset.json = ''; show(); label()};
 $('hero').onclick = e => {
-  const b = e.target.closest('button, #hits *'); if (!b || $('tech').contains(b)) return;
+  const b = e.target.closest('button, #hits *'); if (!b || dragged && b.closest('#hits') || $('tech').contains(b) || $('turn').contains(b)) return;
   const {who: n, line, dot: d, act} = b.dataset;
-  if (n) person(n); else if (line) look({line: +line}); else if (d) look({dot: d});
+  if (n) person(n, line ? {line: +line} : d ? {dot: d} : null); else if (line) look({line: +line}); else if (d) look({dot: d});
   else if (act === 'home') person(null); else if (act === 'story') look(null);
   else if (act === 'agreements') {agreements = true; show(); label()}
   else if (act === 'tech') {tech = !tech; show(false); $('side').querySelector('[data-act=tech]').focus({preventScroll: true}); if (tech) $('tech').scrollIntoView({block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth'})}
