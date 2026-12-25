@@ -11,8 +11,8 @@ One set of signed records serves the whole site: the globe and the checker on "H
 | `<organization>/whois.jsonl` | Its whois-vh record: who recognizes it, and what it publishes |
 | `<organization>/<document>/` | A doc-vh history, `doc.jsonl`, and the text of each version |
 | `province/municipalities.json` | The province's signed list of the cities it governs |
-| `lookalike/` | A sound history that names a lab which never listed it |
-| `copies/` | What each person has in hand. `-wrong` is the copy for "Something's wrong" on the globe. |
+| `lookalike/` | Sound histories that name a publisher which never listed them |
+| `copies/` | What each person has in hand. `-wrong` is the copy for "Something's wrong" on the globe. `maya-lookalike` and `maya-changed` are for "How it's done" |
 
 ```sh
 npm ci

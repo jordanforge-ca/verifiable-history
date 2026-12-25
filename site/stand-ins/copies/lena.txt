@@ -6,5 +6,5 @@ Business licence: long-term rental
 Address: basement suite, 100 Example Street
 Licensed for: renting out long term
 
-Verifiable history: doc-vh:QmVa7UYWyB54r9XrS5ascwRaFYKaVsRGAWQmFb366n8Vxq
+Verifiable history: doc-vh:QmVffAKC49PxrmWTkjqM56EqUngLNpXjfKmXetu3M8m4qF
 https://vh.jordanforge.ca/stand-ins/city/rental-licence/doc.jsonl

@@ -1,10 +1,10 @@
 Example certificate, signed by a stand-in coffee certifier
 For demonstration only
 
-Organic certificate: green coffee, spring harvest
+Organic certificate: green coffee, lot 12
 
 Holder: an example coffee co-op
-Covers: green coffee, spring harvest 2026
+Covers: green coffee, lot 12, spring 2026
 
-Verifiable history: doc-vh:QmSuh3CNeXc3PRNen3mxfEdZVhRDbPfgR7SezcLymrL9VH
-https://vh.jordanforge.ca/stand-ins/coffee-certifier/coffee-spring/doc.jsonl
+Verifiable history: doc-vh:QmQVjzFdwCZAU1hJoyBobCBP1E5XeYjFEVxP9wE4PMKJNS
+https://vh.jordanforge.ca/stand-ins/coffee-certifier/coffee-lot-12/doc.jsonl

@@ -1,0 +1,10 @@
+Example certificate, signed by a stand-in coffee certifier
+For demonstration only
+
+Organic certificate: green coffee, lot 14
+
+Holder: an example coffee co-op
+Covers: green coffee, lot 14, spring 2026
+
+Verifiable history: doc-vh:QmUTskJZ4ja8dVsUpUFzPrtVhmyWtLduSx5pgYr1q9HAxK
+https://vh.jordanforge.ca/stand-ins/coffee-certifier/coffee-lot-14/doc.jsonl

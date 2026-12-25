@@ -1,21 +1,22 @@
 /* "How it's done": the certificate checker, and whether a certificate was good on a given day. */
 {
-const LOG = 'https://vh.jordanforge.ca/stand-ins/coffee-certifier/coffee-hillside/doc.jsonl';
+const LOG = 'https://vh.jordanforge.ca/stand-ins/coffee-certifier/coffee-lot-14/doc.jsonl';
 // Someone hides the withdrawal by rewriting the last entry
 const hide = log => {const l = VH.clone(log), e = l.at(-1).state; e.status = 'published'; e.notes = 'Renewed by the certifier'; return l};
 const COFFEE = {what: 'certificate', via: 'plant-health'};
-// button, whose copy, the check, the outcome to expect, and what it means. The outcome itself comes from the checks
+// One person throughout, so that only what went wrong changes.
+// button, the copy to check, the outcome to expect, and what it means. The outcome itself comes from the checks
 const CASES = [
- ['In force', 'Maya', {...COFFEE, copy: 'maya'}, 'current', 'Genuine, current and vouched for', "The certificate and the certifier point to each other, and Costa Rica's plant health service recognizes the certifier."],
- ['Withdrawn', 'Maya', {...COFFEE, copy: 'maya-wrong'}, 'replaced', 'Genuine, and since withdrawn', 'The certifier did issue it in March, and withdrew it in October. The copy in Maya\'s hands looks the same as before.'],
- ['Withdrawal hidden', 'Maya', {...COFFEE, copy: 'maya-wrong', edit: hide}, 'mismatch', 'Someone rewrote the past', 'The last entry was changed to say "renewed". It no longer matches its fingerprint or its signature.'],
- ['Borrowed name', 'Sam', {what: 'certificate', copy: 'sam-wrong'}, 'mismatch', "The lab doesn't list it", 'It names a real lab as its publisher, and its own history is flawless. Without the link back from the lab, it would have looked fine.'],
- ['Changed number', 'Amina', {what: 'certificate', copy: 'amina-wrong'}, 'mismatch', 'This copy was changed', 'The lab tested a smaller fridge. Someone changed the model number on this copy, so its words no longer match the record.']];
+ ['In force', {copy: 'maya'}, 'current', 'Genuine, current and vouched for', "The certificate and the certifier point to each other, and Costa Rica's plant health service recognizes the certifier."],
+ ['Words changed', {copy: 'maya-changed'}, 'mismatch', 'This copy was changed', 'The certifier approved the coffee. Someone added cocoa to this copy, so its words no longer match the record.'],
+ ['Name borrowed', {copy: 'maya-lookalike'}, 'mismatch', "The certifier doesn't list it", "It names Maya's certifier, and its own history is flawless. Without the link back from the certifier, it would have looked fine."],
+ ['Withdrawn', {copy: 'maya-wrong'}, 'replaced', 'Genuine, and since withdrawn', 'The certifier issued this one in March and withdrew it in October. The copy in Maya\'s hands looks the same as before.'],
+ ['Withdrawal hidden', {copy: 'maya-wrong', edit: hide}, 'mismatch', 'Someone rewrote the past', 'The last entry was changed to say "renewed". It no longer matches its fingerprint or its signature.']];
 let pick = 0;
 const draw = () => {
-  const [, person, step, kind, title, say] = CASES[pick];
+  const [, step, kind, title, say] = CASES[pick];
   buttons('cases', CASES.map(c => c[0]), pick, i => {pick = i; draw()});
-  RECORDS.check($('tech'), `${person}'s certificate`, step, person, r => {
+  RECORDS.check($('tech'), "Maya's certificate", {...COFFEE, ...step}, 'Maya', r => {
     $('verdict').innerHTML = !r ? result('unknown', "The check didn't finish", 'Try reloading the page.') : r.kind === kind ? result(kind, title, say) : result(r.kind, 'Something unexpected happened', 'The result of the checks is shown below.');
   });
 };

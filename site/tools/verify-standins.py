@@ -44,14 +44,14 @@ def judge(name):
 registry = json.loads((ROOT / 'province/municipalities.json').read_text())
 assert registry['proof']['verificationMethod'].startswith(registry['publisher'] + '#') and who[registry['publisher']] == 'province' and ok(registry, 'assertionMethod')
 assert [who[m['did']] for m in registry['municipalities']] == ['city', 'town'], 'registry'
-coffee = history('coffee-certifier/coffee-hillside/doc.jsonl')[2]
+coffee = history('coffee-certifier/coffee-lot-14/doc.jsonl')[2]
 on = lambda day: [e for e in coffee if e['versionTime'] <= day][-1]['state']['status']
 assert on('2026-04-16') == 'published' and on('2026-10-21') == 'withdrawn'
 coffee[-1]['state'].update(status='published', notes='Renewed by the certifier')
 try: log(coffee)
 except AssertionError: pass
 else: raise SystemExit('a hidden withdrawal was missed')
-EXPECTED = {'sam': 'good', 'sam-wrong': 'unlisted', 'maya': 'good', 'maya-wrong': 'withdrawn', 'maya-guide': 'good', 'dana': 'good', 'dana-wrong': 'expired', 'lena': 'good', 'lena-wrong': 'altered',
+EXPECTED = {'sam': 'good', 'sam-wrong': 'unlisted', 'maya': 'good', 'maya-wrong': 'withdrawn', 'maya-lookalike': 'unlisted', 'maya-changed': 'altered', 'maya-guide': 'good', 'dana': 'good', 'dana-wrong': 'expired', 'lena': 'good', 'lena-wrong': 'altered',
   'giulia': 'good', 'giulia-wrong': 'forged', 'amina': 'good', 'amina-wrong': 'altered', 'amina-guide': 'good', 'yuki': 'good', 'yuki-wrong': 'replaced'}
 found = {f.stem: judge(f.stem) for f in (ROOT / 'copies').iterdir()}; assert found == EXPECTED, found
 assert recognized == {'city': {'province'}, 'town': {'province'}, 'testing-lab': {'standards-council', 'health-organization'}, 'plant-health': {'food-agency'}, 'coffee-certifier': {'plant-health'}, 'maple-certifier': {'food-agency'}, 'food-agency': {'agriculture-ministry'}}, recognized

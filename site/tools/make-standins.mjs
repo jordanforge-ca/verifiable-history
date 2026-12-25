@@ -55,10 +55,10 @@ const fridge = await publish('testing-lab', 'vaccine-fridge', 'certificate', 'Te
   once('2025-06-10T18:00:00Z', 'Tested: one vaccine fridge, model VF-60, 60 litres\nResult: keeps vaccines between 2 and 8 degrees'));
 const licence = await publish('city', 'rental-licence', 'licence', 'Business licence: long-term rental',
   once('2026-02-10T18:00:00Z', 'Address: basement suite, 100 Example Street\nLicensed for: renting out long term'));
-const coffee = await publish('coffee-certifier', 'coffee-spring', 'certificate', 'Organic certificate: green coffee, spring harvest',
-  once('2026-03-12T16:00:00Z', 'Holder: an example coffee co-op\nCovers: green coffee, spring harvest 2026'));
-const withdrawn = await publish('coffee-certifier', 'coffee-hillside', 'certificate', 'Organic certificate: green coffee, hillside farms',
-  [...once('2026-03-12T16:30:00Z', 'Holder: an example coffee co-op\nCovers: green coffee, hillside farms, 2026'), {at: '2026-10-08T16:00:00Z', status: 'withdrawn', notes: 'Withdrawn by the certifier'}]);
+const coffee = await publish('coffee-certifier', 'coffee-lot-12', 'certificate', 'Organic certificate: green coffee, lot 12',
+  once('2026-03-12T16:00:00Z', 'Holder: an example coffee co-op\nCovers: green coffee, lot 12, spring 2026'));
+const withdrawn = await publish('coffee-certifier', 'coffee-lot-14', 'certificate', 'Organic certificate: green coffee, lot 14',
+  [...once('2026-03-12T16:30:00Z', 'Holder: an example coffee co-op\nCovers: green coffee, lot 14, spring 2026'), {at: '2026-10-08T16:00:00Z', status: 'withdrawn', notes: 'Withdrawn by the certifier'}]);
 const syrup = await publish('maple-certifier', 'maple-syrup', 'certificate', 'Organic certificate: maple products',
   once('2026-04-20T15:00:00Z', 'Holder: an example sugar bush\nCovers: maple syrup, maple sugar'));
 const dropped = await publish('maple-certifier', 'maple-valley', 'certificate', 'Organic certificate: maple products, valley farm',
@@ -67,9 +67,11 @@ const importGuide = await publish('food-agency', 'import-organic', 'guide', 'Imp
   once('2025-04-01T15:00:00Z', 'You bring\n- An organic certificate from a certifier that is recognized where the food was made\n\nYou get\n- Food you can sell as organic'));
 const storageGuide = await publish('health-organization', 'vaccine-storage', 'guide', 'Store vaccines safely',
   once('2025-04-01T09:00:00Z', 'You need\n- A fridge that a recognized lab has tested\n- A record of its temperature, twice a day'));
-// A history that is sound by itself and names the lab, which knows nothing about it
+// Histories that are sound by themselves and name a publisher that knows nothing about them
 const lookalike = await publish('testing-lab', 'heat-pump', 'certificate', 'Efficiency certificate: heat pump, model HP-99',
   once('2026-05-02T18:00:00Z', 'Tested: one wall-mounted heat pump, model HP-99\nResult: meets the efficiency standard for homes'), 'lookalike');
+const lookalikeCoffee = await publish('coffee-certifier', 'coffee-lot-16', 'certificate', 'Organic certificate: green coffee, lot 16',
+  once('2026-05-05T16:00:00Z', 'Holder: an example coffee co-op\nCovers: green coffee, lot 16, spring 2026'), 'lookalike');
 const DOCS = [heatPump, fridge, licence, coffee, withdrawn, syrup, dropped, importGuide, storageGuide];
 
 /* ---------- certificates people carry ----------
@@ -105,7 +107,7 @@ put('province/municipalities.json', JSON.stringify({...listed, proof: await sign
 
 /* ---------- the copies in people's hands ---------- */
 const change = (text, a, b) => {if (!text.includes(a)) throw new Error(a); return text.replace(a, b)};
-const COPIES = {'sam': heatPump.texts[0], 'sam-wrong': lookalike.texts[0], 'maya': coffee.texts[0], 'maya-wrong': withdrawn.texts[0], 'maya-guide': importGuide.texts[0], 'lena': licence.texts[0], 'lena-wrong': change(licence.texts[0], '100 Example', '180 Example'),
+const COPIES = {'sam': heatPump.texts[0], 'sam-wrong': lookalike.texts[0], 'maya': coffee.texts[0], 'maya-wrong': withdrawn.texts[0], 'maya-lookalike': lookalikeCoffee.texts[0], 'maya-changed': change(coffee.texts[0], 'Covers: green coffee,', 'Covers: green coffee and cocoa,'), 'maya-guide': importGuide.texts[0], 'lena': licence.texts[0], 'lena-wrong': change(licence.texts[0], '100 Example', '180 Example'),
   'amina': fridge.texts[0], 'amina-wrong': change(change(fridge.texts[0], 'VF-60, 60 litres', 'VF-90, 90 litres'), 'model VF-60', 'model VF-90'), 'amina-guide': storageGuide.texts[0], 'yuki': syrup.texts[0], 'yuki-wrong': dropped.texts[0]};
 for (const [k, t] of Object.entries(COPIES)) put(`copies/${k}.txt`, t);
 for (const [k, c] of Object.entries({'dana': trained, 'dana-wrong': expired, 'giulia': trained, 'giulia-wrong': forged})) put(`copies/${k}.json`, JSON.stringify(c, null, 2) + '\n');

@@ -22,7 +22,7 @@
     "VerifiableCredential",
     "TrainingCredential"
   ],
-  "issuer": "did:webvh:QmUtHScZQsCkxCCQ2QT9E8nMYexMpuKVp9k3Ed1ddEtAh1:vh.jordanforge.ca:stand-ins:skills-authority",
+  "issuer": "did:webvh:QmWMXFeyysR2wdbommMZoXRHGCGTJPLxuFup7i5djbCc6J:vh.jordanforge.ca:stand-ins:skills-authority",
   "validFrom": "2024-05-20T02:00:00Z",
   "validUntil": "2029-05-20T02:00:00Z",
   "credentialSubject": {
@@ -32,7 +32,7 @@
   "proof": {
     "type": "DataIntegrityProof",
     "cryptosuite": "eddsa-jcs-2022",
-    "verificationMethod": "did:webvh:QmUtHScZQsCkxCCQ2QT9E8nMYexMpuKVp9k3Ed1ddEtAh1:vh.jordanforge.ca:stand-ins:skills-authority#key-1",
+    "verificationMethod": "did:webvh:QmWMXFeyysR2wdbommMZoXRHGCGTJPLxuFup7i5djbCc6J:vh.jordanforge.ca:stand-ins:skills-authority#key-1",
     "created": "2024-05-20T02:00:00Z",
     "proofPurpose": "assertionMethod",
     "@context": [
@@ -54,6 +54,6 @@
         }
       }
     ],
-    "proofValue": "z3u5bqJ8hXyqv75inBhwpfV2DJy5v2TcHuQBaQNTQjyRbAJ53u4tALoKSg9w5f1h6erbWtX1Y9gixaZnZriDFikG7"
+    "proofValue": "z4XaD5DZkYM2oi8QkNtXsbfbnHJJd7CB5U2HirpKrAsLQyTf15M1yeNbDG2tZM53J4g5yw4JKW2orushkFNDiHRHv"
   }
 }

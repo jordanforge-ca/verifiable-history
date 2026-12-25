@@ -6,5 +6,5 @@ Efficiency certificate: heat pump, model HP-12
 Tested: one wall-mounted heat pump, model HP-12
 Result: meets the efficiency standard for homes
 
-Verifiable history: doc-vh:QmbdRgwvyswwEREbkzMYvQuxoWgVgcghTXSDmrYLVWQGaS
+Verifiable history: doc-vh:QmeNA2eywsazDjVSMgpTPH5ET6pibdMeRBvjgjfmoZKguN
 https://vh.jordanforge.ca/stand-ins/testing-lab/heat-pump/doc.jsonl
