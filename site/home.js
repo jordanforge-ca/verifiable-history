@@ -194,7 +194,7 @@ const check = () => {
   const P = PEOPLE[who], T = $('tech'); T.hidden = !tech;
   if (open.dot) return RECORDS.profile(T, P.dots[open.dot][1]);
   const [name, , , step, , fine, off] = P.lines[open.line], bad = wrong && !open.line;
-  RECORDS.check(T, name, step.org ? step : {...step, copy: step.copy + (bad ? '-wrong' : '')}, who, r => {
+  RECORDS.check(T, name.toLowerCase(), step.org ? step : {...step, copy: step.copy + (bad ? '-wrong' : '')}, who, r => {
     $('plain').innerHTML = r ? result(r.kind, TITLE[r.kind], r.kind === 'current' ? fine : off) : result('unknown', "The check didn't finish", 'Try reloading the page.');
   });
 };

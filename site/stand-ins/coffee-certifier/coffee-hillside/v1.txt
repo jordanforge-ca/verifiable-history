@@ -6,5 +6,5 @@ Organic certificate: green coffee, hillside farms
 Holder: an example coffee co-op
 Covers: green coffee, hillside farms, 2026
 
-Verifiable history: doc-vh:QmYBapB5DRr77KdLWLdahfqSDsgtgStoe4GgpoheZiPgqP
+Verifiable history: doc-vh:QmYQJwRBGTzHDPh9Kag5DsG4tSRwgAn5X88UeK9LsEVEnD
 https://vh.jordanforge.ca/stand-ins/coffee-certifier/coffee-hillside/doc.jsonl

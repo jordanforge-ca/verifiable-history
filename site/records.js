@@ -33,7 +33,7 @@ const json = async (box, files, swap, alive) => {
   const draw = async focus => {
     const url = all[f], text = swap[url] || await STANDINS.raw(url); if (!alive()) return;
     const one = url.endsWith('.json'), entries = one ? [JSON.parse(text)] : lines(text);
-    const about = swap[url] ? 'This is the altered file. The second entry has a note that was never signed.' : url.includes('/copies/') ? 'This is the signed credential the caregiver carries.' : one ? 'This is one signed list, with no history. Its format is a placeholder.' : 'Each file has one entry per line. Entries are spaced out here so they can be read.';
+    const about = swap[url] ? 'This is the altered file. The last entry says the certificate was renewed, which nobody signed.' : url.includes('/copies/') ? 'This is the signed credential the caregiver carries.' : one ? 'This is one signed list, with no history. Its format is a placeholder.' : 'Each file has one entry per line. Entries are spaced out here so they can be read.';
     box.innerHTML = `<h3>The JSON</h3><p>${about}</p>
       <div class="vh-row">${called.map((t, i) => `<button type="button" class="vh-button" data-f="${i}" aria-pressed="${i === f}">${esc(t)}</button>`).join('')}</div>
       ${entries.length > 1 ? `<div class="vh-row">${entries.map((_, i) => `<button type="button" class="vh-button" data-n="${i}" aria-pressed="${i === n}">Entry ${i + 1}</button>`).join('')}</div>` : ''}
@@ -74,7 +74,7 @@ const check = async (T, title, step, person, done) => {
     if (swap.new) swap[files[0]] = swap.new;
     const weak = VH.sigless() ? "<p>This browser can't check the signatures, so only the fingerprints and links were checked.</p>" : '';
     done?.(r);
-    await frame(T, `<h3>The technical record: ${esc(title.toLowerCase())}</h3><p><b>${esc(r.title)}.</b> ${esc(r.body)}</p>${weak}<div class="cols"><ul class="checks">${list.join('')}</ul>${r.copy ? sheet(`The copy ${person} has`, r.copy) : '<div></div>'}</div>`, files, swap, me);
+    await frame(T, `<h3>The technical record: ${esc(title)}</h3><p><b>${esc(r.title)}.</b> ${esc(r.body)}</p>${weak}<div class="cols"><ul class="checks">${list.join('')}</ul>${r.copy ? sheet(`The copy ${person} has`, r.copy) : '<div></div>'}</div>`, files, swap, me);
   } catch (e) {if (T.run === me) {T.innerHTML = failed; done?.(null)}}
 };
 const profile = async (T, slug) => {

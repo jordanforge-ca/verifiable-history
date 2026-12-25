@@ -76,7 +76,6 @@ const checkText = async (copy, {what, via, edit = l => l}, row) => {
   if (sound && listed) return {kind: 'mismatch', title: 'This copy was changed', body: `The history belongs to a real record from ${name}, but the words on this copy aren't the ones it recorded.`};
   if (sound) return {kind: 'mismatch', title: `${cap(name)} doesn't list it`, body: 'It has a flawless history of its own and names the right publisher. The missing link back gives it away.'};
   if (!intact) return {kind: 'mismatch', title: 'Someone rewrote the past', body: 'One line in the history was changed after it was signed. The entry no longer matches its own fingerprint.'};
-  if (pub.ok && same && listed) return {kind: 'mismatch', title: `Nobody else vouches for ${name}`, body: 'Everything it says about itself agrees, because it wrote all of it. The list it should be on says otherwise.'};
   return {kind: 'mismatch', title: "The records don't agree", body: 'At least one of the checks failed.'};
 };
 const checkCredential = async (c, {what}, row) => {

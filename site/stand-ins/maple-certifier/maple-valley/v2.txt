@@ -6,5 +6,5 @@ Organic certificate: maple products, valley farm
 Holder: an example valley farm
 Covers: maple sugar
 
-Verifiable history: doc-vh:QmX81Cm5v12WKLGLeh6MSAPujpbC6mqDJeA4jDygZnHrcC
+Verifiable history: doc-vh:QmTmjnggZ1BLAqaa7CNntoxe3bRGYpBseAnxmL1GC4ntKU
 https://vh.jordanforge.ca/stand-ins/maple-certifier/maple-valley/doc.jsonl

@@ -6,5 +6,5 @@ Test certificate: vaccine fridge, model VF-60
 Tested: one vaccine fridge, model VF-60, 60 litres
 Result: keeps vaccines between 2 and 8 degrees
 
-Verifiable history: doc-vh:Qmeu6aCnczr7g9pi1whEcWYqMfKAjJgjMR7aKDHwrzY1hu
+Verifiable history: doc-vh:QmU9WuyBYvqoYbnSmSmaM92GnDG7EUUSyxnKuBie5XypTL
 https://vh.jordanforge.ca/stand-ins/testing-lab/vaccine-fridge/doc.jsonl
