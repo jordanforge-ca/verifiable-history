@@ -1,0 +1,10 @@
+Example certificate, signed by a stand-in maple certifier
+For demonstration only
+
+Organic certificate: maple products
+
+Holder: an example sugar bush
+Covers: maple syrup, maple sugar
+
+Verifiable history: doc-vh:QmZg8CxWoW6w8hA3JppahLXW6rqaEy6oRpnUfC8LkttRV2
+https://vh.jordanforge.ca/stand-ins/maple-certifier/maple-syrup/doc.jsonl

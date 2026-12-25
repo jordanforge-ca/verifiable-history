@@ -1,0 +1,24 @@
+{
+  "title": "Municipalities",
+  "note": "For demonstration only. The format is not a proposal.",
+  "publisher": "did:webvh:QmT8VK2mYfU2LRyP8BEEcLkNQojEs8QZzbfg8bCmrbDRuU:vh.jordanforge.ca:stand-ins:province",
+  "updated": "2025-02-11T18:00:00Z",
+  "municipalities": [
+    {
+      "legalName": "Stand-in city",
+      "did": "did:webvh:QmbKwDP3kfSnw3EEqmGCNNWJbHLo3N9gVXmM7mPrKvkNym:vh.jordanforge.ca:stand-ins:city"
+    },
+    {
+      "legalName": "Stand-in town",
+      "did": "did:webvh:QmNWcMh3uqfdJq2vF7pC8m4fMSFNyKobNmYouvuwtkGdwh:vh.jordanforge.ca:stand-ins:town"
+    }
+  ],
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "eddsa-jcs-2022",
+    "verificationMethod": "did:webvh:QmT8VK2mYfU2LRyP8BEEcLkNQojEs8QZzbfg8bCmrbDRuU:vh.jordanforge.ca:stand-ins:province#key-1",
+    "created": "2025-02-11T18:00:00Z",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "z5PKEHTZYmHVS89d5AXRPXdqxNykiHmogVnRYN8JN6CoWqpYiWSoCNJedkTgjkuK4SreqqPsEjv9tELNQfu2rs9G5"
+  }
+}

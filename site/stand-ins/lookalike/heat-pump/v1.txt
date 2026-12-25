@@ -1,0 +1,10 @@
+Example certificate, signed by a stand-in testing lab
+For demonstration only
+
+Efficiency certificate: heat pump, model HP-99
+
+Tested: one wall-mounted heat pump, model HP-99
+Result: meets the efficiency standard for homes
+
+Verifiable history: doc-vh:QmPEe5ZePuSzrkViuGm18BUn5wRzke4P9KGTUojCizQKN6
+https://vh.jordanforge.ca/stand-ins/lookalike/heat-pump/doc.jsonl

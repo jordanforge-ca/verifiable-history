@@ -1,0 +1,13 @@
+Example guide, signed by a stand-in food inspection agency
+For demonstration only
+
+Import organic food
+
+You bring
+- An organic certificate from a certifier that is recognized where the food was made
+
+You get
+- Food you can sell as organic
+
+Verifiable history: doc-vh:QmaHsKiM3NFy7W34Cj7JA3ixcaB3PPmZ6MLJzhbxujVkGh
+https://vh.jordanforge.ca/stand-ins/food-agency/import-organic/doc.jsonl

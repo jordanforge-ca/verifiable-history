@@ -1,0 +1,10 @@
+Example licence, signed by a stand-in city
+For demonstration only
+
+Business licence: long-term rental
+
+Address: basement suite, 180 Example Street
+Licensed for: renting out long term
+
+Verifiable history: doc-vh:QmVffAKC49PxrmWTkjqM56EqUngLNpXjfKmXetu3M8m4qF
+https://vh.jordanforge.ca/stand-ins/city/rental-licence/doc.jsonl
