@@ -1,4 +1,4 @@
-// Makes the stand-in organizations behind the globe and the stories, published at vh.jordanforge.ca/stand-ins, and the copies of
+// Makes the stand-in organizations behind the globe and "How it's done", published at vh.jordanforge.ca/stand-ins, and the copies of
 // documents that Sam, Maya and the others are checking. The keys are created here, used once and thrown away.
 import fs from 'node:fs';
 import {resolveDIDFromLog} from 'didwebvh-ts';
@@ -73,7 +73,7 @@ const storageGuide = await publish('health-organization', 'vaccine-storage', 'gu
 const lookalike = await publish('testing-lab', 'heat-pump', 'certificate', 'Efficiency certificate: heat pump, model HP-99',
   once('2026-05-02T18:00:00Z', 'Tested: one wall-mounted heat pump, model HP-99\nResult: meets the efficiency standard for homes'), 'lookalike');
 
-/* The guide in Sam's story. Its rules are simplified, in our own words, from public City of Vancouver pages, and its dates
+/* The city's guide, for "How it's done". Its rules are simplified, in our own words, from public City of Vancouver pages, and its dates
    follow a real change: Building By-law 14343 took effect on September 15, 2025. */
 const suite = (rules, cost = '') => `You bring
 - Proof that you own the home

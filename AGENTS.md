@@ -13,7 +13,7 @@ Logo C2 is the current beta candidate. Use the files in `design/system/`, not th
 ## How the website is put together
 
 - `index.html` is the globe and the short stories. The words on the globe are its controls. Dragging turns the globe, and lines and dots can be clicked too, with a named button for each. It is the only place the web of trust is drawn.
-- `sam.html`, `maya.html` and `dana.html` are the full stories. `how.html` has the technology and each specification's status, and `about.html` says what is invented.
+- The people's stories live only on the globe. `how.html` has the technology and each specification's status, and `about.html` says what is invented.
 - Detail opens in three layers: plain language, then the technical record, then the JSON as published. `records.js` draws the last two on every page.
 
 ## Writing

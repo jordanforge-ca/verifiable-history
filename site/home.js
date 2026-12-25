@@ -6,14 +6,14 @@ const WEB = Object.entries(ACCEPTS).flatMap(([a, b]) => b.split(' ').map(c => [a
 
 // Each line: label, from, to, the check, then in plain words: what was checked, what it found, what was wrong, why it matters
 const PEOPLE = {
- Sam: {home: 'van', city: 'Vancouver', lens: 34, goal: 'Sam wants to rent out the basement suite', page: 'sam',
+ Sam: {home: 'van', city: 'Vancouver', lens: 34, goal: 'Sam wants to rent out the basement suite',
   ask: "I'm buying a heat pump for the suite. Is this efficiency certificate real?",
   ok: "Yes. The lab near Chicago issued it, and Canada's standards council accredits that lab.",
   bad: "I wouldn't buy this one yet. It names a real lab, but that lab has never heard of it.",
   lines: [['Efficiency certificate', 'van', 'chi', {copy: 'sam', what: 'certificate'}, "Sam's copy, against the lab's own record.", "The words match, and the lab hasn't replaced it.", "The lab doesn't list this certificate. Someone borrowed its name.", "Sam is about to spend thousands on the strength of a PDF that anyone could have typed."],
    ['Accreditation', 'chi', 'ott', {org: 'testing-lab', by: 'standards-council'}, 'Whether anyone Sam already trusts stands behind the lab.', "Canada's standards council says this lab is qualified to test heat pumps.", '', "Sam has never heard of the lab. The council is a name Sam's helper already relies on."]],
   dots: {chi: ['Testing lab', 'testing-lab'], ott: ['Standards council', 'standards-council']}, next: [['Amina', 'Amina relies on the same lab'], ['Lena', "Lena relies on Sam's rental licence"]]},
- Maya: {home: 'van', city: 'Vancouver', lens: 48, goal: 'Maya wants to serve better coffee at the café', page: 'maya',
+ Maya: {home: 'van', city: 'Vancouver', lens: 48, goal: 'Maya wants to serve better coffee at the café',
   ask: "I'd like to sell this coffee as organic. Can I rely on the certificate?",
   ok: "Yes. Costa Rica recognizes the certifier, and Canada accepts Costa Rica's organic rules.",
   bad: 'Not for this harvest. It was genuine in March, and the certifier withdrew it in October. Ask the co-op what changed.',
@@ -21,7 +21,7 @@ const PEOPLE = {
    ['Recognition', 'cr', 'ott', {org: 'plant-health', by: 'food-agency'}, "Whether Canada accepts the other country's word.", "Canada's food agency accepts Costa Rica's organic oversight.", '', 'Neither government is above the other. They agreed to rely on each other.'],
    ['Import guide', 'van', 'ott', {copy: 'maya-guide', what: 'guide'}, 'That the instructions are the current ones.', "This is the food agency's newest version.", '', 'A helper working from last year\'s rules sounds just as sure of itself.']],
   dots: {cr: ['Plant health service', 'plant-health'], ott: ['Food agency', 'food-agency']}, next: [['Yuki', 'Yuki relies on the same Canadian agency']]},
- Dana: {home: 'van', city: 'Vancouver', goal: 'Dana wants to help Dad stay at home', page: 'dana',
+ Dana: {home: 'van', city: 'Vancouver', goal: 'Dana wants to help Dad stay at home',
   ask: 'I found a caregiver for Dad who trained in Manila. Is the certificate genuine?',
   ok: "Yes. The Philippines' skills authority signed it, and it's still valid. Whether this is the right person for Dad is up to the two of you.",
   bad: "It's genuine, but it ran out in June. Ask whether it has been renewed.",
@@ -173,7 +173,7 @@ const story = P => `${button('home', 'Back to everyone')}
   <p class="ask"><b>${who}, in ${P.city}</b>${P.ask}</p><p class="tell" role="status"><b>${who}'s helper</b>${wrong ? P.bad : P.ok}</p>
   <div class="vh-row">${button('ok', 'All in order', `aria-pressed="${!wrong}"`)}${button('bad', "Something's wrong", `aria-pressed="${wrong}"`)}</div>
   <p class="prompt">Choose a label on the globe to see how the helper knows.</p>
-  <div class="next"><p>${P.page ? "There's more to this story" : 'Follow the web'}</p><div class="vh-row">${P.page ? `<a class="vh-button" href="${P.page}.html">Read ${who}'s full story</a>` : ''}${P.next.map(([n, t]) => `<button type="button" class="vh-button" data-who="${n}">${t}</button>`).join('')}</div></div>`;
+  <div class="next"><p>Follow the web</p><div class="vh-row">${P.next.map(([n, t]) => `<button type="button" class="vh-button" data-who="${n}">${t}</button>`).join('')}</div></div>`;
 const closer = P => {
   const back = button('story', `Back to ${who}'s story`), more = button('tech', tech ? 'Hide the technical record' : 'Show the technical record', `aria-expanded="${tech}"`);
   if (open.dot) {

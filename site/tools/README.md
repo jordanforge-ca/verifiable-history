@@ -1,6 +1,6 @@
 # Example data
 
-One set of signed records serves the whole site: the globe, Sam's story and the checker on "How it's done".
+One set of signed records serves the whole site: the globe and the checker on "How it's done".
 
 `../stand-ins/` holds thirteen stand-in organizations at real addresses under `vh.jordanforge.ca/stand-ins`, so looking up one of their DIDs is a genuine web lookup. None of them is, or speaks for, a real organization, and each one says so by name.
 
@@ -13,7 +13,7 @@ One set of signed records serves the whole site: the globe, Sam's story and the 
 | `province/municipalities.json` | The province's signed list of the cities it governs |
 | `lookalike/` | Sound histories that name a publisher which never listed them |
 | `lookalike-city/` | An identity that says it's the city, and vouches for itself |
-| `copies/` | What each person has in hand. `-wrong` is the copy for "Something's wrong" on the globe. The four `suite` files are the guide in Sam's story and its lookalikes |
+| `copies/` | What each person has in hand. `-wrong` is the copy for "Something's wrong" on the globe. The four `suite` files are the city's guide and its lookalikes, for "How it's done" |
 
 ```sh
 npm ci
